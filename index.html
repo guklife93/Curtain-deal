@@ -632,6 +632,80 @@ footer {
   background: var(--fill);
   color: var(--text);
 }
+
+/* Guide tab & footer links */
+.guide-list {
+  display: grid;
+  gap: 10px;
+}
+.guide-note {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.guide-card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.guide-card:active { transform: scale(.985); }
+.guide-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.guide-card .badge.b-guide { background: var(--blue-bg); color: var(--blue); }
+.guide-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+}
+.guide-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--quiet);
+}
+.guide-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.guide-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 2px;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.guide-more:active { transform: scale(.98); }
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.foot-links a {
+  text-decoration: none;
+  color: var(--text);
+}
 </style>
 </head>
 <body>
@@ -685,6 +759,12 @@ footer {
   </div>
 
   <footer>
+    <nav class="foot-links" aria-label="안내 페이지">
+      <a href="https://ymhotdeal.com/guide/">가이드</a>
+      <a href="https://ymhotdeal.com/about.html">소개</a>
+      <a href="https://ymhotdeal.com/privacy.html">개인정보처리방침</a>
+      <a href="https://ymhotdeal.com/contact.html">문의</a>
+    </nav>
     데이터 기준: 2026-12-29 KST 공식 예매처 및 제작사 공지 기준.<br>
     모든 가격·잔여석·마감 시각·할인 조건은 예고 없이 변동되거나 매진될 수 있습니다. 예매 전 반드시 상세 화면의 공식 링크에서 직접 확인하세요.
   </footer>
@@ -724,7 +804,6 @@ const DEALS = [
     bookingLabel: '두 도시 이야기 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26013098',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -753,7 +832,6 @@ const DEALS = [
     bookingLabel: '얼음나무 숲 공식 공지',
     bookingUrl: 'https://x.com/beautifulway21/status/2135918475365466370',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -782,7 +860,6 @@ const DEALS = [
     bookingLabel: '앨런 튜링 공식 공지',
     bookingUrl: 'https://x.com/HJCULTURE/status/2136659699202506914',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -811,7 +888,6 @@ const DEALS = [
     bookingLabel: '소맥거핀 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26013954',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -840,7 +916,6 @@ const DEALS = [
     bookingLabel: '스위니토드 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26014509',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -869,7 +944,6 @@ const DEALS = [
     bookingLabel: '미스터 이브 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26017831',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -927,7 +1001,6 @@ const DEALS = [
     bookingLabel: '마하고니 공식 공지',
     bookingUrl: 'https://x.com/m_mahagonny/status/2137443516712366228',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -956,7 +1029,6 @@ const DEALS = [
     bookingLabel: '앨런 튜링 공식 공지',
     bookingUrl: 'https://x.com/HJCULTURE/status/2136659699202506914',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -985,7 +1057,6 @@ const DEALS = [
     bookingLabel: '인트라 무로스 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26014594',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1014,7 +1085,6 @@ const DEALS = [
     bookingLabel: '오픈 더 도어 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26015045',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1043,7 +1113,6 @@ const DEALS = [
     bookingLabel: '바닷마을 공식 공지',
     bookingUrl: 'https://x.com/Librarytheatre_/status/2136734006582657285',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -1072,7 +1141,6 @@ const DEALS = [
     bookingLabel: '피장파장의 오류 공식 공지',
     bookingUrl: 'https://x.com/kontentz/status/2137436165452230805',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -1101,7 +1169,6 @@ const DEALS = [
     bookingLabel: '세종문화회관 공지',
     bookingUrl: 'https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50306&menuNo=200440&pageIndex=1',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1130,7 +1197,6 @@ const DEALS = [
     bookingLabel: '언더 문보우 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26015902',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1159,7 +1225,6 @@ const DEALS = [
     bookingLabel: '여신님이 보고 계셔 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26014511',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1188,7 +1253,6 @@ const DEALS = [
     bookingLabel: '인트라 무로스 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26014594',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1217,7 +1281,6 @@ const DEALS = [
     bookingLabel: '바닷마을 다이어리 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26017001',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1246,7 +1309,6 @@ const DEALS = [
     bookingLabel: '여신님이 보고 계셔 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26014511',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1275,7 +1337,6 @@ const DEALS = [
     bookingLabel: '여신님이 보고 계셔 예매하기',
     bookingUrl: 'https://nol.yanolja.com/ticket/products/26014511',
     sourceLabel: '예매 정보 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
     verifyNeeded: false
   },
   {
@@ -1304,7 +1365,6 @@ const DEALS = [
     bookingLabel: '하트셉수트 공식 공지',
     bookingUrl: 'https://x.com/gleam__company/status/2137458535025999964',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -1333,7 +1393,6 @@ const DEALS = [
     bookingLabel: '식스 4차 공식 공지',
     bookingUrl: 'https://x.com/Im_culture/status/2137413501996204321',
     sourceLabel: '공지 원문 보기',
-    sourceUrl: 'https://titingtime.com/',
     verifyNeeded: false
   },
   {
@@ -1455,8 +1514,6 @@ const DEALS = [
     rules: '1인 4매 제한.',
     caution: '판매 마감 시각은 제작사 공지에서 확인하세요.',
     noticedAt: '2026-12-21',
-    bookingLabel: '렛미플라이 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF299346/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://x.com/letmefly_m/status/2134834058710663548',
     verifyNeeded: false
@@ -1505,8 +1562,6 @@ const DEALS = [
     rules: '별도로 현장 할인권 증정 위크(12/29~1/3)도 있습니다.',
     caution: '판매 마감 시각과 중복 적용 여부는 공지 원문 확인.',
     noticedAt: '2026-12-21',
-    bookingLabel: '얼음나무 숲 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF305999/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DhIV011Skol/',
     verifyNeeded: false
@@ -1555,8 +1610,6 @@ const DEALS = [
     rules: 'YES24 티켓 넵프라이즈 목록에서 전석 40%(12/22~1/10 회차) 확인됨.',
     caution: '판매 마감 시각·잔여석은 예매 화면과 제작사 원문에서 확인하세요.',
     noticedAt: '2026-12-21',
-    bookingLabel: '나르치스 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF306985/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://x.com/sum_navi/status/2134823672338600290',
     verifyNeeded: false
@@ -1580,8 +1633,6 @@ const DEALS = [
     rules: '같은 날 올라온 두 공지에 R석 30%/S석 35%(~1/3 회차)와 R/S석 35%(~1/10 회차)가 각각 적혀 있습니다.',
     caution: '선택하는 회차별로 할인율이 다를 수 있으니 예매 창에서 최종 할인율을 꼭 확인하세요.',
     noticedAt: '2026-12-28',
-    bookingLabel: '꽃의 비밀 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF307088/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DheUwlvuadE/',
     verifyNeeded: false
@@ -1605,8 +1656,6 @@ const DEALS = [
     rules: '할인율: 전석 40%.',
     caution: '',
     noticedAt: '2026-12-13',
-    bookingLabel: '하트셉수트 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF306851/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/Dg2dA-JulJC/',
     verifyNeeded: false
@@ -1630,8 +1679,6 @@ const DEALS = [
     rules: '1인 4매 제한.',
     caution: '정가 대비 할인율(%)은 공지 수집분에 없어 표기하지 않았습니다.',
     noticedAt: '2026-12-28',
-    bookingLabel: '포쉬 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF302924/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DheSO6_TxMn/',
     verifyNeeded: false
@@ -1655,8 +1702,6 @@ const DEALS = [
     rules: '신년맞이 25% 할인(판매 12/28~1/3, 대상 12/29~1/24)과 별도 진행.',
     caution: '',
     noticedAt: '2026-12-21',
-    bookingLabel: '앨런 튜링 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF304068/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DhMSlAxpPAQ/',
     verifyNeeded: false
@@ -1705,8 +1750,6 @@ const DEALS = [
     rules: '본문과 목록의 판매 기간이 서로 다릅니다.',
     caution: '날짜 불일치가 확인된 항목입니다. 이미 마감됐을 수 있으니 반드시 원문 공지에서 확인하세요.',
     noticedAt: '2026-12-28',
-    bookingLabel: '인간실격 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF304574/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://x.com/arthus_initium/status/2137355748783042614',
     verifyNeeded: true
@@ -1730,8 +1773,6 @@ const DEALS = [
     rules: '할인 조건: 현장 50% 할인쿠폰 실물 공개.',
     caution: '수령 자격, 사용 가능 회차, 중복 할인 여부는 제작사 원문 공지를 반드시 확인하세요.',
     noticedAt: '2026-12-16',
-    bookingLabel: '아가사 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF305507/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/Dg_fR1rTSUX/',
     verifyNeeded: true
@@ -1755,8 +1796,6 @@ const DEALS = [
     rules: '12/29(화)~1/3(일) 공연 내 유료 티켓 1매당 50% 할인권 2매 증정.',
     caution: '재관람/지류 할인권 사용 방법과 적용 회차는 제작사 공지 확인 필수.',
     noticedAt: '2026-12-09',
-    bookingLabel: '얼음나무 숲 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF305999/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DgsLvmiyTLi/',
     verifyNeeded: false
@@ -1780,8 +1819,6 @@ const DEALS = [
     rules: '드레스코드 조건이 있는 이벤트입니다.',
     caution: '구체적인 드레스코드 기준(색상·아이템 등)은 수집분에 없으니 예매·방문 전 제작사 원문을 확인하세요.',
     noticedAt: '2026-12-28',
-    bookingLabel: '피장파장의 오류 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF305019/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DheRbk6h7ha/',
     verifyNeeded: true
@@ -1805,8 +1842,6 @@ const DEALS = [
     rules: '할인율: 전석 40%.',
     caution: '',
     noticedAt: '2026-12-21',
-    bookingLabel: '식스 더 뮤지컬 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF302744/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DhMZGNhz6_A/',
     verifyNeeded: false
@@ -1830,8 +1865,6 @@ const DEALS = [
     rules: '할인율: 전석 40%.',
     caution: '',
     noticedAt: '2026-12-28',
-    bookingLabel: '하트셉수트 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF306851/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DhdQ-amOHjE/',
     verifyNeeded: false
@@ -1855,8 +1888,6 @@ const DEALS = [
     rules: '3회차 혜택 40%, 5회차 혜택 50% 할인권 공개.',
     caution: '적용 회차와 인증 방법은 제작사 원문 공지에서 확인하세요.',
     noticedAt: '2026-12-23',
-    bookingLabel: '리플리 공연 상세 보기',
-    bookingUrl: 'https://www.reticket.co.kr/show/PF306847/',
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DhSR-KsoHsp/',
     verifyNeeded: false
@@ -1870,7 +1901,35 @@ const CATS = [
   { id: 'onsite', label: '현장할인' },
   { id: 'surprise', label: '깜짝할인' },
   { id: 'saved', label: '찜' },
-  { id: 'all', label: '전체' }
+  { id: 'all', label: '전체' },
+  { id: 'guide', label: '가이드' }
+];
+
+const GUIDES = [
+  {
+    slug: 'ticketing-cancel-tickets.html',
+    title: '예매처별 티켓팅·취소표 잡는 현실 루틴',
+    summary: 'NOL 티켓·티켓링크·YES24·멜론티켓의 취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전 세팅까지.',
+    tags: ['티켓팅', '취소표', '취소수수료'],
+    readMin: 7,
+    date: '2026-12-29'
+  },
+  {
+    slug: 'lottery-rush-surprise-discount.html',
+    title: '로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까',
+    summary: '네 가지 방식을 표로 비교하고, 당첨 후 환불 불가 같은 함정과 할인율 숫자에 속지 않는 기준, 실패 줄이는 루틴.',
+    tags: ['로터리', '현장할인', '타임특가'],
+    readMin: 8,
+    date: '2026-12-29'
+  },
+  {
+    slug: 'opera-glass-seat-guide.html',
+    title: '뮤지컬·연극 좌석 고르는 법 & 오페라글라스 배율 현실 가이드',
+    summary: '대극장 1~3층과 중극장·소극장 거리감, 사이드·단차·시야제한석 체크 포인트, 8배·10배·12배 차이와 대여·구매 기준.',
+    tags: ['좌석', '오페라글라스', '시야제한석'],
+    readMin: 8,
+    date: '2026-12-29'
+  }
 ];
 
 let activeCat = 'open';       // 기본 첫 화면: 티켓오픈(날짜·시간대별)
@@ -1940,9 +1999,10 @@ function renderTabs() {
   const el = document.getElementById('tabs');
   el.innerHTML = CATS.map(c => {
     let cnt = 0;
-    if (c.id === 'all') cnt = showClosed ? DEALS.length : DEALS.filter(d => d.status !== 'closed').length;
+    if (c.id === 'guide') cnt = GUIDES.length;
+    else if (c.id === 'all') cnt = showClosed ? DEALS.length : DEALS.filter(d => d.status !== 'closed').length;
     else if (c.id === 'saved') cnt = DEALS.filter(d => isSaved(d.id)).length;
-    else cnt = DEALS.filter(d => d.cat === c.id).length;
+    else cnt = DEALS.filter(d => d.cat === c.id && (showClosed || d.status !== 'closed')).length;
     return `<button class="tab ${activeCat === c.id ? 'active' : ''}" type="button" role="tab" aria-selected="${activeCat === c.id}" data-cat="${c.id}">
       <span>${c.label}</span><span class="cnt">${cnt}</span>
     </button>`;
@@ -1959,6 +2019,13 @@ function renderSubfilter() {
   const el = document.getElementById('subfilter');
   const sortEl = document.getElementById('sort');
   const closedEl = document.getElementById('toggleClosed');
+  const controlsEl = document.getElementById('controls');
+  if (activeCat === 'guide') {
+    el.style.display = 'none';
+    controlsEl.style.display = 'none';
+    return;
+  }
+  controlsEl.style.display = '';
   if (activeCat === 'open') {
     el.style.display = 'flex';
     sortEl.style.display = 'none';
@@ -2060,7 +2127,7 @@ function renderOpenTimeline(container) {
 
 function renderDealGrid(container) {
   const list = DEALS.filter(d => {
-    if (!showClosed && d.status === 'closed' && activeCat !== 'lottery' && activeCat !== 'saved') return false;
+    if (!showClosed && d.status === 'closed' && activeCat !== 'saved') return false;
     if (activeCat === 'saved' && !isSaved(d.id)) return false;
     if (activeCat !== 'all' && activeCat !== 'saved' && d.cat !== activeCat) return false;
     return matchSearch(d);
@@ -2073,7 +2140,12 @@ function renderDealGrid(container) {
   });
 
   if (!list.length) {
-    container.innerHTML = `<div class="list"><div class="empty">${activeCat === 'saved' ? '아직 찜한 공연이 없어요. 마음에 드는 공연 오른쪽 하트(♡)를 눌러 모아 보세요.' : '조건에 맞는 공연 공지가 없습니다.'}</div></div>`;
+    const emptyMsg = (activeCat === 'lottery' && !showClosed)
+      ? '지금 진행 중인 로터리가 없어요. 위 <strong>마감 포함</strong>을 누르면 지난 로터리도 볼 수 있어요.'
+      : (activeCat === 'saved'
+        ? '아직 찜한 공연이 없어요. 마음에 드는 공연 오른쪽 하트(♡)를 눌러 모아 보세요.'
+        : '조건에 맞는 공연 공지가 없습니다.');
+    container.innerHTML = `<div class="list"><div class="empty">${emptyMsg}</div></div>`;
     return;
   }
 
@@ -2142,7 +2214,7 @@ function openDetail(id) {
     <div class="sheet-actions">
       <button class="btn-secondary" type="button" id="sheetSave">${saved ? '♥ 찜 해제' : '♡ 찜하기'}</button>
       ${d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.bookingLabel || '해당 공연 바로가기')} ↗</a>` : ''}
-      ${(d.sourceUrl && !/kai-world\.net|titingtime\.com|reticket\.co\.kr/.test(d.sourceUrl)) ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel)} ↗</a>` : ""}
+      ${d.sourceUrl ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel)} ↗</a>` : ""}
     </div>
   `;
   document.getElementById('backdrop').classList.add('open');
@@ -2180,8 +2252,22 @@ document.getElementById('toggleClosed').addEventListener('click', (e) => {
 
 function renderMain() {
   const main = document.getElementById('main');
-  if (activeCat === 'open') renderOpenTimeline(main);
+  if (activeCat === 'guide') renderGuideTab(main);
+  else if (activeCat === 'open') renderOpenTimeline(main);
   else renderDealGrid(main);
+}
+
+function renderGuideTab(container) {
+  container.innerHTML = `<div class="guide-list">
+    <div class="guide-note">티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 가이드 3편이에요. 카드를 누르면 ymhotdeal.com의 가이드 페이지로 열려요.</div>
+    ${GUIDES.map(g => `<a class="guide-card" href="https://ymhotdeal.com/guide/${g.slug}">
+      <div class="guide-tags">${g.tags.map(t => `<span class="badge b-guide">#${esc(t)}</span>`).join('')}</div>
+      <h3>${esc(g.title)}</h3>
+      <p>${esc(g.summary)}</p>
+      <div class="guide-meta">${esc(g.date)} · 약 ${g.readMin}분</div>
+    </a>`).join('')}
+    <a class="guide-more" href="https://ymhotdeal.com/guide/">전체 가이드 보기 ↗</a>
+  </div>`;
 }
 
 function renderAll() {

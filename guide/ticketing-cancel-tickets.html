@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>예매처별 티켓팅·취소표 잡는 현실 루틴 · 연뮤핫딜 가이드</title>
+<meta name="description" content="NOL 티켓·티켓링크·YES24 티켓·멜론티켓의 취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 티켓팅 전날 세팅을 정리했습니다.">
+<link rel="canonical" href="https://ymhotdeal.com/guide/ticketing-cancel-tickets.html">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F6;
+  --line: #E3E6EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8D94A0;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --red: #D9382E;
+  --red-bg: #FCECEB;
+  --amber: #A15C00;
+  --amber-bg: #FDF3E1;
+  --green: #147A4B;
+  --green-bg: #E7F5EE;
+  --blue: #1D5BD6;
+  --blue-bg: #EAF1FE;
+  --purple: #6A3DC7;
+  --purple-bg: #F2ECFC;
+  --radius-card: 18px;
+  --radius-sm: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0F1013;
+    --card: #191B20;
+    --fill: rgb(255 255 255 / .07);
+    --line: rgb(255 255 255 / .12);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #7A808D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF7B72;
+    --red-bg: rgb(255 123 114 / .16);
+    --amber: #F5B454;
+    --amber-bg: rgb(245 180 84 / .15);
+    --green: #58D092;
+    --green-bg: rgb(88 208 146 / .15);
+    --blue: #78A8FF;
+    --blue-bg: rgb(120 168 255 / .16);
+    --purple: #B695FF;
+    --purple-bg: rgb(182 149 255 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(44px + env(safe-area-inset-bottom)); }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.topnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+.topnav a:active { transform: scale(.97); }
+article { background: var(--card); border-radius: var(--radius-card); padding: 22px 18px 24px; }
+.kicker { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.tag { font-size: 11.5px; font-weight: 700; padding: 3.5px 8px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); }
+.tag.t2 { background: var(--purple-bg); color: var(--purple); }
+.tag.t3 { background: var(--green-bg); color: var(--green); }
+h1 { margin: 0 0 10px; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; }
+.lede { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: var(--quiet); }
+.byline { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--faint); }
+article h2 { margin: 30px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+article p { margin: 0 0 13px; font-size: 15.5px; line-height: 1.78; }
+article ul, article ol { margin: 0 0 14px; padding-left: 20px; }
+article li { margin-bottom: 6px; font-size: 15px; line-height: 1.7; }
+article strong { font-weight: 800; }
+.callout { margin: 16px 0; padding: 13px 14px; border-radius: var(--radius-sm); background: var(--fill); font-size: 14px; line-height: 1.68; }
+.callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+.callout b { font-weight: 800; }
+.table-wrap { margin: 14px -4px 16px; padding-bottom: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+caption { caption-side: top; padding: 0 4px 6px; text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--fill); font-weight: 700; white-space: nowrap; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.readnext { margin-top: 28px; }
+.readnext h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.next-list { display: grid; gap: 8px; }
+.next-card { display: block; padding: 14px 15px; border-radius: 16px; background: var(--card); text-decoration: none; }
+.next-card .n-label { font-size: 11.5px; font-weight: 700; color: var(--blue); }
+.next-card .n-title { margin: 4px 0 3px; font-size: 15px; font-weight: 750; line-height: 1.4; }
+.next-card .n-sub { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
+.foot-links a { text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상단 이동">
+    <a href="../">← 연뮤핫딜</a>
+    <a href="./">← 가이드 목록</a>
+  </nav>
+
+  <article>
+    <div class="kicker">
+      <span class="tag">티켓팅</span>
+      <span class="tag t2">취소표</span>
+      <span class="tag t3">취소수수료</span>
+    </div>
+    <h1>예매처별 티켓팅·취소표 잡는 현실 루틴</h1>
+    <p class="lede">NOL 티켓, 티켓링크, YES24 티켓, 멜론티켓. 규칙은 비슷해도 막히는 자리는 달라요.</p>
+    <p class="byline">2026-12-29 · 약 7분 · 연뮤핫딜 가이드</p>
+
+    <p>티켓팅은 빠른 손보다 미리 끝내 둔 준비에서 갈려요. 같은 시각에 같은 버튼을 눌러도 로그인 화면에서 3분을 날리는 사람이 있고, 20초 만에 결제 창까지 넘어가는 사람이 있거든요. 네 곳의 규칙과 취소표가 풀리는 자리, 제가 쓰는 세팅을 적어 둘게요.</p>
+
+    <h2>예매처 이름부터 정리하면</h2>
+    <p>NOL 티켓은 옛 인터파크 티켓이에요. 2024년 말 놀유니버스 출범 뒤 2025년 봄부터 NOL 티켓으로 이름을 바꿨어요. 검색하면 아직 인터파크 주소가 섞여 나오는데 같은 서비스죠. 지금은 <strong>nol.yanolja.com/ticket</strong>으로 들어가면 돼요.</p>
+    <p>나머지 세 곳은 티켓링크, YES24 티켓, 멜론티켓이에요. 네 곳 다 공연 티켓을 팔지만 취소 마감 시각과 예매수수료, 결제 흐름이 조금씩 달라요. 같은 작품이라도 어디서 사느냐에 따라 남는 돈이 달라지는 이유죠.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>예매처별 기본 규칙 (공연 기준 · 상품별 안내가 우선)</caption>
+        <thead>
+          <tr><th>예매처</th><th>취소 마감</th><th>예매수수료</th><th>기억해 둘 점</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NOL 티켓</td><td>전날이 평일·일요일·공휴일이면 오후 5시, 토요일이면 오전 11시</td><td>공연 장당 2,000원, 연극 1,000원 수준</td><td>옛 인터파크 티켓. 대형 공연은 한 아이디로 여러 기기 동시 접속을 막기도 해요.</td></tr>
+          <tr><td>티켓링크</td><td>행사일 하루 전 오후 5시까지(현장 수령 기준)</td><td>상품별 안내 확인</td><td>매진 공연은 취소표대기 신청이 가능한 경우가 있어요.</td></tr>
+          <tr><td>YES24 티켓</td><td>화~토 공연은 전날 오후 5시, 일·월 공연은 토요일 오전 11시</td><td>뮤지컬·콘서트 장당 2,000원, 연극 1,000원</td><td>공휴일 공연은 전날이 평일이면 오후 5시, 주말이면 토요일 오전 11시예요.</td></tr>
+          <tr><td>멜론티켓</td><td>화~토 공연은 전날 오후 5시, 일·월 공연은 토요일 오전 11시</td><td>장당 2,000원(전화 예매 3,000원)</td><td>좌석을 고르면 5분 안에 결제를 마쳐야 해요. 본인인증이 필요해요.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>표에 적은 건 예매처가 공개한 기본값이에요. 작품마다 상품 상세에 적힌 취소 규정이 우선하니, 결제 전에 예매 페이지의 '취소·환불 안내'를 한 번 펼쳐 보세요.</p>
+
+    <h2>취소수수료, 네 곳이 같은 줄이 있는 이유</h2>
+    <p>네 예매처 모두 소비자분쟁해결기준의 공연업 기준을 따라요. 그래서 공연 티켓은 아래 구간이 거의 똑같아요. 작품별로 따로 정한 규정이 없으면 이 표대로 계산된다고 보면 돼요.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>공연 취소수수료 기본 구간 (네 예매처 공통)</caption>
+        <thead>
+          <tr><th>취소하는 때</th><th>수수료</th><th>메모</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>예매한 날 밤 12시 전</td><td>0원</td><td>예매수수료도 돌려받아요. 시각으로 24시간이 아니라 그날 자정까지예요.</td></tr>
+          <tr><td>예매 후 7일 이내</td><td>0원</td><td>관람일까지 10일이 안 남았으면 아래 구간이 우선 적용돼요.</td></tr>
+          <tr><td>관람일 10일 전까지</td><td>뮤지컬·콘서트·클래식 장당 4,000원, 연극·전시 장당 2,000원</td><td>티켓값의 10%를 넘지 않아요. 3만 원 연극은 1,500원이 빠져요.</td></tr>
+          <tr><td>관람일 9~7일 전</td><td>티켓값의 10%</td><td>하루 차이로 수수료가 몇 배 뛰어요.</td></tr>
+          <tr><td>관람일 6~3일 전</td><td>티켓값의 20%</td><td></td></tr>
+          <tr><td>관람일 2~1일 전</td><td>티켓값의 30%</td><td>마감 시각을 넘기면 이마저도 안 돼요.</td></tr>
+          <tr><td>관람일 당일</td><td>당일 취소가 되는 상품만 90%</td><td>대부분의 공연은 당일 취소·환불이 안 돼요.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>여기서 가장 많이 놓치는 건 <strong>관람일 기준이 먼저</strong>라는 부분이에요. 어제 예매했어도 관람일까지 8일 남았으면 10%가 빠져요. 반대로 20일 남았다면 예매한 지 8일이 지났어도 장당 4,000원(연극은 2,000원)만 내면 되고요. 3만 원짜리 연극은 2,000원이 아니라 1,500원이 빠지죠.</p>
+    <p>예매수수료는 예매한 날 밤 12시가 지나면 취소해도 돌아오지 않아요. 안 갈 공연이면 그날 안에 결정하는 게 이득이죠.</p>
+
+    <h2>취소표는 언제 풀릴까</h2>
+    <p>공식적으로 "이 시각에 취소표가 열린다"고 안내하는 예매처는 없어요. 다만 사람들이 취소를 결심하는 시점은 규정 때문에 어느 정도 몰려요.</p>
+    <ul>
+      <li><strong>예매한 날 밤 12시 직전.</strong> 수수료가 0원인 마지막 시각이라 일정이 꼬인 사람들이 그 전에 취소해요.</li>
+      <li><strong>취소 마감 시각 직전.</strong> 전날 오후 5시, 전날이 토요일이면 오전 11시. 이 시각이 지나면 취소 자체가 안 되니까 몰려요.</li>
+      <li><strong>무통장 입금 기한이 지나는 순간.</strong> 입금하지 않은 예매는 기한이 지나면 자동으로 풀려요. 기한은 예매 화면에 적힌 시각을 봐야 해요.</li>
+      <li><strong>수수료 구간이 오르기 전날.</strong> 관람일 10일 전, 9일 전, 6일 전, 2일 전처럼 요금이 뛰는 날 전에 취소하는 사람이 많아요.</li>
+      <li><strong>공연 전날과 당일 아침.</strong> 못 가게 된 사람들의 취소가 마지막으로 몰리는 구간이죠.</li>
+    </ul>
+    <p>이 시간을 정확히 노려 잡는 건 운이 크게 작용해요. 현실적인 쪽은 대기 알림을 걸어 두고, 한가한 시간대에 한 번씩 들어가 보는 거라고 생각해요. 주말 성수기 공연 취소표는 올라오는 순간에도 몇 초 만에 사라지더라고요.</p>
+    <p>티켓링크는 취소표대기 서비스가 있어요. 예매 화면에서 좌석형·구역형·매수형 중 하나로 신청하면, 좌석이 확보됐을 때 알림톡이나 문자로 알려 주죠. <strong>알림을 받은 뒤 2시간 안에 결제를 마쳐야</strong> 하고(2026년 2월 12일부터 바뀐 기준), 밤 10시~오전 7시 취소건은 다음 날 오전 7시에 안내돼요. 이용료가 붙고 예매를 끝내면 환불되지 않아요.</p>
+
+    <h2>티켓팅 전날 끝내 둘 세팅</h2>
+    <ul>
+      <li>예매처 로그인과 본인인증을 미리 마쳐요. 멜론티켓처럼 예매할 때 본인인증을 요구하는 곳이 있어요.</li>
+      <li>결제수단을 등록해 둬요. 그때 카드 번호를 입력하다가 놓치는 경우가 많아요. 간편결제를 쓰면 비밀번호만으로 끝나죠.</li>
+      <li>받는 방법을 정해요. 현장 수령이면 주소가 필요 없고, 배송이면 미리 주소를 넣어 둬요. 무통장 입금은 기한이 짧아서 불리해요.</li>
+      <li>좌석을 1순위부터 3순위까지 정해요. 고민하는 3초에 좌석이 넘어가요.</li>
+      <li>할인 권종을 미리 확인해요. 예매 화면에서 권종을 안 고르면 할인이 안 붙어요.</li>
+      <li>휴대폰 시계를 맞춰 둬요. 몇 초씩 늦는 경우가 있어요.</li>
+    </ul>
+    <p>PC와 모바일 중 뭐가 유리하냐는 말이 많지만 공식적으로 보장되는 건 없어요. 평소에 결제까지 해 본 기기가 낫다는 게 제 생각이에요. NOL 티켓처럼 한 아이디로 여러 기기 동시 접속을 막는 곳도 있으니 PC와 휴대폰을 같이 켜 두는 건 피하세요. 대기열 화면에서는 새로고침을 누르지 말고 기다리세요. 순번이 뒤로 밀리는 곳이 있어요.</p>
+
+    <h2>자주 날리는 실수들</h2>
+    <ul>
+      <li>전날 밤까지 취소할 수 있다고 생각하기. 일·월요일 공연은 토요일 오전 11시에 이미 끝나요. NOL 티켓은 월요일 공연도 일요일 오후 5시까지라 반나절 차이가 나요.</li>
+      <li>예매 당일 무료를 '24시간'으로 받아들이기.</li>
+      <li>관람일이 가까우면 예매 후 7일도 소용없다는 걸 모르기.</li>
+      <li>구입한 예매처가 아닌 다른 곳에서 취소하려 하기. 취소는 산 곳에서만 돼요.</li>
+      <li>무통장 입금을 걸어 두고 잊기. 기한이 지나면 자동으로 취소돼요.</li>
+      <li>복합결제(카드와 포인트 등)로 산 티켓을 부분 취소하려다 막히기.</li>
+      <li>취소한 뒤 다시 예매하면 원래 좌석을 잡을 수 있다고 믿기. 보장되지 않아요.</li>
+    </ul>
+
+    <div class="callout warn"><b>이건 꼭 기억하세요.</b> 취소표에 공식 오픈 시각은 없어요. 사람들이 움직이는 건 수수료 구간과 취소 마감 시각 직전이에요. 이 두 가지만 적어 두면 절반은 알고 들어가는 셈이죠.</div>
+  </article>
+
+  <section class="readnext" aria-label="이어 읽기">
+    <h2>이어 읽기</h2>
+    <div class="next-list">
+      <a class="next-card" href="lottery-rush-surprise-discount.html">
+        <div class="n-label">할인 방식</div>
+        <div class="n-title">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</div>
+        <p class="n-sub">네 가지 방식을 표로 비교하고, 조건을 못 맞췄을 때 생기는 일을 정리했어요.</p>
+      </a>
+      <a class="next-card" href="opera-glass-seat-guide.html">
+        <div class="n-label">좌석·장비</div>
+        <div class="n-title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</div>
+        <p class="n-sub">대극장 1~3층 거리감, 8배·10배·12배 차이, 시야제한석 체크 포인트.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="foot-links" aria-label="안내 페이지">
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div>연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
+  </footer>
+</div>
+</body>
+</html>

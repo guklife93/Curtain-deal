@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까 · 연뮤핫딜 가이드</title>
+<meta name="description" content="로터리, 현장할인, 깜짝할인, 타임특가의 차이를 표로 비교하고, 현장 매표소 유의점과 할인 조건 함정, 실패를 줄이는 루틴을 정리했습니다.">
+<link rel="canonical" href="https://ymhotdeal.com/guide/lottery-rush-surprise-discount.html">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F6;
+  --line: #E3E6EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8D94A0;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --red: #D9382E;
+  --red-bg: #FCECEB;
+  --amber: #A15C00;
+  --amber-bg: #FDF3E1;
+  --green: #147A4B;
+  --green-bg: #E7F5EE;
+  --blue: #1D5BD6;
+  --blue-bg: #EAF1FE;
+  --purple: #6A3DC7;
+  --purple-bg: #F2ECFC;
+  --radius-card: 18px;
+  --radius-sm: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0F1013;
+    --card: #191B20;
+    --fill: rgb(255 255 255 / .07);
+    --line: rgb(255 255 255 / .12);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #7A808D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF7B72;
+    --red-bg: rgb(255 123 114 / .16);
+    --amber: #F5B454;
+    --amber-bg: rgb(245 180 84 / .15);
+    --green: #58D092;
+    --green-bg: rgb(88 208 146 / .15);
+    --blue: #78A8FF;
+    --blue-bg: rgb(120 168 255 / .16);
+    --purple: #B695FF;
+    --purple-bg: rgb(182 149 255 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(44px + env(safe-area-inset-bottom)); }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.topnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+.topnav a:active { transform: scale(.97); }
+article { background: var(--card); border-radius: var(--radius-card); padding: 22px 18px 24px; }
+.kicker { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.tag { font-size: 11.5px; font-weight: 700; padding: 3.5px 8px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); }
+.tag.t2 { background: var(--purple-bg); color: var(--purple); }
+.tag.t3 { background: var(--green-bg); color: var(--green); }
+h1 { margin: 0 0 10px; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; }
+.lede { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: var(--quiet); }
+.byline { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--faint); }
+article h2 { margin: 30px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+article p { margin: 0 0 13px; font-size: 15.5px; line-height: 1.78; }
+article ul, article ol { margin: 0 0 14px; padding-left: 20px; }
+article li { margin-bottom: 6px; font-size: 15px; line-height: 1.7; }
+article strong { font-weight: 800; }
+.callout { margin: 16px 0; padding: 13px 14px; border-radius: var(--radius-sm); background: var(--fill); font-size: 14px; line-height: 1.68; }
+.callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+.callout b { font-weight: 800; }
+.table-wrap { margin: 14px -4px 16px; padding-bottom: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+caption { caption-side: top; padding: 0 4px 6px; text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--fill); font-weight: 700; white-space: nowrap; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.readnext { margin-top: 28px; }
+.readnext h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.next-list { display: grid; gap: 8px; }
+.next-card { display: block; padding: 14px 15px; border-radius: 16px; background: var(--card); text-decoration: none; }
+.next-card .n-label { font-size: 11.5px; font-weight: 700; color: var(--blue); }
+.next-card .n-title { margin: 4px 0 3px; font-size: 15px; font-weight: 750; line-height: 1.4; }
+.next-card .n-sub { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
+.foot-links a { text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상단 이동">
+    <a href="../">← 연뮤핫딜</a>
+    <a href="./">← 가이드 목록</a>
+  </nav>
+
+  <article>
+    <div class="kicker">
+      <span class="tag">로터리</span>
+      <span class="tag t2">현장할인</span>
+      <span class="tag t3">타임특가</span>
+    </div>
+    <h1>로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</h1>
+    <p class="lede">이름만 보면 다 '싸게 보는 방법' 같죠. 실제로는 돈을 내는 시점도, 티켓을 받는 곳도, 취소가 되는지도 달라요.</p>
+    <p class="byline">2026-12-29 · 약 8분 · 연뮤핫딜 가이드</p>
+
+    <p>핫딜 목록을 보다 보면 40%, 50% 숫자가 먼저 눈에 들어와요. 막상 예매하려고 들어가면 조건이 달라서 헤매게 되죠. 로터리는 응모한다고 티켓이 바로 오는 게 아니고, 현장할인은 매표소에 가야 하고, 깜짝할인은 드레스코드나 증빙이 붙어 있기도 해요. 네 가지를 같은 줄에 놓고 비교해 둘게요.</p>
+
+    <h2>네 가지 방식을 한 표로</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>할인 방식별 비교 (2026-12-29 기준, 작품별 공지가 우선)</caption>
+        <thead>
+          <tr><th>방식</th><th>돈 내는 때</th><th>티켓 받는 곳</th><th>좌석·등급</th><th>취소·환불</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>로터리</td><td>응모할 때 결제(예: 50,000원)</td><td>당첨되면 공연 당일 매표소</td><td>등급·좌석 랜덤</td><td>낙첨은 전액 환불, 당첨 후에는 교환·환불 불가</td></tr>
+          <tr><td>현장할인</td><td>공연장 매표소에서 당일 결제</td><td>매표소에서 바로</td><td>남은 좌석, 회차별 조건</td><td>공연·회차별 안내에 따름</td></tr>
+          <tr><td>깜짝할인</td><td>온라인 예매 때 할인 권종 적용</td><td>예매처 안내에 따라 다름</td><td>권종마다 다름</td><td>예매처 취소 규정 그대로</td></tr>
+          <tr><td>타임특가</td><td>정해진 판매 기간에 온라인 결제</td><td>예매처 안내에 따라 다름</td><td>대상 회차·등급 한정</td><td>예매처 취소 규정 그대로</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>표만 보면 다 비슷해 보이죠. 실제로 갈리는 건 조건을 못 맞췄을 때예요. 하나씩 풀어 볼게요.</p>
+
+    <h2>로터리: 응모 전에 일정부터 정해야 해요</h2>
+    <p>로터리는 추첨이에요. 회차당 몇십 매에서 백 매쯤을 뽑고, 응모할 때 티켓값을 먼저 결제해요. 프랑스 뮤지컬 〈로미오와 줄리엣〉은 회차당 100매, 1인 2매, 50,000원으로 응모를 받았어요. 낙첨되면 전액 돌려받고, 당첨되면 그 값에 티켓이 확정되죠. 좌석은 등급도 자리도 랜덤이에요. VIP가 나올 수도, A석이 나올 수도 있어요.</p>
+    <p>가장 큰 함정은 당첨 후 교환·환불이 안 된다는 점이에요. 응모할 때는 싸게 보겠다는 마음이 앞서는데, 막상 당첨되고 나면 그 날 못 가게 되는 일이 생겨요. 그때는 티켓값을 그냥 날리게 되죠. 그러니 응모 전에 회차별 일정을 캘린더에 박아 두고, 여러 회차에 걸었다면 전부 갈 수 있는지 먼저 따져 보세요. 중복 당첨되는 경우도 있어요.</p>
+    <p>응모는 신용카드만 받는 경우가 있고, 당첨 발표 뒤 정해진 시간 안에 결제나 당첨 확인을 마쳐야 확정되는 방식도 있어요. 알림을 놓치면 기회가 넘어가니 발표 시각도 같이 메모해 두세요.</p>
+
+    <h2>현장할인: 매표소 앞에서 갈리는 것들</h2>
+    <p>현장할인은 공연 당일 매표소에서 결제하는 방식인데, 두 갈래로 나뉘어요. 하나는 그날 바로 값을 깎아 주는 현장 쿠폰이에요. 아가사는 현장 50% 할인쿠폰 실물을 공개하는 이벤트를 열었죠. 다른 하나는 유료 티켓을 산 사람에게 다음에 쓸 할인권을 주는 경우예요. 얼음나무 숲은 12월 29일부터 1월 3일까지 유료 티켓 1매당 50% 할인권 2매를 줘요.</p>
+    <p>앞의 것은 매표소에서 바로 깎아 주니까 간단해요. 문제는 뒤의 것이죠. 다음 관람에 쓰는 할인권이라 이 공연을 한 번 더 볼지, 같이 간 사람이 쓸지에 따라 쓸모가 달라져요. 어떤 회차에 쓸 수 있는지, 재관람 할인과 겹쳐도 되는지를 공지에서 확인해야 하고요.</p>
+    <p>매표소에 갈 때는 신분증과 할인 증빙을 꼭 챙기세요. 대상 확인이 필요한 권종은 현장에서 서류를 보고, 없으면 정가 차액을 내야 입장할 수 있어요. 재관람 할인처럼 실물 티켓을 요구하는 경우도 있으니 집을 나서기 전에 지갑을 한 번 열어 보세요. 수량이 한정된 경우가 많아서 매표소 운영 시간 직전에 도착하는 게 안전해요. 공연 시작 직전에는 줄이 길어져요.</p>
+
+    <h2>깜짝할인: 조건을 못 맞추면 할인이 사라져요</h2>
+    <p>깜짝할인은 예매처에 특정 이름으로 올라오는 할인이에요. 넵프라이즈, 엔젤티켓, 생일 기념 타임세일, 드레스코드 이벤트처럼 이름이 붙어 있죠. 할인율은 보통 35~50%인데 조건이 함께 붙어요.</p>
+    <p>피장파장의 오류는 드레스코드 이벤트로 전석 45%를 걸었어요. 어떤 색이나 아이템을 갖춰 입어야 하는지는 원문 공지에 있으니 예매 전에 확인해야 하고요. 리플리는 회차별로 할인권이 달라서 3회차 40%, 5회차 50%였어요. 하트셉수트처럼 예매처 이벤트(엔젤티켓)로 40%가 붙는 경우도 있고요.</p>
+    <p>문제는 예매할 때 권종을 잘못 고르거나 조건을 못 맞추는 경우예요. 할인 권종은 보통 하나만 고를 수 있고, 조기예매·재관람·학생 할인처럼 다른 할인과 같이 못 쓰는 경우가 많아요. 조건을 못 맞추면 공연 당일 매표소에서 정가와의 차액을 내야 해요. 싸게 산 줄 알았는데 나중에 돈을 더 내는 꼴이 되죠.</p>
+
+    <h2>타임특가: 기간과 회차가 따로 놀아요</h2>
+    <p>타임특가는 예매처나 제작사가 정한 기간 안에 특정 회차를 정률로 깎아 주는 방식이에요. 12월 21일부터 31일까지, 12월 22일부터 1월 10일 회차를 전석 40%로 판다는 식이죠.</p>
+    <p>헷갈리는 건 판매 기간과 대상 회차가 따로 놀 때예요. 판매는 12월 31일에 끝나는데 대상 회차는 1월 17일까지인 경우가 있어요. 내가 보려는 날짜가 대상 회차에 들어가는지, 판매 마감은 몇 시인지 둘 다 봐야 하죠. 공지에는 마감 시각이 잘려 있는 경우가 많아서 예매 화면이나 원문 공지를 확인해야 정확해요.</p>
+    <p>같은 작품에 타임특가가 두 개 붙기도 해요. 언더 문보우는 전석 50%와 전석 40%가 따로 진행됐고, 앨런 튜링은 35%와 25%가 각각 있었어요. 대상 회차가 겹치면 더 깎아 주는 쪽을 고르면 되고요. 잔여석 한정이라 주말 저녁보다 평일 낮이 남아 있기 쉬워요.</p>
+
+    <h2>할인율 숫자만 보고 속지 않으려면</h2>
+    <p>할인율이 높다고 무조건 남는 건 아니에요. 결제 전에 볼 것이 몇 가지 있어요.</p>
+    <ul>
+      <li>어느 등급까지 붙는지. '전석 40%'가 아니라 'R석 40%'면 VIP는 빠질 수 있어요.</li>
+      <li>대상 회차가 얼마나 되는지. 3주인지 이틀인지에 따라 내가 갈 수 있는 날이 갈려요.</li>
+      <li>내가 고르는 좌석의 실제 결제 금액. 정가에서 할인한 값에 예매수수료를 더해 비교하세요.</li>
+      <li>증빙 조건. 신분증, 학생증, 실물 티켓, 드레스코드가 붙으면 당일 챙길 것이 늘어요.</li>
+      <li>다른 할인과 겹치는지. 조기예매와 재관람은 같이 못 쓰는 경우가 많아요.</li>
+      <li>취소 규정. 할인으로 샀다고 취소가 쉬워지는 건 없어요. 예매한 곳의 규정 그대로예요.</li>
+    </ul>
+
+    <h2>실패를 줄이는 루틴</h2>
+    <ol>
+      <li>공지 원문부터 봐요. 제작사 인스타그램이나 X의 공지 사진, 예매처 상세의 '할인정보'와 '유의사항' 순이에요.</li>
+      <li>판매 마감 시각과 대상 회차를 캘린더에 적고, 마감 30분 전과 시작 시각에 알림을 걸어요.</li>
+      <li>증빙을 미리 챙겨요. 신분증은 가방에, 실물 티켓은 티켓북에, 학생증은 사진이 보이게 넣어 둬요.</li>
+      <li>현장할인은 매표소 운영 시간보다 20~30분 일찍 가요.</li>
+      <li>로터리는 '당첨되면 무조건 간다'는 마음이 들 때만 응모해요.</li>
+    </ol>
+
+    <div class="callout warn"><b>숫자보다 조건이 먼저예요.</b> 공지에 적힌 조건을 안 읽고 할인율만 보고 결제하면, 싸게 보려다 오히려 손해가 되기 쉬워요. 시간이 없으면 예매처 안내문의 '유의사항' 첫 줄만이라도 읽어 보세요.</div>
+  </article>
+
+  <section class="readnext" aria-label="이어 읽기">
+    <h2>이어 읽기</h2>
+    <div class="next-list">
+      <a class="next-card" href="ticketing-cancel-tickets.html">
+        <div class="n-label">티켓팅</div>
+        <div class="n-title">예매처별 티켓팅·취소표 잡는 현실 루틴</div>
+        <p class="n-sub">취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전 세팅.</p>
+      </a>
+      <a class="next-card" href="opera-glass-seat-guide.html">
+        <div class="n-label">좌석·장비</div>
+        <div class="n-title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</div>
+        <p class="n-sub">대극장 1~3층 거리감, 8배·10배·12배 차이, 시야제한석 체크 포인트.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="foot-links" aria-label="안내 페이지">
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div>연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
+  </footer>
+</div>
+</body>
+</html>

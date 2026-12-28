@@ -2,7 +2,7 @@
 
 뮤지컬·연극 로터리 · 티켓오픈 · 타임세일 · 현장할인을 한 페이지에 모아 보여 주는 공개 웹페이지입니다.
 
-- 라이브 주소: https://guklife93.github.io/curtain-deal/
+- 라이브 주소: https://guklife93.github.io/Curtain-deal/
 - 데이터 기준일: 2026-12-29 (KST)
 - 구성: 단일 정적 파일 `index.html` (외부 라이브러리 없음, GitHub Pages 정적 호스팅)
 

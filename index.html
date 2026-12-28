@@ -645,6 +645,11 @@ footer {
   background: var(--fill);
   color: var(--text);
 }
+.sheet-actions .btn-primary,
+.sheet-actions .btn-secondary {
+  padding: 0 8px;
+  font-size: 13.5px;
+}
 
 /* Guide tab & footer links */
 .guide-list {
@@ -2337,7 +2342,7 @@ function openDetail(id) {
     <div class="sheet-actions">
       <button class="btn-secondary" type="button" id="sheetSave">${saved ? '♥ 찜 해제' : '♡ 찜하기'}</button>
       ${(d.bookingLinks && d.bookingLinks.length)
-        ? d.bookingLinks.map((b, i) => `<a class="${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.label)}${b.exclusive ? (d.saleType === 'presale' ? ' (선예매 단독)' : ' (단독)') : ' 예매하기'} ↗</a>`).join('')
+        ? d.bookingLinks.map((b, i) => `<a class="${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.label)}${b.exclusive ? (d.saleType === 'presale' ? '\u00A0(선예매\u00A0단독)' : '\u00A0(단독)') : '\u00A0예매하기'}\u00A0↗</a>`).join('')
         : (d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.bookingLabel || '해당 공연 바로가기')} ↗</a>` : '')}
       ${d.sourceUrl ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel)} ↗</a>` : ""}
     </div>

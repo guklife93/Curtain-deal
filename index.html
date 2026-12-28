@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>커튼딜 · 뮤지컬·연극 할인·로터리·티켓오픈</title>
+<title>커튼딜 · 티켓오픈 · 로터리 · 타임특가</title>
 <style>
 :root {
   --ground: #F6F7F9;
@@ -24,7 +24,7 @@
   --blue-bg: #EAF1FE;
   --purple: #6A3DC7;
   --purple-bg: #F2ECFC;
-  --radius-card: 20px;
+  --radius-card: 18px;
   --radius-sm: 12px;
   --shadow-float: 0 12px 36px rgb(0 0 0 / .16);
 }
@@ -77,15 +77,13 @@ button:active { transform: scale(.97); }
 a { color: inherit; }
 
 .wrap {
-  max-width: 980px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
 }
 
 /* Header */
-.top {
-  margin-bottom: 12px;
-}
+.top { margin-bottom: 12px; }
 .title-row {
   display: flex;
   align-items: center;
@@ -115,48 +113,6 @@ a { color: inherit; }
   border-radius: 999px;
 }
 
-/* Truth notice */
-.truth-note {
-  background: var(--card);
-  border-radius: 16px;
-  padding: 12px 14px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--quiet);
-  margin-bottom: 14px;
-}
-.truth-note strong {
-  color: var(--text);
-  font-weight: 700;
-}
-
-/* Ticketing quick links */
-.ticketers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.ticketer-link {
-  min-height: 44px;
-  padding: 0 13px;
-  border-radius: 12px;
-  background: var(--card);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: transform 120ms ease-out;
-}
-.ticketer-link:active { transform: scale(.97); }
-.ticketer-link .arr {
-  color: var(--quiet);
-  font-size: 12px;
-}
-
 /* Category Tabs */
 .tabs-wrap {
   min-width: 0;
@@ -173,7 +129,7 @@ a { color: inherit; }
 }
 .tab {
   min-height: 44px;
-  padding: 0 15px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--card);
   color: var(--quiet);
@@ -183,6 +139,7 @@ a { color: inherit; }
   align-items: center;
   gap: 6px;
   transition: transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out;
+  white-space: nowrap;
 }
 .tab.active {
   background: var(--key);
@@ -191,6 +148,27 @@ a { color: inherit; }
 .tab .cnt {
   font-size: 12px;
   opacity: .72;
+}
+
+/* Sub-filter for Ticket Open (전체 / 선예매 / 일반예매) */
+.subfilter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.subchip {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.subchip.active {
+  background: var(--blue-bg);
+  color: var(--blue);
 }
 
 /* Controls */
@@ -232,7 +210,6 @@ a { color: inherit; }
   font-size: 13px;
   font-weight: 600;
   color: var(--quiet);
-  transition: transform 120ms ease-out;
   white-space: nowrap;
 }
 .toggle-closed.active {
@@ -240,43 +217,91 @@ a { color: inherit; }
   color: var(--on-key);
 }
 
-/* Ad Slot (subtle, non-intrusive) */
-.ad-slot {
-  background: var(--card);
-  border-radius: 16px;
-  padding: 12px 14px;
-  margin: 12px 0;
+/* Timeline Group Header */
+.day-group {
+  margin-top: 16px;
+}
+.day-group:first-child { margin-top: 4px; }
+.day-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  padding: 0 2px 8px;
 }
-.ad-slot .ad-tag {
-  font-size: 11px;
+.day-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.day-head .today-tag {
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--quiet);
-  background: var(--fill);
-  padding: 3px 7px;
-  border-radius: 6px;
-  flex-shrink: 0;
+  color: var(--red);
+  background: var(--red-bg);
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
 }
-.ad-slot .ad-copy {
-  flex: 1;
-  min-width: 0;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.ad-slot .ad-copy strong {
-  display: block;
-  font-size: 13px;
-  color: var(--text);
-}
-.ad-slot .ad-copy span {
-  color: var(--quiet);
+.day-head .day-cnt {
   font-size: 12px;
+  color: var(--quiet);
+  font-weight: 600;
 }
 
-/* List / Grid */
+.timeline-list {
+  display: grid;
+  gap: 8px;
+}
+.open-row {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 13px 14px;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  text-align: left;
+  transition: transform 120ms ease-out;
+  width: 100%;
+}
+.open-time {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+  padding-top: 1px;
+}
+.open-time small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--quiet);
+  margin-top: 2px;
+}
+.open-body { min-width: 0; }
+.open-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.open-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.open-meta {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.35;
+}
+
+/* Deal Cards Grid (for Lottery / Timesale / Onsite / Surprise / Saved / All) */
 .list {
   display: grid;
   grid-template-columns: 1fr;
@@ -292,10 +317,10 @@ a { color: inherit; }
 .deal {
   background: var(--card);
   border-radius: var(--radius-card);
-  padding: 16px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   text-align: left;
   transition: transform 120ms ease-out;
   width: 100%;
@@ -311,19 +336,21 @@ a { color: inherit; }
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
   align-items: center;
 }
 .badge {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
-  padding: 4px 8px;
+  padding: 3.5px 7.5px;
   border-radius: 999px;
   line-height: 1.2;
 }
 .b-timesale { background: var(--red-bg); color: var(--red); }
 .b-lottery { background: var(--purple-bg); color: var(--purple); }
 .b-open { background: var(--blue-bg); color: var(--blue); }
+.b-presale { background: var(--purple-bg); color: var(--purple); }
+.b-general { background: var(--blue-bg); color: var(--blue); }
 .b-onsite { background: var(--green-bg); color: var(--green); }
 .b-surprise { background: var(--amber-bg); color: var(--amber); }
 .b-warn { background: var(--amber-bg); color: var(--amber); }
@@ -331,9 +358,9 @@ a { color: inherit; }
 
 .bookmark-btn {
   flex-shrink: 0;
-  min-width: 44px;
-  min-height: 44px;
-  margin: -8px -8px -8px 0;
+  min-width: 40px;
+  min-height: 40px;
+  margin: -6px -6px -6px 0;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
@@ -361,12 +388,12 @@ a { color: inherit; }
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   background: var(--fill);
   border-radius: var(--radius-sm);
 }
 .deal-benefit strong {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
   color: var(--text);
 }
@@ -384,12 +411,9 @@ a { color: inherit; }
   font-size: 13px;
   color: var(--quiet);
 }
-.deal-rows .row {
-  display: flex;
-  gap: 8px;
-}
+.deal-rows .row { display: flex; gap: 8px; }
 .deal-rows .k {
-  flex: 0 0 64px;
+  flex: 0 0 62px;
   color: var(--faint);
   font-weight: 600;
 }
@@ -399,26 +423,65 @@ a { color: inherit; }
   color: var(--text);
 }
 .deal-warn-line {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--amber);
   font-weight: 600;
 }
 
+/* Truth notice & Ad Slot */
+.truth-note {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--quiet);
+  margin: 14px 0 10px;
+}
+.truth-note strong { color: var(--text); font-weight: 700; }
+
+.ad-slot {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ad-slot .ad-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--quiet);
+  background: var(--fill);
+  padding: 3px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.ad-slot .ad-copy {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.ad-slot .ad-copy strong { display: block; color: var(--text); }
+.ad-slot .ad-copy span { color: var(--quiet); font-size: 11.5px; }
+
 .empty {
   grid-column: 1 / -1;
   background: var(--card);
   border-radius: var(--radius-card);
-  padding: 36px 20px;
+  padding: 34px 20px;
   text-align: center;
   color: var(--quiet);
   font-size: 14px;
 }
 
-/* Footer */
 footer {
-  margin-top: 22px;
-  padding: 14px 4px 0;
+  margin-top: 18px;
+  padding: 12px 4px 0;
   font-size: 12px;
   line-height: 1.55;
   color: var(--quiet);
@@ -454,7 +517,7 @@ footer {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .sheet-title {
   margin: 8px 0 4px;
@@ -474,7 +537,7 @@ footer {
 }
 .detail-list {
   display: grid;
-  gap: 10px;
+  gap: 9px;
   margin: 14px 0;
 }
 .detail-item {
@@ -505,10 +568,11 @@ footer {
 }
 .sheet-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .btn-primary, .btn-secondary {
-  flex: 1;
+  flex: 1 1 140px;
   min-height: 46px;
   border-radius: 14px;
   font-size: 14px;
@@ -517,7 +581,8 @@ footer {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: transform 120ms ease-out;
+  padding: 0 12px;
+  text-align: center;
 }
 .btn-primary {
   background: var(--key);
@@ -537,7 +602,7 @@ footer {
         <h1>커튼딜</h1>
         <div class="meta-pill">기준일 2026.12.29</div>
       </div>
-      <p>뮤지컬·연극 로터리 · 티켓오픈 · 타임세일 · 현장할인</p>
+      <p>티켓오픈(선예매·일반예매) 시간대별 · 로터리 · 타임특가 · 현장할인</p>
     </div>
   </header>
 
@@ -545,7 +610,9 @@ footer {
     <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
   </div>
 
-  <div class="controls">
+  <div class="subfilter" id="subfilter" style="display:none"></div>
+
+  <div class="controls" id="controls">
     <input class="search-box" id="search" type="search" placeholder="공연명, 공연장, 예매처 검색">
     <select class="select-box" id="sort" aria-label="정렬">
       <option value="urgent">마감·오픈 임박순</option>
@@ -555,39 +622,23 @@ footer {
     <button class="toggle-closed" id="toggleClosed" type="button">마감 포함</button>
   </div>
 
-  <nav class="ticketers" aria-label="공식 예매처 바로가기">
-    <a class="ticketer-link" href="https://nol.yanolja.com/ticket" target="_blank" rel="noopener noreferrer"><span>NOL 티켓</span><span class="arr">↗</span></a>
-    <a class="ticketer-link" href="https://ticket.yes24.com" target="_blank" rel="noopener noreferrer"><span>YES24 티켓</span><span class="arr">↗</span></a>
-    <a class="ticketer-link" href="https://www.ticketlink.co.kr" target="_blank" rel="noopener noreferrer"><span>티켓링크</span><span class="arr">↗</span></a>
-    <a class="ticketer-link" href="https://ticket.melon.com" target="_blank" rel="noopener noreferrer"><span>멜론티켓</span><span class="arr">↗</span></a>
-    <a class="ticketer-link" href="https://booking.naver.com" target="_blank" rel="noopener noreferrer"><span>네이버 예약</span><span class="arr">↗</span></a>
-  </nav>
+  <main id="main"></main>
 
   <div class="truth-note">
-    <strong>사실 그대로 안내 원칙:</strong> 확인된 공지 내용만 적고, 할인율·대상 회차·마감 시각이 공지 본문에서 빠져 있거나 출처 간 날짜가 다르면 임의로 추측하지 않고 <strong>“원문 확인 필요”</strong>로 표시합니다. 예매 전 반드시 공식 원문을 확인하세요.
+    <strong>사실 그대로 안내 원칙:</strong> 확인된 공식 공지 내용만 적고, 할인율·대상 회차·마감 시각이 빠져 있거나 출처 간 날짜가 다르면 임의로 추측하지 않고 <strong>“원문 확인 필요”</strong>로 표시합니다. 각 항목을 누르면 해당 작품 전용 예매·공지 페이지로 바로 이동합니다.
   </div>
 
   <div class="ad-slot" aria-label="배너 광고 자리 예시">
     <span class="ad-tag">AD 자리</span>
     <div class="ad-copy">
-      <strong>제휴 · 배너 광고 영역 (상단 1칸)</strong>
+      <strong>제휴 · 배너 광고 영역</strong>
       <span>오페라글라스 · 관극 방석 · 티켓북 등 제휴 배너 또는 애드센스/애드핏 연결 가능</span>
     </div>
   </div>
 
-  <main class="list" id="list"></main>
-
-  <div class="ad-slot" aria-label="하단 배너 광고 자리 예시">
-    <span class="ad-tag">AD 자리</span>
-    <div class="ad-copy">
-      <strong>제휴 · 배너 광고 영역 (하단 1칸)</strong>
-      <span>지방 원정 숙소 · KTX 예매 등 뮤덕 필수 제휴 링크 배치 추천</span>
-    </div>
-  </div>
-
   <footer>
-    데이터 기준: 2026-12-29 KST 공개 검색·수집 공지 기준(ReTicket, 카이월드, 제작사 공식 SNS·예매처 안내).<br>
-    모든 가격·잔여석·마감 시각·할인 적용 회차는 예고 없이 변동되거나 매진될 수 있습니다. 본 페이지는 예매를 대행하지 않으며, 각 항목의 상세 화면에서 확인된 출처 원문으로 이동합니다.
+    데이터 기준: 2026-12-29 KST 공개 검색·수집 공지(카이월드, ReTicket, NOL 티켓, 티켓링크, YES24 티켓, 멜론티켓, 예술의전당, 세종문화회관, 제작사 공식 SNS).<br>
+    모든 가격·잔여석·마감 시각·할인 조건은 예고 없이 변동되거나 매진될 수 있습니다. 예매 전 반드시 상세 화면의 공식 링크에서 직접 확인하세요.
   </footer>
 </div>
 
@@ -598,9 +649,885 @@ footer {
 <script>
 const TODAY = '2026-12-29';
 
-// Verified factual records as of 2026-12-29 KST.
-// Any missing or conflicting detail is explicitly marked rather than invented.
 const DEALS = [
+  // ============== 티켓오픈 (오늘 2026-12-29 포함, 선예매·일반예매 시간대별) ==============
+  {
+    id: 'open-twocities-5',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '뮤지컬',
+    title: '두 도시 이야기 (5차 마지막)',
+    eventName: '5차 마지막 예매 오픈',
+    venue: '광림아트센터 BBCH홀',
+    openDate: '2026-12-29',
+    openTime: '11:00',
+    benefit: '11:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 11:00 오픈',
+    targetDates: '2027-01-26 ~ 2027-02-08',
+    sortDate: '2026-12-29T11:00',
+    platform: 'NOL 티켓',
+    rules: '회차별 1인 4매 제한. 정가: VIP 160,000 / R 140,000 / S 110,000 / A 80,000원.',
+    caution: '일부 회차·좌석은 단체 판매로 사전 마감될 수 있습니다.',
+    noticedAt: '2026-12-23',
+    bookingLabel: '두 도시 이야기 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26013098',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-somaek-3',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '뮤지컬',
+    title: '소맥거핀 찰칵! 세계여행 (3차)',
+    eventName: '3차 예매 오픈',
+    venue: '서울 어린이대공원 아트센터',
+    openDate: '2026-12-29',
+    openTime: '11:00',
+    benefit: '11:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 11:00 오픈',
+    targetDates: '2027-02-02 ~ 2027-03-01',
+    sortDate: '2026-12-29T11:00',
+    platform: 'NOL 티켓',
+    rules: '세부 매수·가격은 예매 페이지에서 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '소맥거핀 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26013954',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-sweeney-4',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '뮤지컬',
+    title: '스위니토드 10주년 (4차)',
+    eventName: '4차 예매 오픈',
+    venue: '디큐브 링크아트센터',
+    openDate: '2026-12-29',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 14:00 오픈',
+    targetDates: '2027-02-09 ~ 2027-03-01',
+    sortDate: '2026-12-29T14:00',
+    platform: 'NOL 티켓',
+    rules: '세부 좌석별 가격·매수 제한은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-23',
+    bookingLabel: '스위니토드 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26014509',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-mreve',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '뮤지컬',
+    title: '미스터 이브',
+    eventName: 'NOL 공식 일반예매 오픈',
+    venue: 'KT&G 상상마당 대치아트홀',
+    openDate: '2026-12-29',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 14:00 오픈',
+    targetDates: '2027-02-01 19:30 (단일 회차)',
+    sortDate: '2026-12-29T14:00',
+    platform: 'NOL 티켓',
+    rules: '가격·매수 제한은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-23',
+    bookingLabel: '미스터 이브 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26017831',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-whiteclover-1',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '뮤지컬',
+    title: '화이트 클로버 (1차)',
+    eventName: '1차 티켓 오픈',
+    venue: 'et theatre 1 (이티 씨어터 원)',
+    openDate: '2026-12-29',
+    openTime: '14:00',
+    benefit: '14:00 오픈 · R석 66,000원',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 14:00 오픈',
+    targetDates: '2027-02-02 ~ 2027-02-14 (전체 공연 ~4/11)',
+    sortDate: '2026-12-29T14:00',
+    platform: '티켓링크 (단독판매)',
+    rules: 'R석 66,000원. 프리뷰 할인 50%(2/2~2/9), 조기예매 30%(12/29~1/4) 등 공식 안내됨.',
+    caution: '',
+    noticedAt: '2026-12-24',
+    bookingLabel: '화이트 클로버 예매하기',
+    bookingUrl: 'https://facility.ticketlink.co.kr/product/67880',
+    sourceLabel: '티켓링크 공식 공지',
+    sourceUrl: 'https://www.ticketlink.co.kr/help/notice/66887',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-kimchangok-pt',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '토크콘서트',
+    title: '김창옥 토크콘서트 시즌5 - 평택',
+    eventName: '일반 예매 오픈',
+    venue: '평택아트센터 대공연장',
+    openDate: '2026-12-29',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 14:00 오픈',
+    targetDates: '2027-02-28',
+    sortDate: '2026-12-29T14:00',
+    platform: 'NOL 티켓',
+    rules: '세부 좌석·가격은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '김창옥 평택 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26018057',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-kimkyungho-sn',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '콘서트',
+    title: '김경호 발라드를 위한 時 - 성남',
+    eventName: '일반 예매 오픈',
+    venue: '성남아트리움 대극장',
+    openDate: '2026-12-29',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 14:00 오픈',
+    targetDates: '2027-03-13',
+    sortDate: '2026-12-29T14:00',
+    platform: 'NOL 티켓',
+    rules: '세부 좌석·가격은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '김경호 성남 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26018048',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-yoonlyn-ic',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '콘서트',
+    title: '윤민수 × 린 이천 콘서트',
+    eventName: '일반 예매 오픈',
+    venue: '이천아트홀 대공연장',
+    openDate: '2026-12-29',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 14:00 오픈',
+    targetDates: '2027-02-20',
+    sortDate: '2026-12-29T14:00',
+    platform: 'NOL 티켓',
+    rules: '세부 좌석·가격은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '윤민수×린 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26018081',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-beethoven-pre',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '클래식',
+    title: '위대한 베토벤 (유료회원 선예매)',
+    eventName: '예술의전당 유료회원 선예매',
+    venue: '예술의전당 콘서트홀',
+    openDate: '2026-12-29',
+    openTime: '15:00',
+    benefit: '15:00 유료회원 선예매',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 15:00 오픈 (일반예매 12/30 15:00)',
+    targetDates: '2027-03-03 19:30',
+    sortDate: '2026-12-29T15:00',
+    platform: '예술의전당',
+    rules: '예술의전당 유료회원 대상 선예매입니다.',
+    caution: '',
+    noticedAt: '2026-12-24',
+    bookingLabel: '예술의전당 공연 페이지',
+    bookingUrl: 'https://www.sac.or.kr/site/main/show/show_view?SN=87285',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-zb1-pre',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '콘서트',
+    title: '제로베이스원 INTO THE V 서울 (팬클럽 선예매)',
+    eventName: 'ZEROSE 4기 팬클럽 선예매',
+    venue: '서울 (멜론티켓 상세 확인)',
+    openDate: '2026-12-29',
+    openTime: '20:00',
+    benefit: '20:00~23:59 선예매',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 20:00 ~ 23:59',
+    targetDates: '2027-02-05 ~ 2027-02-07',
+    sortDate: '2026-12-29T20:00',
+    platform: '멜론티켓',
+    rules: 'Plus Chat 설문과 멜론티켓 인증을 모두 마친 ZEROSE 4기 회원 대상.',
+    caution: '일반 예매는 다음 날 12/30(수) 20:00 시작(선예매 포함 1인 2매).',
+    noticedAt: '2026-12-16',
+    bookingLabel: '멜론티켓 오픈 공지',
+    bookingUrl: 'https://ticket.melon.com/csoon/detail.htm?csoonId=13505',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-zb1-playstay-pre',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '오늘 오픈',
+    genre: '패키지',
+    title: '제로베이스원 INTO THE V (Play&Stay 숙박 패키지)',
+    eventName: '팬클럽 선예매 (티켓+호텔)',
+    venue: '서울 (NOL 티켓 상세 확인)',
+    openDate: '2026-12-29',
+    openTime: '20:00',
+    benefit: '20:00~23:59 선예매',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 20:00 ~ 23:59',
+    targetDates: '2027-02-05 ~ 2027-02-07',
+    sortDate: '2026-12-29T20:00',
+    platform: 'NOL 티켓',
+    rules: '사전 인증 12/29 23:59까지. 일반 예매는 12/30 20:00 시작.',
+    caution: '일반 공연 티켓과 별도 상품(호텔 숙박 결합)입니다.',
+    noticedAt: '2026-12-25',
+    bookingLabel: 'Play&Stay 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26017756',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  // 2026-12-30 (수)
+  {
+    id: 'open-gwangju-pre',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '클래식',
+    title: '광주시향 신년음악회 Variety (유료회원 선예매)',
+    eventName: '제414회 정기연주회 유료회원 선예매',
+    venue: '광주예술의전당 대극장',
+    openDate: '2026-12-30',
+    openTime: '10:00',
+    benefit: '10:00 선예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 10:00 오픈 (일반 17:00)',
+    targetDates: '2027-01-15',
+    sortDate: '2026-12-30T10:00',
+    platform: '광주예술의전당',
+    rules: '공식 유료회원 선예매.',
+    caution: '',
+    noticedAt: '2026-12-23',
+    bookingLabel: '광주예술의전당 공지',
+    bookingUrl: 'https://gjart.gwangju.go.kr/ko/cmd.do?opencode=p0101&boper=view&bnum=10537',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-intramuros-pre',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '연극',
+    title: '인트라 무로스 마지막 (선예매)',
+    eventName: '마지막 회차 선예매',
+    venue: '충무아트센터 중극장 블랙',
+    openDate: '2026-12-30',
+    openTime: '11:00',
+    benefit: '11:00~14:59 선예매',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 11:00 ~ 14:59',
+    targetDates: '2027-01-26 ~ 2027-02-14',
+    sortDate: '2026-12-30T11:00',
+    platform: 'NOL 티켓',
+    rules: '일반 예매는 12/31(목) 13:00 오픈.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '인트라 무로스 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26014594',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-openthedoor-4',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '연극',
+    title: '오픈 더 도어 (4차)',
+    eventName: '4차 티켓 오픈',
+    venue: '예스24아트원 3관',
+    openDate: '2026-12-30',
+    openTime: '11:00',
+    benefit: '11:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 11:00 오픈',
+    targetDates: '2027-02-02 ~ 2027-02-21',
+    sortDate: '2026-12-30T11:00',
+    platform: 'NOL 티켓',
+    rules: '무통장 입금은 오픈~1/3까지 일시 제한됩니다.',
+    caution: '',
+    noticedAt: '2026-12-24',
+    bookingLabel: '오픈 더 도어 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26015045',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-doodlepop',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '가족공연',
+    title: '두들팝 (2~3월 예매)',
+    eventName: '2~3월 회차 오픈',
+    venue: '서울상상나라극장',
+    openDate: '2026-12-30',
+    openTime: '11:00',
+    benefit: '11:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 11:00 오픈',
+    targetDates: '2027-02-03 ~ 2027-03-31',
+    sortDate: '2026-12-30T11:00',
+    platform: 'NOL 티켓',
+    rules: '세부 매수·가격은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '두들팝 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26016409',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-jinseong-as',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '콘서트',
+    title: '진성쑈 - 안성',
+    eventName: '일반 예매 오픈',
+    venue: '안성맞춤홀 대공연장',
+    openDate: '2026-12-30',
+    openTime: '13:00',
+    benefit: '13:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 13:00 오픈',
+    targetDates: '2027-02-13',
+    sortDate: '2026-12-30T13:00',
+    platform: 'NOL 티켓',
+    rules: '세부 좌석·가격은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '진성쑈 안성 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26017948',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-hamilton-2',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '뮤지컬',
+    title: '해밀턴 서울 (2차)',
+    eventName: '2차 예매 오픈',
+    venue: '세종문화회관 대극장',
+    openDate: '2026-12-30',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 14:00 오픈',
+    targetDates: '2027-02-11 ~ 2027-03-01',
+    sortDate: '2026-12-30T14:00',
+    platform: '세종문화회관',
+    rules: '공식 예매처 공지 기준.',
+    caution: '',
+    noticedAt: '2026-12-23',
+    bookingLabel: '세종문화회관 공지',
+    bookingUrl: 'https://www.sejongpac.or.kr/portal/bbs/B0000049/view.do?nttId=50306&menuNo=200440&pageIndex=1',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-undermoonbow-3',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '뮤지컬',
+    title: '언더 문보우 (3차)',
+    eventName: '3차 예매 오픈',
+    venue: 'NOL 서경스퀘어 스콘2관',
+    openDate: '2026-12-30',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 14:00 오픈',
+    targetDates: '2027-01-19 ~ 2027-02-09',
+    sortDate: '2026-12-30T14:00',
+    platform: 'NOL 티켓',
+    rules: '별도로 타임특가(40%·50%)도 진행 중이니 회차를 비교해 보세요.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '언더 문보우 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26015902',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-beethoven-gen',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '클래식',
+    title: '위대한 베토벤 (일반회원 예매)',
+    eventName: '예술의전당 일반회원 예매',
+    venue: '예술의전당 콘서트홀',
+    openDate: '2026-12-30',
+    openTime: '15:00',
+    benefit: '15:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 15:00 오픈',
+    targetDates: '2027-03-03 19:30',
+    sortDate: '2026-12-30T15:00',
+    platform: '예술의전당',
+    rules: '예술의전당 공식 일반회원 예매.',
+    caution: '',
+    noticedAt: '2026-12-24',
+    bookingLabel: '예술의전당 공연 페이지',
+    bookingUrl: 'https://www.sac.or.kr/site/main/show/show_view?SN=87285',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-gwangju-gen',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '클래식',
+    title: '광주시향 신년음악회 Variety (일반예매)',
+    eventName: '제414회 정기연주회 일반예매',
+    venue: '광주예술의전당 대극장',
+    openDate: '2026-12-30',
+    openTime: '17:00',
+    benefit: '17:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 17:00 오픈',
+    targetDates: '2027-01-15',
+    sortDate: '2026-12-30T17:00',
+    platform: '광주예술의전당',
+    rules: '공식 일반예매.',
+    caution: '',
+    noticedAt: '2026-12-23',
+    bookingLabel: '광주예술의전당 공지',
+    bookingUrl: 'https://gjart.gwangju.go.kr/ko/cmd.do?opencode=p0101&boper=view&bnum=10537',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-zb1-gen',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '콘서트',
+    title: '제로베이스원 INTO THE V 서울 (일반예매)',
+    eventName: '일반 예매 오픈',
+    venue: '서울 (멜론티켓 상세 확인)',
+    openDate: '2026-12-30',
+    openTime: '20:00',
+    benefit: '20:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 20:00 오픈',
+    targetDates: '2027-02-05 ~ 2027-02-07',
+    sortDate: '2026-12-30T20:00',
+    platform: '멜론티켓',
+    rules: '선예매 후 남은 좌석 판매. 선예매분 포함 회차당 1인 2매.',
+    caution: '',
+    noticedAt: '2026-12-16',
+    bookingLabel: '멜론티켓 오픈 공지',
+    bookingUrl: 'https://ticket.melon.com/csoon/detail.htm?csoonId=13505',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  // 2026-12-31 (목)
+  {
+    id: 'open-goddess-pre1',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '뮤지컬',
+    title: '여신님이 보고 계셔 (연우패밀리 선예매)',
+    eventName: '4차 연우패밀리 선예매',
+    venue: 'NOL 유니플렉스 1관',
+    openDate: '2026-12-31',
+    openTime: '11:00',
+    benefit: '11:00 연우패밀리 선예매',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 11:00 오픈',
+    targetDates: '2027-01-26 ~ 2027-02-14',
+    sortDate: '2026-12-31T11:00',
+    platform: 'NOL 티켓',
+    rules: '토핑 선예매 14:00 · 일반예매 15:00.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '여신님이 보고 계셔 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26014511',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-intramuros-gen',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '연극',
+    title: '인트라 무로스 마지막 (일반예매)',
+    eventName: '마지막 일반 예매 오픈',
+    venue: '충무아트센터 중극장 블랙',
+    openDate: '2026-12-31',
+    openTime: '13:00',
+    benefit: '13:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 13:00 오픈',
+    targetDates: '2027-01-26 ~ 2027-02-14',
+    sortDate: '2026-12-31T13:00',
+    platform: 'NOL 티켓',
+    rules: '선예매는 12/30(수) 11:00~14:59.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '인트라 무로스 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26014594',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-seaside-3',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '연극',
+    title: '바닷마을 다이어리 (3차)',
+    eventName: '3차 예매 오픈',
+    venue: '예술의전당 자유소극장',
+    openDate: '2026-12-31',
+    openTime: '13:00',
+    benefit: '13:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 13:00 오픈',
+    targetDates: '2027-01-26 ~ 2027-02-14',
+    sortDate: '2026-12-31T13:00',
+    platform: 'NOL 티켓',
+    rules: '세부 좌석·가격은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '바닷마을 다이어리 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26017001',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-tchaik-incheon',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '클래식',
+    title: '낭만의 절정 차이코프스키·라흐마니노프 - 인천',
+    eventName: '일반 예매 오픈',
+    venue: '아트센터인천 콘서트홀',
+    openDate: '2026-12-31',
+    openTime: '13:00',
+    benefit: '13:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 13:00 오픈',
+    targetDates: '2027-02-28',
+    sortDate: '2026-12-31T13:00',
+    platform: 'NOL 티켓',
+    rules: '세부 좌석·가격은 예매 페이지 확인.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '공연 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26017901',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-goddess-pre2',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '뮤지컬',
+    title: '여신님이 보고 계셔 (토핑 선예매)',
+    eventName: '4차 토핑 선예매',
+    venue: 'NOL 유니플렉스 1관',
+    openDate: '2026-12-31',
+    openTime: '14:00',
+    benefit: '14:00 토핑 선예매',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 14:00 오픈',
+    targetDates: '2027-01-26 ~ 2027-02-14',
+    sortDate: '2026-12-31T14:00',
+    platform: 'NOL 티켓',
+    rules: '일반 예매는 1시간 뒤인 15:00 시작.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '여신님이 보고 계셔 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26014511',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-goddess-4',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '뮤지컬',
+    title: '여신님이 보고 계셔 (4차 일반예매)',
+    eventName: '4차 일반 예매 오픈',
+    venue: 'NOL 유니플렉스 1관',
+    openDate: '2026-12-31',
+    openTime: '15:00',
+    benefit: '15:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 15:00 오픈',
+    targetDates: '2027-01-26 ~ 2027-02-14',
+    sortDate: '2026-12-31T15:00',
+    platform: 'NOL 티켓',
+    rules: '연우패밀리 11:00 · 토핑 14:00 선예매 이후 진행.',
+    caution: '',
+    noticedAt: '2026-12-25',
+    bookingLabel: '여신님이 보고 계셔 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26014511',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  // 2027-01-04 (월)
+  {
+    id: 'open-soran-2027',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '콘서트',
+    title: '소란 SSCC2027',
+    eventName: '일반 예매 오픈',
+    venue: '구름아래소극장',
+    openDate: '2027-01-04',
+    openTime: '19:00',
+    benefit: '19:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2027-01-04(월) 19:00 오픈',
+    targetDates: '2027-01-16',
+    sortDate: '2027-01-04T19:00',
+    platform: 'NOL 티켓',
+    rules: '컨퍼런스 콘서트 일반 예매.',
+    caution: '',
+    noticedAt: '2026-12-28',
+    bookingLabel: '소란 SSCC2027 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26018022',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  // 2027-01-20 (수)
+  {
+    id: 'open-sejong-sub',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'presale',
+    saleTypeLabel: '선예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '시즌패키지',
+    title: '2027 세종시즌 구독·패키지',
+    eventName: '시즌 구독 및 패키지 오픈',
+    venue: '세종문화회관',
+    openDate: '2027-01-20',
+    openTime: '10:00',
+    benefit: '10:00 구독·패키지 오픈',
+    discountNum: 0,
+    salePeriod: '2027-01-20(수) 10:00 오픈',
+    targetDates: '2027 시즌 (개별 공연 오픈 1/27 10:00)',
+    sortDate: '2027-01-20T10:00',
+    platform: '세종문화회관',
+    rules: '개별 공연 일반 예매는 2027-01-27 10:00.',
+    caution: '',
+    noticedAt: '2026-12-28',
+    bookingLabel: '2027 세종시즌 보기',
+    bookingUrl: 'https://www.sejongpac.or.kr/season/season2027/seasonMain.do',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+  // 2027-01-27 (수)
+  {
+    id: 'open-sejong-ind',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '시즌공연',
+    title: '2027 세종시즌 개별공연',
+    eventName: '개별공연 일반 예매 오픈',
+    venue: '세종문화회관',
+    openDate: '2027-01-27',
+    openTime: '10:00',
+    benefit: '10:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2027-01-27(수) 10:00 오픈',
+    targetDates: '2027 시즌',
+    sortDate: '2027-01-27T10:00',
+    platform: '세종문화회관',
+    rules: '개별 공연 일반 예매 개시.',
+    caution: '',
+    noticedAt: '2026-12-28',
+    bookingLabel: '2027 세종시즌 보기',
+    bookingUrl: 'https://www.sejongpac.or.kr/season/season2027/seasonMain.do',
+    sourceLabel: '일정 출처 보기',
+    sourceUrl: 'https://kai-world.net/events/category/tickets',
+    verifyNeeded: false
+  },
+
+  // ============== 로터리 ==============
   {
     id: 'lot-rnj-2026',
     cat: 'lottery',
@@ -618,177 +1545,20 @@ const DEALS = [
     sortDate: '2026-12-27',
     platform: 'NOL 티켓 (별도 로터리 페이지)',
     rules: '당첨 발표 12/28(월) 완료. 회차당 1인 2매, 추첨 좌석 수 회차당 100매.',
-    caution: '이미 응모 마감·발표가 끝난 일정입니다. 등급·좌석 랜덤 배정이며, 당첨 후 교환·환불 불가. 정가는 VIP 165,000 / R 143,000 / S 110,000 / A 88,000원입니다.',
+    caution: '이미 응모 마감·발표가 끝난 일정입니다. 등급·좌석 랜덤 배정이며, 당첨 후 교환·환불 불가. 정가 VIP 165,000 / R 143,000 / S 110,000 / A 88,000원.',
     noticedAt: '2026-12-21',
-    sourceLabel: '공식 공지 모음(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/concerts/musical',
+    bookingLabel: '로미오와 줄리엣 일반예매',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26015424',
+    sourceLabel: '공식 로터리 안내 보기',
+    sourceUrl: 'https://www.teapawt.org/musical_rnj/media',
     verifyNeeded: false
   },
-  {
-    id: 'open-twocities-5',
-    cat: 'open',
-    catLabel: '티켓오픈',
-    status: 'upcoming',
-    statusLabel: '오늘 오픈',
-    genre: '뮤지컬',
-    title: '두 도시 이야기 (5차 마지막 오픈)',
-    eventName: '5차 마지막 예매 오픈',
-    venue: '광림아트센터 BBCH홀',
-    benefit: '12/29(화) 11:00 오픈',
-    discountNum: 0,
-    salePeriod: '2026-12-29 11:00 오픈',
-    targetDates: '2027-01-26 ~ 2027-02-08',
-    sortDate: '2026-12-29T11:00',
-    platform: 'NOL 티켓',
-    rules: '회차별 1인 4매 제한.',
-    caution: '티켓 가격은 예매 페이지 오픈 후 직접 확인하세요.',
-    noticedAt: '2026-12-23',
-    sourceLabel: '오픈 일정 출처(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
-    verifyNeeded: false
-  },
-  {
-    id: 'open-somaek-3',
-    cat: 'open',
-    catLabel: '티켓오픈',
-    status: 'upcoming',
-    statusLabel: '오늘 오픈',
-    genre: '뮤지컬',
-    title: '소맥거핀 찰칵! 세계여행 (3차 오픈)',
-    eventName: '3차 예매 오픈',
-    venue: '서울 어린이대공원 아트센터',
-    benefit: '12/29(화) 11:00 오픈',
-    discountNum: 0,
-    salePeriod: '2026-12-29 11:00 오픈',
-    targetDates: '2027-02-02 ~ 2027-03-01',
-    sortDate: '2026-12-29T11:00',
-    platform: 'NOL 티켓',
-    rules: '세부 매수·할인 조건은 예매처 공지 확인.',
-    caution: '',
-    noticedAt: '2026-12-25',
-    sourceLabel: '오픈 일정 출처(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
-    verifyNeeded: false
-  },
-  {
-    id: 'open-sweeney-4',
-    cat: 'open',
-    catLabel: '티켓오픈',
-    status: 'upcoming',
-    statusLabel: '오늘 오픈',
-    genre: '뮤지컬',
-    title: '스위니토드 10주년 (4차 오픈)',
-    eventName: '4차 예매 오픈',
-    venue: '디큐브 링크아트센터',
-    benefit: '12/29(화) 14:00 오픈',
-    discountNum: 0,
-    salePeriod: '2026-12-29 14:00 오픈',
-    targetDates: '2027-02-09 ~ 2027-03-01',
-    sortDate: '2026-12-29T14:00',
-    platform: 'NOL 티켓',
-    rules: '세부 매수·좌석별 가격은 공식 예매처 확인.',
-    caution: '',
-    noticedAt: '2026-12-23',
-    sourceLabel: '오픈 일정 출처(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
-    verifyNeeded: false
-  },
-  {
-    id: 'open-mreve',
-    cat: 'open',
-    catLabel: '티켓오픈',
-    status: 'upcoming',
-    statusLabel: '오늘 오픈',
-    genre: '뮤지컬',
-    title: '미스터 이브 (일반예매 오픈)',
-    eventName: 'NOL 공식 일반예매',
-    venue: 'KT&G 상상마당 대치아트홀',
-    benefit: '12/29(화) 14:00 오픈',
-    discountNum: 0,
-    salePeriod: '2026-12-29 14:00 오픈',
-    targetDates: '2027-02-01 19:30 (단일 회차)',
-    sortDate: '2026-12-29T14:00',
-    platform: 'NOL 티켓',
-    rules: '가격·매수 제한은 예매처 공지 확인.',
-    caution: '',
-    noticedAt: '2026-12-23',
-    sourceLabel: '오픈 일정 출처(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
-    verifyNeeded: false
-  },
-  {
-    id: 'open-whiteclover-1',
-    cat: 'open',
-    catLabel: '티켓오픈',
-    status: 'upcoming',
-    statusLabel: '오늘 오픈',
-    genre: '뮤지컬',
-    title: '화이트 클로버 (1차 오픈)',
-    eventName: '1차 티켓 오픈',
-    venue: '예그린씨어터',
-    benefit: '12/29(화) 14:00 · R석 66,000원',
-    discountNum: 0,
-    salePeriod: '2026-12-29 14:00 오픈',
-    targetDates: '2027-02-02 ~ 2027-02-14 (전체 공연 ~4/11)',
-    sortDate: '2026-12-29T14:00',
-    platform: '티켓링크',
-    rules: '공개된 가격: R석 66,000원.',
-    caution: '',
-    noticedAt: '2026-12-24',
-    sourceLabel: '오픈 일정 출처(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
-    verifyNeeded: false
-  },
-  {
-    id: 'open-undermoonbow-3',
-    cat: 'open',
-    catLabel: '티켓오픈',
-    status: 'upcoming',
-    statusLabel: '예정',
-    genre: '뮤지컬',
-    title: '언더 문보우 (3차 오픈)',
-    eventName: '3차 예매 오픈',
-    venue: 'NOL 서경스퀘어 스콘2관',
-    benefit: '12/30(수) 14:00 오픈',
-    discountNum: 0,
-    salePeriod: '2026-12-30 14:00 오픈',
-    targetDates: '2027-01-19 ~ 2027-02-09',
-    sortDate: '2026-12-30T14:00',
-    platform: 'NOL 티켓',
-    rules: '현재 별도 타임세일(40%·50%)도 진행 중입니다. 대상 회차가 다르니 비교 후 예매하세요.',
-    caution: '',
-    noticedAt: '2026-12-25',
-    sourceLabel: '오픈 일정 출처(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
-    verifyNeeded: false
-  },
-  {
-    id: 'open-goddess-4',
-    cat: 'open',
-    catLabel: '티켓오픈',
-    status: 'upcoming',
-    statusLabel: '예정',
-    genre: '뮤지컬',
-    title: '여신님이 보고 계셔 (4차 오픈)',
-    eventName: '4차 일반 예매 오픈',
-    venue: 'NOL 유니플렉스 1관',
-    benefit: '12/31(목) 15:00 일반오픈',
-    discountNum: 0,
-    salePeriod: '2026-12-31 15:00 (선예매: 연우패밀리 11:00 · 토핑 14:00)',
-    targetDates: '2027-01-26 ~ 2027-02-14',
-    sortDate: '2026-12-31T15:00',
-    platform: 'NOL 티켓',
-    rules: '선예매와 일반예매 시각이 다릅니다.',
-    caution: '',
-    noticedAt: '2026-12-25',
-    sourceLabel: '오픈 일정 출처(카이월드) 보기',
-    sourceUrl: 'https://kai-world.net/events/category/tickets',
-    verifyNeeded: false
-  },
+
+  // ============== 타임특가 ==============
   {
     id: 'ts-choirofman',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -800,18 +1570,20 @@ const DEALS = [
     salePeriod: '2026-12-28 ~ 2026-12-31',
     targetDates: '2026-12-29 ~ 2027-01-03',
     sortDate: '2026-12-31',
-    platform: '예매처 공지 확인',
-    rules: '잔여석에 한함, 1인 4매 제한.',
+    platform: 'NOL 티켓 (단독판매)',
+    rules: '잔여석에 한함, 1인 4매 제한. 정가: R 99,000 / S 77,000 / A 66,000원.',
     caution: '공지 스니펫에 마감 시각(12/31 몇 시인지)이 잘려 있어 예매 전 제작사 원문을 확인하세요.',
     noticedAt: '2026-12-28',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '콰이어 오브 맨 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26009193',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhRuSSKT0nI/',
     verifyNeeded: false
   },
   {
     id: 'ts-undermoonbow-50',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -823,18 +1595,20 @@ const DEALS = [
     salePeriod: '2026-12-12 ~ 2027-01-03',
     targetDates: '2026-12-12 ~ 2027-01-03',
     sortDate: '2027-01-03',
-    platform: '예매처 공지 확인',
+    platform: 'NOL 티켓',
     rules: '해피뉴이어 40% 타임세일(대상 12/29~1/17)과 별도 진행.',
     caution: '적용 가능 좌석·마감 시각은 제작사 공지 원문에서 확인하세요.',
     noticedAt: '2026-12-03',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '언더 문보우 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26015902',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/Dgei0Bfn3fa/',
     verifyNeeded: false
   },
   {
     id: 'ts-undermoonbow-40',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -846,18 +1620,20 @@ const DEALS = [
     salePeriod: '2026-12-28 ~ 2026-12-31',
     targetDates: '2026-12-29 ~ 2027-01-17',
     sortDate: '2026-12-31',
-    platform: '예매처 공지 확인',
+    platform: 'NOL 티켓',
     rules: '혜공 연습실 산책(전석 50%, ~1/3 회차)보다 대상 회차가 넓습니다.',
     caution: '판매 마감 시각과 매수 제한은 원문 공지 확인.',
     noticedAt: '2026-12-28',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '언더 문보우 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26015902',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://x.com/gleam__company/status/2137352841048314121',
     verifyNeeded: false
   },
   {
     id: 'ts-letmefly',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -873,14 +1649,16 @@ const DEALS = [
     rules: '1인 4매 제한.',
     caution: '판매 마감 시각은 제작사 공지에서 확인하세요.',
     noticedAt: '2026-12-21',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '렛미플라이 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF299346/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://x.com/letmefly_m/status/2134834058710663548',
     verifyNeeded: false
   },
   {
     id: 'ts-william',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -893,17 +1671,19 @@ const DEALS = [
     targetDates: '2026-12-22 ~ 2027-01-03',
     sortDate: '2027-01-03',
     platform: '티켓링크',
-    rules: '할인율: 전석 40%.',
+    rules: '할인율: 전석 40%. 정가: R 70,000 / S 50,000원.',
     caution: '매수 제한·마감 시각은 티켓링크 공지 확인.',
     noticedAt: '2026-12-21',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '티켓링크 공지 보기',
+    bookingUrl: 'https://www.ticketlink.co.kr/help/notice/66723',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhMP26Blgu0/',
     verifyNeeded: false
   },
   {
     id: 'ts-icetree',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -915,18 +1695,20 @@ const DEALS = [
     salePeriod: '2026-12-21 ~ 2026-12-31',
     targetDates: '2026-12-29 ~ 2027-01-08',
     sortDate: '2026-12-31',
-    platform: '예매처 공지 확인',
+    platform: '예스24 티켓',
     rules: '별도로 현장 할인권 증정 위크(12/29~1/3)도 있습니다.',
     caution: '판매 마감 시각과 중복 적용 여부는 공지 원문 확인.',
     noticedAt: '2026-12-21',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '얼음나무 숲 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF305999/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhIV011Skol/',
     verifyNeeded: false
   },
   {
     id: 'ts-intramuros',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '연극',
@@ -938,18 +1720,45 @@ const DEALS = [
     salePeriod: '2026-12-21 ~ 2026-12-31',
     targetDates: '2026-12-22 ~ 2027-01-10',
     sortDate: '2026-12-31',
-    platform: '예스24 티켓',
+    platform: '예스24 티켓 / NOL',
     rules: '할인율: 전석 40%.',
     caution: '',
     noticedAt: '2026-12-21',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '인트라 무로스 예매(NOL)',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26014594',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhMXq_loe3j/',
+    verifyNeeded: false
+  },
+  {
+    id: 'ts-narcissus',
+    cat: 'timesale',
+    catLabel: '타임특가',
+    status: 'active',
+    statusLabel: '진행중',
+    genre: '뮤지컬',
+    title: '나르치스와 골드문트',
+    eventName: '넵프라이즈 타임세일',
+    venue: '예스24 스테이지 1관',
+    benefit: '전석 40%',
+    discountNum: 40,
+    salePeriod: '2026-12-21 ~ 2026-12-31',
+    targetDates: '2026-12-22 ~ 2027-01-10',
+    sortDate: '2026-12-31',
+    platform: '예스24 티켓',
+    rules: 'YES24 티켓 넵프라이즈 목록에서 전석 40%(12/22~1/10 회차) 확인됨.',
+    caution: '판매 마감 시각·잔여석은 예매 화면과 제작사 원문에서 확인하세요.',
+    noticedAt: '2026-12-21',
+    bookingLabel: '나르치스 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF306985/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://x.com/sum_navi/status/2134823672338600290',
     verifyNeeded: false
   },
   {
     id: 'ts-flowersecret',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '연극',
@@ -965,14 +1774,16 @@ const DEALS = [
     rules: '같은 날 올라온 두 공지에 R석 30%/S석 35%(~1/3 회차)와 R/S석 35%(~1/10 회차)가 각각 적혀 있습니다.',
     caution: '선택하는 회차별로 할인율이 다를 수 있으니 예매 창에서 최종 할인율을 꼭 확인하세요.',
     noticedAt: '2026-12-28',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '꽃의 비밀 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF307088/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DheUwlvuadE/',
     verifyNeeded: false
   },
   {
     id: 'ts-hatshepsut-bday',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -984,18 +1795,20 @@ const DEALS = [
     salePeriod: '2026-12-19 ~ 2027-01-10',
     targetDates: '2026-12-19 ~ 2027-01-10',
     sortDate: '2027-01-10',
-    platform: '예매처 공지 확인',
+    platform: '예스24 티켓',
     rules: '할인율: 전석 40%.',
     caution: '',
     noticedAt: '2026-12-13',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '하트셉수트 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF306851/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/Dg2dA-JulJC/',
     verifyNeeded: false
   },
   {
     id: 'ts-posh-2026',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '연극',
@@ -1007,18 +1820,20 @@ const DEALS = [
     salePeriod: '2026-12-29 ~ 2027-01-10',
     targetDates: '2026-12-29 ~ 2027-01-10',
     sortDate: '2027-01-10',
-    platform: '예매처 공지 확인',
+    platform: '예스24 티켓',
     rules: '1인 4매 제한.',
     caution: '정가 대비 할인율(%)은 공지 수집분에 없어 표기하지 않았습니다.',
     noticedAt: '2026-12-28',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '포쉬 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF302924/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DheSO6_TxMn/',
     verifyNeeded: false
   },
   {
     id: 'ts-alanturing-35',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '진행중',
     genre: '뮤지컬',
@@ -1034,37 +1849,16 @@ const DEALS = [
     rules: '신년맞이 25% 할인(판매 12/28~1/3, 대상 12/29~1/24)과 별도 진행.',
     caution: '',
     noticedAt: '2026-12-21',
-    sourceLabel: '대학로 할인 목록(ReTicket)',
-    sourceUrl: 'https://www.reticket.co.kr/discount/daehakro/',
+    bookingLabel: '앨런 튜링 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF304068/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhMSlAxpPAQ/',
     verifyNeeded: false
-  },
-  {
-    id: 'ts-narcissus',
-    cat: 'timesale',
-    catLabel: '타임세일',
-    status: 'active',
-    statusLabel: '원문 확인',
-    genre: '뮤지컬',
-    title: '나르치스와 골드문트',
-    eventName: '넵프라이즈 타임세일',
-    venue: '예스24 스테이지 1관',
-    benefit: '할인율 원문 확인 필요',
-    discountNum: 0,
-    salePeriod: '2026-12-21 ~ 2026-12-31',
-    targetDates: '제작사 공지 확인',
-    sortDate: '2026-12-31',
-    platform: '예스24 티켓(추정 없이 원문 확인)',
-    rules: '수집된 공지 텍스트에 할인율과 대상 회차가 빠져 있습니다.',
-    caution: '할인율과 대상 회차를 임의로 채우지 않았습니다. 예매 전 제작사 원문을 직접 확인하세요.',
-    noticedAt: '2026-12-21',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
-    verifyNeeded: true
   },
   {
     id: 'ts-seaside',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '원문 확인',
     genre: '연극',
@@ -1076,21 +1870,23 @@ const DEALS = [
     salePeriod: '2026-12-28 ~ 2026-12-31',
     targetDates: '2026-12-29',
     sortDate: '2026-12-31',
-    platform: '예매처 공지 확인',
+    platform: 'NOL 티켓',
     rules: '수집된 제목에 할인율이 포함되지 않았습니다.',
     caution: '정확한 할인 조건은 원문 공지를 확인하세요.',
     noticedAt: '2026-12-28',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '바닷마을 다이어리 예매(NOL)',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26017001',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://x.com/Librarytheatre_/status/2137201845906903355',
     verifyNeeded: true
   },
   {
     id: 'ts-nolongerhuman',
     cat: 'timesale',
-    catLabel: '타임세일',
+    catLabel: '타임특가',
     status: 'active',
     statusLabel: '기간 확인 필요',
-    genre: '공연',
+    genre: '뮤지컬',
     title: '인간실격: 사양 편',
     eventName: '신년맞이 타임세일',
     venue: '예스24 스테이지 3관',
@@ -1099,14 +1895,18 @@ const DEALS = [
     salePeriod: '공지 본문: 12/28 10:00~23:59 / 수집 표기: 12/29~1/10',
     targetDates: '2026-12-29 ~ 2027-01-10',
     sortDate: '2026-12-29',
-    platform: '예매처 공지 확인',
+    platform: '예스24 티켓',
     rules: '본문과 목록의 판매 기간이 서로 다릅니다.',
     caution: '날짜 불일치가 확인된 항목입니다. 이미 마감됐을 수 있으니 반드시 원문 공지에서 확인하세요.',
     noticedAt: '2026-12-28',
-    sourceLabel: 'ReTicket 원문 목록 보기',
-    sourceUrl: 'https://www.reticket.co.kr/events/timesale/',
+    bookingLabel: '인간실격 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF304574/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://x.com/arthus_initium/status/2137355748783042614',
     verifyNeeded: true
   },
+
+  // ============== 현장할인 ==============
   {
     id: 'on-agatha',
     cat: 'onsite',
@@ -1126,8 +1926,10 @@ const DEALS = [
     rules: '할인 조건: 현장 50% 할인쿠폰 실물 공개.',
     caution: '수령 자격, 사용 가능 회차, 중복 할인 여부는 제작사 원문 공지를 반드시 확인하세요.',
     noticedAt: '2026-12-16',
-    sourceLabel: '대학로 할인 목록(ReTicket)',
-    sourceUrl: 'https://www.reticket.co.kr/discount/daehakro/',
+    bookingLabel: '아가사 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF305507/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/Dg_fR1rTSUX/',
     verifyNeeded: true
   },
   {
@@ -1149,10 +1951,14 @@ const DEALS = [
     rules: '12/29(화)~1/3(일) 공연 내 유료 티켓 1매당 50% 할인권 2매 증정.',
     caution: '재관람/지류 할인권 사용 방법과 적용 회차는 제작사 공지 확인 필수.',
     noticedAt: '2026-12-09',
-    sourceLabel: '대학로 할인 목록(ReTicket)',
-    sourceUrl: 'https://www.reticket.co.kr/discount/daehakro/',
+    bookingLabel: '얼음나무 숲 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF305999/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DgsLvmiyTLi/',
     verifyNeeded: false
   },
+
+  // ============== 깜짝할인 ==============
   {
     id: 'sp-pijang',
     cat: 'surprise',
@@ -1168,12 +1974,14 @@ const DEALS = [
     salePeriod: '2026-12-28 ~ 2027-01-03',
     targetDates: '2026-12-29 ~ 2027-01-03',
     sortDate: '2027-01-03',
-    platform: '예매처 공지 확인',
+    platform: '예스24 티켓',
     rules: '드레스코드 조건이 있는 이벤트입니다.',
     caution: '구체적인 드레스코드 기준(색상·아이템 등)은 수집분에 없으니 예매·방문 전 제작사 원문을 확인하세요.',
     noticedAt: '2026-12-28',
-    sourceLabel: '대학로 할인 목록(ReTicket)',
-    sourceUrl: 'https://www.reticket.co.kr/discount/daehakro/',
+    bookingLabel: '피장파장의 오류 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF305019/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DheRbk6h7ha/',
     verifyNeeded: true
   },
   {
@@ -1195,8 +2003,10 @@ const DEALS = [
     rules: '할인율: 전석 40%.',
     caution: '',
     noticedAt: '2026-12-21',
-    sourceLabel: '대학로 할인 목록(ReTicket)',
-    sourceUrl: 'https://www.reticket.co.kr/discount/daehakro/',
+    bookingLabel: '식스 더 뮤지컬 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF302744/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhMZGNhz6_A/',
     verifyNeeded: false
   },
   {
@@ -1218,8 +2028,10 @@ const DEALS = [
     rules: '할인율: 전석 40%.',
     caution: '',
     noticedAt: '2026-12-28',
-    sourceLabel: '대학로 할인 목록(ReTicket)',
-    sourceUrl: 'https://www.reticket.co.kr/discount/daehakro/',
+    bookingLabel: '하트셉수트 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF306851/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhdQ-amOHjE/',
     verifyNeeded: false
   },
   {
@@ -1241,23 +2053,26 @@ const DEALS = [
     rules: '3회차 혜택 40%, 5회차 혜택 50% 할인권 공개.',
     caution: '적용 회차와 인증 방법은 제작사 원문 공지에서 확인하세요.',
     noticedAt: '2026-12-23',
-    sourceLabel: '대학로 할인 목록(ReTicket)',
-    sourceUrl: 'https://www.reticket.co.kr/discount/daehakro/',
+    bookingLabel: '리플리 상세(ReTicket)',
+    bookingUrl: 'https://www.reticket.co.kr/show/PF306847/',
+    sourceLabel: '제작사 공지 원문',
+    sourceUrl: 'https://www.instagram.com/p/DhSR-KsoHsp/',
     verifyNeeded: false
   }
 ];
 
 const CATS = [
-  { id: 'all', label: '전체' },
-  { id: 'lottery', label: '로터리' },
   { id: 'open', label: '티켓오픈' },
-  { id: 'timesale', label: '타임세일' },
+  { id: 'lottery', label: '로터리' },
+  { id: 'timesale', label: '타임특가' },
   { id: 'onsite', label: '현장할인' },
   { id: 'surprise', label: '깜짝할인' },
-  { id: 'saved', label: '찜한 공연' }
+  { id: 'saved', label: '찜' },
+  { id: 'all', label: '전체' }
 ];
 
-let activeCat = 'all';
+let activeCat = 'open';       // 기본 첫 화면: 티켓오픈(날짜·시간대별)
+let openTypeFilter = 'all';   // all | presale | general
 let showClosed = false;
 let searchText = '';
 let sortMode = 'urgent';
@@ -1282,6 +2097,16 @@ function catBadgeClass(cat) {
   }[cat] || 'b-closed';
 }
 
+function formatDayTitle(dateStr) {
+  const days = ['일','월','화','수','목','금','토'];
+  const dt = new Date(dateStr + 'T00:00:00+09:00');
+  const m = dt.getMonth() + 1;
+  const d = dt.getDate();
+  const w = days[dt.getDay()];
+  const isToday = dateStr === TODAY;
+  return `${m}월 ${d}일 (${w})${isToday ? ' <span class="today-tag">오늘</span>' : ''}`;
+}
+
 function ddayLabel(d) {
   if (d.status === 'closed') return { text: '마감', urgent: false };
   const datePart = d.sortDate.slice(0, 10);
@@ -1295,29 +2120,14 @@ function ddayLabel(d) {
   return { text: '날짜 확인', urgent: false };
 }
 
-function filteredDeals() {
-  return DEALS.filter(d => {
-    if (!showClosed && d.status === 'closed' && activeCat !== 'lottery' && activeCat !== 'saved') return false;
-    if (activeCat === 'saved' && !isSaved(d.id)) return false;
-    if (activeCat !== 'all' && activeCat !== 'saved' && d.cat !== activeCat) return false;
-    if (searchText) {
-      const q = searchText.toLowerCase();
-      const hay = [d.title, d.venue, d.eventName, d.platform, d.catLabel].join(' ').toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a, b) => {
-    if (sortMode === 'discount') {
-      return (b.discountNum - a.discountNum) || a.sortDate.localeCompare(b.sortDate);
-    }
-    if (sortMode === 'title') {
-      return a.title.localeCompare(b.title, 'ko');
-    }
-    // urgent: closed last, then sortDate asc
-    if (a.status === 'closed' && b.status !== 'closed') return 1;
-    if (b.status === 'closed' && a.status !== 'closed') return -1;
-    return a.sortDate.localeCompare(b.sortDate);
-  });
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+function matchSearch(d) {
+  if (!searchText) return true;
+  const q = searchText.toLowerCase();
+  return [d.title, d.venue, d.eventName, d.platform, d.catLabel, d.genre, d.saleTypeLabel || ''].join(' ').toLowerCase().includes(q);
 }
 
 function renderTabs() {
@@ -1339,24 +2149,136 @@ function renderTabs() {
   });
 }
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+function renderSubfilter() {
+  const el = document.getElementById('subfilter');
+  const sortEl = document.getElementById('sort');
+  const closedEl = document.getElementById('toggleClosed');
+  if (activeCat === 'open') {
+    el.style.display = 'flex';
+    sortEl.style.display = 'none';
+    closedEl.style.display = 'none';
+    const items = [
+      { id: 'all', label: '전체' },
+      { id: 'presale', label: '선예매·패키지' },
+      { id: 'general', label: '일반예매' }
+    ];
+    el.innerHTML = items.map(it =>
+      `<button class="subchip ${openTypeFilter === it.id ? 'active' : ''}" type="button" data-type="${it.id}">${it.label}</button>`
+    ).join('');
+    el.querySelectorAll('.subchip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openTypeFilter = btn.dataset.type;
+        renderAll();
+      });
+    });
+  } else {
+    el.style.display = 'none';
+    sortEl.style.display = '';
+    closedEl.style.display = '';
+  }
 }
 
-function renderList() {
-  const list = filteredDeals();
-  const el = document.getElementById('list');
-  if (!list.length) {
-    el.innerHTML = `<div class="empty">${activeCat === 'saved' ? '아직 찜한 공연이 없어요. 마음에 드는 공연 오른쪽 하트(♡)를 눌러 모아 보세요.' : '조건에 맞는 공연 공지가 없습니다.'}</div>`;
+function bindCardEvents(container) {
+  container.querySelectorAll('[data-id]').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-save]')) return;
+      openDetail(card.dataset.id);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDetail(card.dataset.id);
+      }
+    });
+  });
+  container.querySelectorAll('[data-save]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSave(btn.dataset.save);
+      renderAll();
+    });
+  });
+}
+
+function renderOpenTimeline(container) {
+  const items = DEALS.filter(d => {
+    if (d.cat !== 'open') return false;
+    if (openTypeFilter !== 'all' && d.saleType !== openTypeFilter) return false;
+    return matchSearch(d);
+  }).sort((a, b) => a.sortDate.localeCompare(b.sortDate));
+
+  if (!items.length) {
+    container.innerHTML = `<div class="empty">조건에 맞는 티켓오픈 일정이 없습니다.</div>`;
     return;
   }
-  el.innerHTML = list.map(d => {
+
+  // Group by date
+  const groups = new Map();
+  items.forEach(d => {
+    const key = d.openDate;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(d);
+  });
+
+  let html = '';
+  groups.forEach((arr, dateKey) => {
+    html += `<section class="day-group">
+      <div class="day-head">
+        <h2>${formatDayTitle(dateKey)}</h2>
+        <span class="day-cnt">${arr.length}건</span>
+      </div>
+      <div class="timeline-list">
+        ${arr.map(d => {
+          const saved = isSaved(d.id);
+          const typeClass = d.saleType === 'presale' ? 'b-presale' : 'b-general';
+          return `<article class="open-row" data-id="${d.id}" role="button" tabindex="0">
+            <div class="open-time">${esc(d.openTime)}<small>${esc(d.platform.split(' ')[0])}</small></div>
+            <div class="open-body">
+              <div class="open-badges">
+                <span class="badge ${typeClass}">${esc(d.saleTypeLabel)}</span>
+                <span class="badge b-closed">${esc(d.genre)}</span>
+              </div>
+              <h3 class="open-title">${esc(d.title)}</h3>
+              <p class="open-meta">${esc(d.venue)} · 대상 ${esc(d.targetDates)}</p>
+            </div>
+            <button class="bookmark-btn ${saved ? 'saved' : ''}" type="button" data-save="${d.id}" aria-label="${saved ? '찜 해제' : '찜하기'}">${saved ? '♥' : '♡'}</button>
+          </article>`;
+        }).join('')}
+      </div>
+    </section>`;
+  });
+
+  container.innerHTML = html;
+  bindCardEvents(container);
+}
+
+function renderDealGrid(container) {
+  const list = DEALS.filter(d => {
+    if (!showClosed && d.status === 'closed' && activeCat !== 'lottery' && activeCat !== 'saved') return false;
+    if (activeCat === 'saved' && !isSaved(d.id)) return false;
+    if (activeCat !== 'all' && activeCat !== 'saved' && d.cat !== activeCat) return false;
+    return matchSearch(d);
+  }).sort((a, b) => {
+    if (sortMode === 'discount') return (b.discountNum - a.discountNum) || a.sortDate.localeCompare(b.sortDate);
+    if (sortMode === 'title') return a.title.localeCompare(b.title, 'ko');
+    if (a.status === 'closed' && b.status !== 'closed') return 1;
+    if (b.status === 'closed' && a.status !== 'closed') return -1;
+    return a.sortDate.localeCompare(b.sortDate);
+  });
+
+  if (!list.length) {
+    container.innerHTML = `<div class="list"><div class="empty">${activeCat === 'saved' ? '아직 찜한 공연이 없어요. 마음에 드는 공연 오른쪽 하트(♡)를 눌러 모아 보세요.' : '조건에 맞는 공연 공지가 없습니다.'}</div></div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="list">${list.map(d => {
     const saved = isSaved(d.id);
     const dd = ddayLabel(d);
     return `<article class="deal ${d.status === 'closed' ? 'closed' : ''}" data-id="${d.id}" role="button" tabindex="0">
       <div class="deal-head">
         <div class="badges">
           <span class="badge ${catBadgeClass(d.cat)}">${esc(d.catLabel)}</span>
+          ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}">${esc(d.saleTypeLabel)}</span>` : ''}
           ${d.status === 'closed' ? `<span class="badge b-closed">응모 마감</span>` : ''}
           ${d.verifyNeeded ? `<span class="badge b-warn">원문 확인 필요</span>` : ''}
         </div>
@@ -1376,51 +2298,21 @@ function renderList() {
       </div>
       ${d.verifyNeeded ? `<div class="deal-warn-line">세부 조건 일부 누락 또는 불일치 — 눌러서 상세 확인</div>` : ''}
     </article>`;
-  }).join('');
-
-  el.querySelectorAll('.deal').forEach(card => {
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('[data-save]')) return;
-      openDetail(card.dataset.id);
-    });
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openDetail(card.dataset.id);
-      }
-    });
-  });
-
-  el.querySelectorAll('[data-save]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleSave(btn.dataset.save);
-      renderAll();
-    });
-  });
-}
-
-function getTicketerLink(platform) {
-  const p = String(platform || '');
-  if (p.includes('NOL')) return { name: 'NOL 티켓', url: 'https://nol.yanolja.com/ticket' };
-  if (p.includes('예스24') || p.includes('YES24')) return { name: 'YES24 티켓', url: 'https://ticket.yes24.com' };
-  if (p.includes('티켓링크')) return { name: '티켓링크', url: 'https://www.ticketlink.co.kr' };
-  if (p.includes('멜론')) return { name: '멜론티켓', url: 'https://ticket.melon.com' };
-  if (p.includes('네이버')) return { name: '네이버 예약', url: 'https://booking.naver.com' };
-  return null;
+  }).join('')}</div>`;
+  bindCardEvents(container);
 }
 
 function openDetail(id) {
   const d = DEALS.find(x => x.id === id);
   if (!d) return;
   const saved = isSaved(d.id);
-  const tk = getTicketerLink(d.platform);
   const sheet = document.getElementById('sheet');
   sheet.innerHTML = `
     <div class="sheet-head">
       <div>
         <div class="badges">
           <span class="badge ${catBadgeClass(d.cat)}">${esc(d.catLabel)}</span>
+          ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}">${esc(d.saleTypeLabel)}</span>` : ''}
           <span class="badge ${d.status === 'closed' ? 'b-closed' : (d.verifyNeeded ? 'b-warn' : 'b-onsite')}">${esc(d.statusLabel)}</span>
         </div>
         <h2 class="sheet-title" id="sheetTitle">${esc(d.title)}</h2>
@@ -1430,9 +2322,9 @@ function openDetail(id) {
     </div>
 
     <div class="detail-list">
-      <div class="detail-item"><div class="dk">혜택 / 가격</div><div class="dv"><strong>${esc(d.benefit)}</strong></div></div>
+      <div class="detail-item"><div class="dk">${d.cat === 'open' ? '오픈 시간' : '혜택 / 가격'}</div><div class="dv"><strong>${esc(d.benefit)}</strong></div></div>
       <div class="detail-item"><div class="dk">공연장</div><div class="dv">${esc(d.venue)}</div></div>
-      <div class="detail-item"><div class="dk">${d.cat === 'open' ? '오픈 시각' : '판매 / 신청 기간'}</div><div class="dv">${esc(d.salePeriod)}</div></div>
+      <div class="detail-item"><div class="dk">${d.cat === 'open' ? '예매 일정' : '판매 / 신청 기간'}</div><div class="dv">${esc(d.salePeriod)}</div></div>
       <div class="detail-item"><div class="dk">대상 회차</div><div class="dv">${esc(d.targetDates)}</div></div>
       <div class="detail-item"><div class="dk">예매처 / 진행처</div><div class="dv">${esc(d.platform)}</div></div>
       <div class="detail-item"><div class="dk">확인된 조건</div><div class="dv">${esc(d.rules)}</div></div>
@@ -1441,14 +2333,13 @@ function openDetail(id) {
 
     ${d.caution ? `<div class="detail-caution">확인 필요: ${esc(d.caution)}</div>` : ''}
 
-    <div class="sheet-actions" style="flex-wrap:wrap">
+    <div class="sheet-actions">
       <button class="btn-secondary" type="button" id="sheetSave">${saved ? '♥ 찜 해제' : '♡ 찜하기'}</button>
-      ${tk ? `<a class="btn-secondary" href="${esc(tk.url)}" target="_blank" rel="noopener noreferrer">${esc(tk.name)} ↗</a>` : ''}
-      <a class="btn-primary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel)}</a>
+      ${d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.bookingLabel || '해당 공연 바로가기')} ↗</a>` : ''}
+      <a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel)} ↗</a>
     </div>
   `;
-  const bd = document.getElementById('backdrop');
-  bd.classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
   document.getElementById('closeSheet').addEventListener('click', closeDetail);
   document.getElementById('sheetSave').addEventListener('click', () => {
     toggleSave(d.id);
@@ -1467,14 +2358,13 @@ document.getElementById('backdrop').addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeDetail();
 });
-
 document.getElementById('search').addEventListener('input', (e) => {
   searchText = e.target.value.trim();
-  renderList();
+  renderMain();
 });
 document.getElementById('sort').addEventListener('change', (e) => {
   sortMode = e.target.value;
-  renderList();
+  renderMain();
 });
 document.getElementById('toggleClosed').addEventListener('click', (e) => {
   showClosed = !showClosed;
@@ -1482,9 +2372,16 @@ document.getElementById('toggleClosed').addEventListener('click', (e) => {
   renderAll();
 });
 
+function renderMain() {
+  const main = document.getElementById('main');
+  if (activeCat === 'open') renderOpenTimeline(main);
+  else renderDealGrid(main);
+}
+
 function renderAll() {
   renderTabs();
-  renderList();
+  renderSubfilter();
+  renderMain();
 }
 renderAll();
 </script>

@@ -112,6 +112,27 @@ a { color: inherit; }
   padding: 6px 10px;
   border-radius: 999px;
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ig-btn:active { transform: scale(.97); }
 
 /* Category Tabs */
 .tabs-wrap {
@@ -600,7 +621,10 @@ footer {
     <div class="brand">
       <div class="title-row">
         <h1>커튼딜</h1>
-        <div class="meta-pill">기준일 2026.12.29</div>
+        <div class="header-actions">
+          <a class="ig-btn" href="https://www.instagram.com/musaengmusa/" target="_blank" rel="noopener noreferrer">뮤생뮤사 IG ↗</a>
+          <div class="meta-pill">2026.12.29</div>
+        </div>
       </div>
       <p>티켓오픈(선예매·일반예매) 시간대별 · 로터리 · 타임특가 · 현장할인</p>
     </div>

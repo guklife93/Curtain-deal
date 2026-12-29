@@ -168,19 +168,24 @@ a { color: inherit; }
 .tab {
   min-height: 44px;
   min-width: 0;
-  padding: 6px 4px;
+  padding: 6px 3px;
   border-radius: 12px;
   background: var(--card);
   color: var(--quiet);
   font-size: 12px;
   font-weight: 650;
+  line-height: 1.18;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  align-content: center;
+  gap: 2px 3px;
   transition: transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
+.tab .tlab { word-break: normal; }
 .tab.active {
   background: var(--key);
   color: var(--on-key);
@@ -724,6 +729,75 @@ footer {
   text-decoration: none;
   color: var(--text);
 }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 10px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag {
+  font-size: 13px;
+  line-height: 1;
+}
+.lang-btn.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.lang-btn:focus-visible {
+  outline: 2px solid var(--key);
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
+
+/* Translated title shown beside the Korean official title (EN / 中文 / 日本語) */
+.title-tr {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 600;
+  font-size: .82em;
+  letter-spacing: 0;
+  color: var(--quiet);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  vertical-align: baseline;
+}
+
+/* Note at the bottom of the detail sheet for non-Korean languages */
+.sheet-note-tr {
+  margin: 12px 0 0;
+  padding: 9px 11px;
+  background: var(--fill);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
 </style>
 </head>
 <body>
@@ -731,60 +805,66 @@ footer {
   <header class="top">
     <div class="brand">
       <div class="title-row">
-        <h1>연뮤핫딜</h1>
+        <h1 data-i18n="brand">연뮤핫딜</h1>
         <div class="header-actions">
           <div class="meta-pill">2026.12.29</div>
         </div>
       </div>
-      <p>티켓오픈(선예매·일반예매) 시간대별 · 로터리 · 타임특가 · 현장할인</p>
-      <div class="social-row" aria-label="뮤생뮤사 채널">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+        <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+        <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+        <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+      </div>
+      <p data-i18n="subtitle">티켓오픈(선예매·일반예매) 시간대별 · 로터리 · 타임특가 · 현장할인</p>
+      <div class="social-row" aria-label="뮤생뮤사 채널" data-i18n-aria="socialAria">
         <span class="social-label">뮤생뮤사</span>
-        <a class="ig-btn" href="https://www.instagram.com/musaengmusa/" target="_blank" rel="noopener noreferrer">인스타 ↗</a>
-        <a class="ig-btn" href="https://www.threads.com/@musaengmusa" target="_blank" rel="noopener noreferrer">스레드 ↗</a>
-        <a class="ig-btn" href="https://www.youtube.com/channel/UCfukvvxZE4cV00T3TZzdQZw" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
+        <a class="ig-btn" href="https://www.instagram.com/musaengmusa/" target="_blank" rel="noopener noreferrer" data-i18n="socialIg">인스타 ↗</a>
+        <a class="ig-btn" href="https://www.threads.com/@musaengmusa" target="_blank" rel="noopener noreferrer" data-i18n="socialThreads">스레드 ↗</a>
+        <a class="ig-btn" href="https://www.youtube.com/channel/UCfukvvxZE4cV00T3TZzdQZw" target="_blank" rel="noopener noreferrer" data-i18n="socialYoutube">유튜브 ↗</a>
       </div>
     </div>
   </header>
 
   <div class="tabs-wrap">
-    <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="카테고리" data-i18n-aria="tabsAria"></div>
   </div>
 
   <div class="subfilter" id="subfilter" style="display:none"></div>
 
   <div class="controls" id="controls">
-    <input class="search-box" id="search" type="search" placeholder="공연명, 공연장, 예매처 검색">
-    <select class="select-box" id="sort" aria-label="정렬">
-      <option value="urgent">마감·오픈 임박순</option>
-      <option value="discount">할인율 높은순</option>
-      <option value="title">가나다순</option>
+    <input class="search-box" id="search" type="search" placeholder="공연명, 공연장, 예매처 검색" data-i18n-placeholder="searchPlaceholder">
+    <select class="select-box" id="sort" aria-label="정렬" data-i18n-aria="sortAria">
+      <option value="urgent" data-i18n="sortUrgent">마감·오픈 임박순</option>
+      <option value="discount" data-i18n="sortDiscount">할인율 높은순</option>
+      <option value="title" data-i18n="sortTitle">가나다순</option>
     </select>
-    <button class="toggle-closed" id="toggleClosed" type="button">마감 포함</button>
+    <button class="toggle-closed" id="toggleClosed" type="button" data-i18n="includeClosed">마감 포함</button>
   </div>
 
   <main id="main"></main>
 
-  <div class="truth-note">
+  <div class="truth-note" data-i18n-html="truthNote">
     <strong>사실 그대로 안내 원칙:</strong> 확인된 공식 공지 내용만 적고, 할인율·대상 회차·마감 시각이 빠져 있거나 출처 간 날짜가 다르면 임의로 추측하지 않고 <strong>“원문 확인 필요”</strong>로 표시합니다. 각 항목을 누르면 해당 작품 전용 예매·공지 페이지로 바로 이동합니다.
   </div>
 
-  <div class="ad-slot" aria-label="배너 광고 자리 예시">
-    <span class="ad-tag">AD 자리</span>
+  <div class="ad-slot" aria-label="배너 광고 자리 예시" data-i18n-aria="adAria">
+    <span class="ad-tag" data-i18n="adTag">AD 자리</span>
     <div class="ad-copy">
-      <strong>제휴 · 배너 광고 영역</strong>
-      <span>오페라글라스 · 관극 방석 · 티켓북 등 제휴 배너 또는 애드센스/애드핏 연결 가능</span>
+      <strong data-i18n="adTitle">제휴 · 배너 광고 영역</strong>
+      <span data-i18n="adDesc">오페라글라스 · 관극 방석 · 티켓북 등 제휴 배너 또는 애드센스/애드핏 연결 가능</span>
     </div>
   </div>
 
   <footer>
-    <nav class="foot-links" aria-label="안내 페이지">
-      <a href="https://ymhotdeal.com/guide/">가이드</a>
-      <a href="https://ymhotdeal.com/about.html">소개</a>
-      <a href="https://ymhotdeal.com/privacy.html">개인정보처리방침</a>
-      <a href="https://ymhotdeal.com/contact.html">문의</a>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="https://ymhotdeal.com/guide/" data-i18n="footGuide">가이드</a>
+      <a href="https://ymhotdeal.com/about.html" data-i18n="footAbout">소개</a>
+      <a href="https://ymhotdeal.com/privacy.html" data-i18n="footPrivacy">개인정보처리방침</a>
+      <a href="https://ymhotdeal.com/contact.html" data-i18n="footContact">문의</a>
     </nav>
-    데이터 기준: 2026-12-29 KST 공식 예매처 및 제작사 공지 기준.<br>
-    모든 가격·잔여석·마감 시각·할인 조건은 예고 없이 변동되거나 매진될 수 있습니다. 예매 전 반드시 상세 화면의 공식 링크에서 직접 확인하세요.
+    <span data-i18n="footData">데이터 기준: 2026-12-29 KST 공식 예매처 및 제작사 공지 기준.</span><br>
+    <span data-i18n="footDisclaimer">모든 가격·잔여석·마감 시각·할인 조건은 예고 없이 변동되거나 매진될 수 있습니다. 예매 전 반드시 상세 화면의 공식 링크에서 직접 확인하세요.</span>
   </footer>
 </div>
 
@@ -2250,6 +2330,594 @@ const GUIDES = [
   }
 ];
 
+/* ===== 다국어(한국어 · English · 中文 · 日本語) =====
+   - 고정 UI 문구는 I18N 사전, 데이터에 들어 있는 짧은 라벨(카테고리·유형·상태·장르 등)은 LABEL_TRANS 로 번역합니다.
+   - 공연명은 TITLE_FULL_TRANS(전체 제목 일치) → TITLE_TRANS(작품명 키워드) 순서로 찾아
+     한국어 공식 제목 옆에 번역 제목을 병기합니다. (DEALS 데이터 스키마·ID는 그대로 유지)
+   - 향후 자동 갱신이 새 한국어 항목을 추가하면 매핑이 없는 값은 한국어 원문만 그대로 표시됩니다. */
+const LANGS = ['ko', 'en', 'zh', 'ja'];
+const HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+let LANG = 'ko';
+let currentSheetId = null;
+
+const I18N = {
+  ko: {
+    pageTitle: '연뮤핫딜 · 티켓오픈 · 로터리 · 타임특가',
+    brand: '연뮤핫딜',
+    subtitle: '티켓오픈(선예매·일반예매) 시간대별 · 로터리 · 타임특가 · 현장할인',
+    socialAria: '뮤생뮤사 채널',
+    socialIg: '인스타 ↗',
+    socialThreads: '스레드 ↗',
+    socialYoutube: '유튜브 ↗',
+    langAria: '언어 선택',
+    tabsAria: '카테고리',
+    cat_open: '티켓오픈',
+    cat_lottery: '로터리',
+    cat_timesale: '타임특가',
+    cat_onsite: '현장할인',
+    cat_surprise: '깜짝할인',
+    cat_saved: '찜',
+    cat_all: '전체',
+    cat_guide: '가이드',
+    sub_all: '전체',
+    sub_presale: '선예매·패키지',
+    sub_general: '일반예매',
+    searchPlaceholder: '공연명, 공연장, 예매처 검색',
+    sortAria: '정렬',
+    sortUrgent: '마감·오픈 임박순',
+    sortDiscount: '할인율 높은순',
+    sortTitle: '가나다순',
+    includeClosed: '마감 포함',
+    truthNote: '<strong>사실 그대로 안내 원칙:</strong> 확인된 공식 공지 내용만 적고, 할인율·대상 회차·마감 시각이 빠져 있거나 출처 간 날짜가 다르면 임의로 추측하지 않고 <strong>“원문 확인 필요”</strong>로 표시합니다. 각 항목을 누르면 해당 작품 전용 예매·공지 페이지로 바로 이동합니다.',
+    adAria: '배너 광고 자리 예시',
+    adTag: 'AD 자리',
+    adTitle: '제휴 · 배너 광고 영역',
+    adDesc: '오페라글라스 · 관극 방석 · 티켓북 등 제휴 배너 또는 애드센스/애드핏 연결 가능',
+    footAria: '안내 페이지',
+    footGuide: '가이드',
+    footAbout: '소개',
+    footPrivacy: '개인정보처리방침',
+    footContact: '문의',
+    footData: '데이터 기준: 2026-12-29 KST 공식 예매처 및 제작사 공지 기준.',
+    footDisclaimer: '모든 가격·잔여석·마감 시각·할인 조건은 예고 없이 변동되거나 매진될 수 있습니다. 예매 전 반드시 상세 화면의 공식 링크에서 직접 확인하세요.',
+    months: null,
+    weekdays: ['일', '월', '화', '수', '목', '금', '토'],
+    dayFmt: '{m}월 {d}일 ({w})',
+    todayTag: '오늘',
+    dClosed: '마감',
+    dOpenToday: '오늘 오픈',
+    dOpensIn: '오픈 D-{n}',
+    dTodayDeadline: '오늘 마감/확인',
+    dLook: 'D-{n}',
+    dCheckDate: '날짜 확인',
+    dayCount: '{n}건',
+    nSites: '{n}곳',
+    targetInline: '대상 {v}',
+    badgeExclusive: '단독',
+    badgeClosed: '응모 마감',
+    badgeVerify: '원문 확인 필요',
+    saveOn: '찜 해제',
+    saveOff: '찜하기',
+    emptyOpen: '조건에 맞는 티켓오픈 일정이 없습니다.',
+    emptyLottery: '지금 진행 중인 로터리가 없어요. 위 <strong>마감 포함</strong>을 누르면 지난 로터리도 볼 수 있어요.',
+    emptySaved: '아직 찜한 공연이 없어요. 마음에 드는 공연 오른쪽 하트(♡)를 눌러 모아 보세요.',
+    emptyDefault: '조건에 맞는 공연 공지가 없습니다.',
+    rowOpenTime: '오픈 시각',
+    rowSaleWindow: '판매/신청',
+    rowTarget: '대상 회차',
+    rowPlatform: '예매처',
+    warnDetailLine: '세부 조건 일부 누락 또는 불일치 — 눌러서 상세 확인',
+    sheetCloseAria: '닫기',
+    sheetTimeOpen: '오픈 시간',
+    sheetBenefit: '혜택 / 가격',
+    sheetVenue: '공연장',
+    sheetSaleOpen: '예매 일정',
+    sheetSalePeriod: '판매 / 신청 기간',
+    sheetTarget: '대상 회차',
+    sheetPlatform: '예매처 / 진행처',
+    sheetRules: '확인된 조건',
+    sheetNoticed: '공지일 / 확인 기준',
+    sheetNoticedVal: '공지일 {date} · 목록 확인일 {today}',
+    cautionLabel: '확인 필요: ',
+    sheetSaveOn: '♥ 찜 해제',
+    sheetSaveOff: '♡ 찜하기',
+    bookSuffix: '예매하기',
+    exclOnly: '단독',
+    exclPresale: '선예매 단독',
+    fallbackBooking: '해당 공연 바로가기',
+    sheetNotice: '',
+    guideNote: '티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 가이드 3편이에요. 카드를 누르면 ymhotdeal.com의 가이드 페이지로 열려요.',
+    guideMore: '전체 가이드 보기 ↗',
+    guideReadMin: '약 {n}분'
+  },
+  en: {
+    pageTitle: 'YM Hotdeal · Ticket Open · Lottery · Time Sale',
+    brand: 'YM Hotdeal',
+    subtitle: 'Ticket opens (presale · general) by time · Lotteries · Time sales · On-site discounts',
+    socialAria: 'Musaengmusa channels',
+    socialIg: 'Instagram ↗',
+    socialThreads: 'Threads ↗',
+    socialYoutube: 'YouTube ↗',
+    langAria: 'Language',
+    tabsAria: 'Categories',
+    cat_open: 'Ticket Open',
+    cat_lottery: 'Lottery',
+    cat_timesale: 'Time Sale',
+    cat_onsite: 'On-site',
+    cat_surprise: 'Surprise',
+    cat_saved: 'Saved',
+    cat_all: 'All',
+    cat_guide: 'Guide',
+    sub_all: 'All',
+    sub_presale: 'Presale · Package',
+    sub_general: 'General',
+    searchPlaceholder: 'Search show, venue, or ticket site',
+    sortAria: 'Sort',
+    sortUrgent: 'Closing / opening soon',
+    sortDiscount: 'Biggest discount',
+    sortTitle: 'Title A–Z',
+    includeClosed: 'Include closed',
+    truthNote: '<strong>Straight facts only:</strong> we list only confirmed official notices. If a discount rate, eligible dates or closing time is missing, or dates differ between sources, we do not guess — we mark it <strong>“Check official notice”</strong>. Tap any item to go straight to that show’s booking or official notice page.',
+    adAria: 'Banner ad slot example',
+    adTag: 'AD SLOT',
+    adTitle: 'Partner · Banner ad space',
+    adDesc: 'Partner banners such as opera glasses, seat cushions and ticket books, or AdSense / AdFit',
+    footAria: 'Site pages',
+    footGuide: 'Guide',
+    footAbout: 'About',
+    footPrivacy: 'Privacy Policy',
+    footContact: 'Contact',
+    footData: 'Data as of 2026-12-29 KST, from official ticket sites and producer notices.',
+    footDisclaimer: 'Prices, remaining seats, closing times and discount terms can change or sell out without notice. Always confirm on the official link in the detail view before booking.',
+    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    dayFmt: '{m} {d} ({w})',
+    todayTag: 'Today',
+    dClosed: 'Closed',
+    dOpenToday: 'Opens today',
+    dOpensIn: 'Opens in {n}d',
+    dTodayDeadline: 'Ends today · check',
+    dLook: 'D-{n}',
+    dCheckDate: 'Check date',
+    dayCount: '{n} deals',
+    nSites: '{n} sites',
+    targetInline: 'Dates: {v}',
+    badgeExclusive: 'Exclusive',
+    badgeClosed: 'Closed',
+    badgeVerify: 'Check official notice',
+    saveOn: 'Remove from saved',
+    saveOff: 'Save',
+    emptyOpen: 'No ticket opens match your filters.',
+    emptyLottery: 'No lotteries are running right now. Tap <strong>Include closed</strong> above to see past lotteries.',
+    emptySaved: 'No saved shows yet. Tap the heart (♡) on a show you like to keep it here.',
+    emptyDefault: 'No show notices match your filters.',
+    rowOpenTime: 'Open time',
+    rowSaleWindow: 'Sale / apply',
+    rowTarget: 'Show dates',
+    rowPlatform: 'Ticket site',
+    warnDetailLine: 'Some details are missing or differ between sources — tap for the full detail',
+    sheetCloseAria: 'Close',
+    sheetTimeOpen: 'Open time',
+    sheetBenefit: 'Benefit / Price',
+    sheetVenue: 'Venue',
+    sheetSaleOpen: 'Sale schedule',
+    sheetSalePeriod: 'Sale / apply period',
+    sheetTarget: 'Show dates',
+    sheetPlatform: 'Ticket site',
+    sheetRules: 'Confirmed terms',
+    sheetNoticed: 'Notice date / checked',
+    sheetNoticedVal: 'Notice date {date} · List checked {today}',
+    cautionLabel: 'Check: ',
+    sheetSaveOn: '♥ Remove from saved',
+    sheetSaveOff: '♡ Save',
+    bookSuffix: 'Book',
+    exclOnly: 'Exclusive',
+    exclPresale: 'Presale only',
+    fallbackBooking: 'Open show page',
+    sheetNotice: 'Official notice text (benefit, terms, venue) is shown in Korean as-is to keep ticketing terms exact.',
+    guideNote: 'Short guides worth a read before ticketing. Tap a card to open the full guide on ymhotdeal.com.',
+    guideMore: 'See all guides ↗',
+    guideReadMin: '{n} min read'
+  },
+  zh: {
+    pageTitle: 'YM 演出特惠 · 开票 · 抽签 · 限时特价',
+    brand: 'YM 演出特惠',
+    subtitle: '开票（预购·普通购票）按时段 · 抽签 · 限时特价 · 现场折扣',
+    socialAria: 'Musaengmusa 频道',
+    socialIg: 'Instagram ↗',
+    socialThreads: 'Threads ↗',
+    socialYoutube: 'YouTube ↗',
+    langAria: '语言',
+    tabsAria: '分类',
+    cat_open: '开票',
+    cat_lottery: '抽签',
+    cat_timesale: '限时特价',
+    cat_onsite: '现场折扣',
+    cat_surprise: '惊喜折扣',
+    cat_saved: '收藏',
+    cat_all: '全部',
+    cat_guide: '指南',
+    sub_all: '全部',
+    sub_presale: '预购·套票',
+    sub_general: '普通购票',
+    searchPlaceholder: '搜索演出名、场馆、购票平台',
+    sortAria: '排序',
+    sortUrgent: '即将截止/开票',
+    sortDiscount: '折扣最高',
+    sortTitle: '按名称排序',
+    includeClosed: '包含已结束',
+    truthNote: '<strong>如实告知原则：</strong>只写已确认的官方公告内容；如果折扣率、适用场次或截止时间缺失，或不同来源日期不一致，我们不做猜测，而是标注<strong>“需确认原文”</strong>。点击任意条目即可直达该演出的购票或官方公告页面。',
+    adAria: '横幅广告位示例',
+    adTag: '广告位',
+    adTitle: '合作 · 横幅广告区域',
+    adDesc: '可接入观剧望远镜、剧场坐垫、票册等合作横幅，或 AdSense / AdFit',
+    footAria: '站点页面',
+    footGuide: '指南',
+    footAbout: '关于',
+    footPrivacy: '隐私政策',
+    footContact: '联系我们',
+    footData: '数据基准：2026-12-29 KST 官方购票平台及制作方公告。',
+    footDisclaimer: '所有价格、余票、截止时间和折扣条件均可能随时变动或售罄。购票前请务必在详情页的官方链接中直接确认。',
+    months: null,
+    weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+    dayFmt: '{m}月{d}日（{w}）',
+    todayTag: '今天',
+    dClosed: '已结束',
+    dOpenToday: '今日开票',
+    dOpensIn: '开票 D-{n}',
+    dTodayDeadline: '今日截止/确认',
+    dLook: 'D-{n}',
+    dCheckDate: '日期待确认',
+    dayCount: '{n} 条',
+    nSites: '{n} 个平台',
+    targetInline: '场次：{v}',
+    badgeExclusive: '独家',
+    badgeClosed: '已截止',
+    badgeVerify: '需确认原文',
+    saveOn: '取消收藏',
+    saveOff: '收藏',
+    emptyOpen: '没有符合条件的开票日程。',
+    emptyLottery: '目前没有进行中的抽签。点击上方的<strong>包含已结束</strong>即可查看以往的抽签。',
+    emptySaved: '还没有收藏的演出。点击喜欢演出右侧的心形（♡）即可收藏。',
+    emptyDefault: '没有符合条件的演出公告。',
+    rowOpenTime: '开票时间',
+    rowSaleWindow: '销售/申请',
+    rowTarget: '场次',
+    rowPlatform: '购票平台',
+    warnDetailLine: '部分条件缺失或来源不一致 — 点击查看详情',
+    sheetCloseAria: '关闭',
+    sheetTimeOpen: '开票时间',
+    sheetBenefit: '优惠 / 价格',
+    sheetVenue: '场馆',
+    sheetSaleOpen: '购票日程',
+    sheetSalePeriod: '销售 / 申请期间',
+    sheetTarget: '场次',
+    sheetPlatform: '购票平台',
+    sheetRules: '已确认条件',
+    sheetNoticed: '公告日 / 确认基准',
+    sheetNoticedVal: '公告日 {date} · 列表确认日 {today}',
+    cautionLabel: '需确认：',
+    sheetSaveOn: '♥ 取消收藏',
+    sheetSaveOff: '♡ 收藏',
+    bookSuffix: '购票',
+    exclOnly: '独家',
+    exclPresale: '预购独家',
+    fallbackBooking: '前往演出页面',
+    sheetNotice: '官方公告原文（优惠、条件、场馆等）为韩文，原样显示以确保购票条款准确。',
+    guideNote: '购票前读一遍会有帮助的简短短指南。点击卡片即可打开 ymhotdeal.com 的指南页面。',
+    guideMore: '查看全部指南 ↗',
+    guideReadMin: '约 {n} 分钟'
+  },
+  ja: {
+    pageTitle: 'YM ホットディール · チケット発売 · 抽選 · タイムセール',
+    brand: 'YM ホットディール',
+    subtitle: 'チケット発売（先行・一般）時間帯別 · 抽選 · タイムセール · 当日割引',
+    socialAria: 'ムセン・ムサ チャンネル',
+    socialIg: 'インスタ ↗',
+    socialThreads: 'Threads ↗',
+    socialYoutube: 'YouTube ↗',
+    langAria: '言語',
+    tabsAria: 'カテゴリ',
+    cat_open: 'チケット発売',
+    cat_lottery: '抽選',
+    cat_timesale: 'タイムセール',
+    cat_onsite: '当日割引',
+    cat_surprise: 'サプライズ割引',
+    cat_saved: '保存',
+    cat_all: 'すべて',
+    cat_guide: 'ガイド',
+    sub_all: 'すべて',
+    sub_presale: '先行・パッケージ',
+    sub_general: '一般発売',
+    searchPlaceholder: '公演名・会場・購入サイトを検索',
+    sortAria: '並び替え',
+    sortUrgent: '締切・発売が近い順',
+    sortDiscount: '割引率が高い順',
+    sortTitle: '名前順',
+    includeClosed: '終了済みを含む',
+    truthNote: '<strong>事実そのままの原則：</strong>確認できた公式告知の内容だけを記載し、割引率・対象回・締切時刻が抜けている場合や出典間で日付が異なる場合は、推測せず<strong>「原文確認が必要」</strong>と表示します。各項目を押すと、その作品の購入・公式告知ページへ直接移動します。',
+    adAria: 'バナー広告枠の例',
+    adTag: 'AD枠',
+    adTitle: '提携・バナー広告エリア',
+    adDesc: 'オペラグラス・観劇クッション・チケットブックなどの提携バナー、または AdSense / AdFit の設置が可能',
+    footAria: '案内ページ',
+    footGuide: 'ガイド',
+    footAbout: '紹介',
+    footPrivacy: 'プライバシーポリシー',
+    footContact: 'お問い合わせ',
+    footData: 'データ基準：2026-12-29 KST 公式チケットサイトおよび制作会社の告知基準。',
+    footDisclaimer: '価格・残席・締切時刻・割引条件は予告なく変更または完売することがあります。予約前に必ず詳細画面の公式リンクで直接ご確認ください。',
+    months: null,
+    weekdays: ['日', '月', '火', '水', '木', '金', '土'],
+    dayFmt: '{m}月{d}日（{w}）',
+    todayTag: '今日',
+    dClosed: '終了',
+    dOpenToday: '本日発売',
+    dOpensIn: '発売 D-{n}',
+    dTodayDeadline: '本日締切・要確認',
+    dLook: 'D-{n}',
+    dCheckDate: '日付要確認',
+    dayCount: '{n}件',
+    nSites: '{n}サイト',
+    targetInline: '対象回：{v}',
+    badgeExclusive: '独占',
+    badgeClosed: '受付終了',
+    badgeVerify: '原文確認が必要',
+    saveOn: '保存を解除',
+    saveOff: '保存する',
+    emptyOpen: '条件に合うチケット発売はありません。',
+    emptyLottery: '現在開催中の抽選はありません。上の<strong>終了済みを含む</strong>を押すと、過去の抽選も見られます。',
+    emptySaved: 'まだ保存した公演はありません。気になる公演の右側のハート（♡）を押して保存できます。',
+    emptyDefault: '条件に合う公演告知はありません。',
+    rowOpenTime: '発売時刻',
+    rowSaleWindow: '販売/申込',
+    rowTarget: '対象回',
+    rowPlatform: '購入サイト',
+    warnDetailLine: '詳細条件の一部が欠落、または出典間で不一致 — 押して詳細を確認',
+    sheetCloseAria: '閉じる',
+    sheetTimeOpen: '発売時間',
+    sheetBenefit: '特典 / 価格',
+    sheetVenue: '会場',
+    sheetSaleOpen: '販売スケジュール',
+    sheetSalePeriod: '販売 / 申込期間',
+    sheetTarget: '対象回',
+    sheetPlatform: '購入サイト',
+    sheetRules: '確認済み条件',
+    sheetNoticed: '告知日 / 確認基準',
+    sheetNoticedVal: '告知日 {date} · リスト確認日 {today}',
+    cautionLabel: '要確認：',
+    sheetSaveOn: '♥ 保存を解除',
+    sheetSaveOff: '♡ 保存する',
+    bookSuffix: '購入',
+    exclOnly: '独占',
+    exclPresale: '先行独占',
+    fallbackBooking: '公演ページへ',
+    sheetNotice: '公式告知の原文（特典・条件・会場など）は、チケット条件を正確に保つため韓国語のまま表示しています。',
+    guideNote: 'チケットの前に一度読んでおくとわかりやすい短いガイドです。カードを押すと ymhotdeal.com のガイドページが開きます。',
+    guideMore: 'ガイドをすべて見る ↗',
+    guideReadMin: '約{n}分'
+  }
+};
+
+/* 데이터 안의 짧은 고정 라벨(예: catLabel, saleTypeLabel, statusLabel, genre, sourceLabel, exclusiveLabel) 번역.
+   사전에 없는 라벨은 원문 그대로 표시합니다. */
+const LABEL_TRANS = {
+  '티켓오픈': { en: 'Ticket Open', zh: '开票', ja: 'チケット発売' },
+  '로터리': { en: 'Lottery', zh: '抽签', ja: '抽選' },
+  '타임특가': { en: 'Time Sale', zh: '限时特价', ja: 'タイムセール' },
+  '현장할인': { en: 'On-site Discount', zh: '现场折扣', ja: '当日割引' },
+  '깜짝할인': { en: 'Surprise Discount', zh: '惊喜折扣', ja: 'サプライズ割引' },
+  '일반예매': { en: 'General Sale', zh: '普通购票', ja: '一般発売' },
+  '선예매': { en: 'Presale', zh: '预购', ja: '先行発売' },
+  '프리뷰 오픈': { en: 'Preview Open', zh: '预演场开票', ja: 'プレビュー発売' },
+  '진행중': { en: 'Ongoing', zh: '进行中', ja: '開催中' },
+  '예정': { en: 'Upcoming', zh: '即将开始', ja: '予定' },
+  '오늘 오픈': { en: 'Opens Today', zh: '今日开票', ja: '本日発売' },
+  '응모 중': { en: 'Open', zh: '报名中', ja: '受付中' },
+  '응모 마감': { en: 'Closed', zh: '已截止', ja: '受付終了' },
+  '원문 확인': { en: 'Check Notice', zh: '确认原文', ja: '原文確認' },
+  '기간 확인 필요': { en: 'Check Dates', zh: '需确认期间', ja: '期間要確認' },
+  '뮤지컬': { en: 'Musical', zh: '音乐剧', ja: 'ミュージカル' },
+  '연극': { en: 'Play', zh: '话剧', ja: '演劇' },
+  '제작사 공지 원문': { en: 'Official Producer Notice', zh: '制作方公告原文', ja: '制作会社告知原文' },
+  '예매 정보 보기': { en: 'View Booking Info', zh: '查看购票信息', ja: '予約情報を見る' },
+  '공지 원문 보기': { en: 'View Official Notice', zh: '查看公告原文', ja: '告知原文を見る' },
+  '티켓링크 공식 공지': { en: 'Ticketlink Official Notice', zh: 'Ticketlink 官方公告', ja: 'Ticketlink 公式告知' },
+  '세종문화회관 공지': { en: 'Sejong Center Notice', zh: '世宗文化会馆公告', ja: '世宗文化会館 告知' },
+  '히어위아 공식 인스타 공지': { en: 'HereWeAre Official Instagram', zh: 'HereWeAre 官方 Instagram', ja: 'HereWeAre 公式Instagram' },
+  '공식 로터리 안내 보기': { en: 'View Official Lottery Notice', zh: '查看官方抽签公告', ja: '公式抽選案内を見る' },
+  '공식 공지 원문': { en: 'Official Notice (Original)', zh: '官方公告原文', ja: '公式告知原文' },
+  'NOL 단독': { en: 'NOL Exclusive', zh: 'NOL 独家', ja: 'NOL 独占' },
+  'HJ 선예매 · 예스24 단독': { en: 'HJ Presale · YES24 Exclusive', zh: 'HJ 预购 · YES24 独家', ja: 'HJ先行・YES24独占' },
+  '티켓링크 단독': { en: 'Ticketlink Exclusive', zh: 'Ticketlink 独家', ja: 'Ticketlink 独占' },
+  '충무아트센터 회원 선예매': { en: 'Chungmu Art Center Members Presale', zh: '忠武艺术中心会员预购', ja: '忠武アートセンター会員先行' },
+  '예술의전당 유료회원 단독': { en: 'Seoul Arts Center Paid Members Only', zh: '艺术殿堂付费会员独家', ja: '芸術の殿堂有料会員限定' },
+  'NOL 단독 · 연우패밀리 선예매': { en: 'NOL Exclusive · Yeonwoo Family Presale', zh: 'NOL 独家 · 延宇Family预购', ja: 'NOL独占・ヨヌファミリー先行' },
+  'NOL 단독 · 토핑 선예매': { en: 'NOL Exclusive · Topping Presale', zh: 'NOL 独家 · Topping预购', ja: 'NOL独占・トッピング先行' }
+};
+
+/* 작품명(작품 키워드) 번역 — 새 시즌·회차가 붙어도 작품명으로 찾을 수 있게 둔 보조 사전 */
+const TITLE_TRANS = {
+  '두 도시 이야기': { en: 'A Tale of Two Cities', zh: '双城记', ja: '二都物語' },
+  '얼음나무 숲': { en: 'The Ice Tree Forest', zh: '冰树之林', ja: '氷の木の森' },
+  '앨런 튜링': { en: 'Alan Turing', zh: '艾伦·图灵', ja: 'アラン・チューリング' },
+  '소맥거핀': { en: 'Somaekgupin', zh: 'Somaekgupin', ja: 'Somaekgupin' },
+  '스위니토드': { en: 'Sweeney Todd', zh: '理发师陶德', ja: 'スウィーニー・トッド' },
+  '미스터 이브': { en: 'Mr. Eve', zh: '伊芙先生', ja: 'ミスター・イブ' },
+  '화이트 클로버': { en: 'White Clawer', zh: '白爪草', ja: '白爪草' },
+  '마하고니': { en: 'Mahagonny', zh: '马哈哥尼', ja: 'マハゴニー' },
+  '인트라 무로스': { en: 'Intra Muros', zh: 'Intra Muros', ja: 'イントラ・ムロス' },
+  '오픈 더 도어': { en: 'Open the Door', zh: '开门', ja: 'オープン・ザ・ドア' },
+  '바닷마을 다이어리': { en: 'Umimachi Diary', zh: '海街日记', ja: '海街diary' },
+  '피장파장의 오류': { en: 'The Fallacy of Tit for Tat', zh: '半斤八两的谬误', ja: 'どっちもどっちの誤り' },
+  '해밀턴': { en: 'Hamilton', zh: '汉密尔顿', ja: 'ハミルトン' },
+  '언더 문보우': { en: 'Under Moonbow', zh: '月虹之下', ja: 'アンダー・ムーンボウ' },
+  '섬, 고티 살주게': { en: "Island, Let's Live Together", zh: '岛，一起生活吧', ja: '島、一緒に生きよう' },
+  '여신님이 보고 계셔': { en: 'The Goddess Is Watching', zh: '女神在看', ja: '女神様が見ている' },
+  '밤마다 그 집을 배회하던 어떤 것에 대한 이야기': { en: 'A Story About Something That Wandered That House Every Night', zh: '关于每夜在那座房子徘徊的某个东西的故事', ja: '毎晩あの家をさまよっていた何かについての物語' },
+  '하트셉수트': { en: 'Hatshepsut', zh: '哈特谢普苏特', ja: 'ハトシェプスト' },
+  '식스 더 뮤지컬': { en: 'SIX', zh: 'SIX', ja: 'SIX' },
+  '로미오와 줄리엣': { en: 'Roméo et Juliette', zh: '罗密欧与朱丽叶', ja: 'ロミオとジュリエット' },
+  '돌아온다': { en: 'The Return', zh: '归来', ja: '帰ってくる' },
+  '렛미플라이': { en: 'Let Me Fly', zh: 'Let Me Fly', ja: 'レット・ミー・フライ' },
+  '콰이어 오브 맨': { en: 'The Choir of Man', zh: 'The Choir of Man', ja: 'クワイア・オブ・マン' },
+  '윌리엄과 윌리엄의 윌리엄들': { en: "William and William's Williams", zh: '威廉与威廉的威廉们', ja: 'ウィリアムとウィリアムのウィリアムたち' },
+  '나르치스와 골드문트': { en: 'Narcissus and Goldmund', zh: '纳尔齐斯与歌尔德蒙', ja: 'ナルツィスとゴルトムント' },
+  '꽃의 비밀': { en: 'The Secret of Flowers', zh: '花的秘密', ja: '花の秘密' },
+  '포쉬': { en: 'Posh', zh: '波什', ja: 'ポッシュ' },
+  '인간실격': { en: 'No Longer Human', zh: '人间失格', ja: '人間失格' },
+  '아가사': { en: 'Agatha', zh: '阿加莎', ja: 'アガサ' },
+  '리플리': { en: 'Ripley', zh: '瑞普利', ja: 'リプリー' }
+};
+
+/* 현재 DEALS 에 들어 있는 모든 공연명(한국어 제목 그대로 키)에 대한 번역 — 한국어 제목 뒤에 괄호로 병기 */
+const TITLE_FULL_TRANS = {
+  '두 도시 이야기 (5차 마지막)': { en: 'A Tale of Two Cities · 5th Round, Final', zh: '双城记 · 第5轮 最后', ja: '二都物語 · 5回 ラスト' },
+  '얼음나무 숲 (3차)': { en: 'The Ice Tree Forest · 3rd Round', zh: '冰树之林 · 第3轮', ja: '氷の木の森 · 3回' },
+  '앨런 튜링 (3차 HJ선예매)': { en: 'Alan Turing · 3rd Round, HJ Presale', zh: '艾伦·图灵 · 第3轮 HJ预购', ja: 'アラン・チューリング · 3回 HJ先行' },
+  '소맥거핀 찰칵! 세계여행 (3차)': { en: 'Somaekgupin: Click! World Tour · 3rd Round', zh: 'Somaekgupin 咔嚓！世界旅行 · 第3轮', ja: 'Somaekgupin パシャッ！世界旅行 · 3回' },
+  '스위니토드 10주년 (4차)': { en: 'Sweeney Todd 10th Anniversary · 4th Round', zh: '理发师陶德 10周年 · 第4轮', ja: 'スウィーニー・トッド 10周年 · 4回' },
+  '미스터 이브': { en: 'Mr. Eve', zh: '伊芙先生', ja: 'ミスター・イブ' },
+  '화이트 클로버 (1차)': { en: 'White Clawer · 1st Round', zh: '白爪草 · 第1轮', ja: '白爪草 · 1回' },
+  '마하고니 (마지막 오픈)': { en: 'Mahagonny · Final Release', zh: '马哈哥尼 · 最后开票', ja: 'マハゴニー · 最終発売' },
+  '앨런 튜링 (3차 일반예매)': { en: 'Alan Turing · 3rd Round, General Sale', zh: '艾伦·图灵 · 第3轮 普通购票', ja: 'アラン・チューリング · 3回 一般発売' },
+  '인트라 무로스 마지막 (선예매)': { en: 'Intra Muros Final Run · Presale', zh: 'Intra Muros 最后场次 · 预购', ja: 'イントラ・ムロス ラスト · 先行発売' },
+  '오픈 더 도어 (4차)': { en: 'Open the Door · 4th Round', zh: '开门 · 第4轮', ja: 'オープン・ザ・ドア · 4回' },
+  '바닷마을 다이어리 (3차 예당 선예매)': { en: 'Umimachi Diary · 3rd Round, SAC Presale', zh: '海街日记 · 第3轮 艺术殿堂预购', ja: '海街diary · 3回 芸術の殿堂先行' },
+  '피장파장의 오류 (3차)': { en: 'The Fallacy of Tit for Tat · 3rd Round', zh: '半斤八两的谬误 · 第3轮', ja: 'どっちもどっちの誤り · 3回' },
+  '해밀턴 서울 (2차)': { en: 'Hamilton Seoul · 2nd Round', zh: '汉密尔顿 首尔 · 第2轮', ja: 'ハミルトン ソウル · 2回' },
+  '언더 문보우 (3차)': { en: 'Under Moonbow · 3rd Round', zh: '月虹之下 · 第3轮', ja: 'アンダー・ムーンボウ · 3回' },
+  '섬, 고티 살주게': { en: "Island, Let's Live Together", zh: '岛，一起生活吧', ja: '島、一緒に生きよう' },
+  '여신님이 보고 계셔 (연우패밀리 선예매)': { en: 'The Goddess Is Watching · Yeonwoo Family Presale', zh: '女神在看 · 延宇Family预购', ja: '女神様が見ている · ヨヌファミリー先行' },
+  '인트라 무로스 마지막 (일반예매)': { en: 'Intra Muros Final Run · General Sale', zh: 'Intra Muros 最后场次 · 普通购票', ja: 'イントラ・ムロス ラスト · 一般発売' },
+  '바닷마을 다이어리 (3차)': { en: 'Umimachi Diary · 3rd Round', zh: '海街日记 · 第3轮', ja: '海街diary · 3回' },
+  '밤마다 그 집을 배회하던 어떤 것에 대한 이야기': { en: 'A Story About Something That Wandered That House Every Night', zh: '关于每夜在那座房子徘徊的某个东西的故事', ja: '毎晩あの家をさまよっていた何かについての物語' },
+  '여신님이 보고 계셔 (토핑 선예매)': { en: 'The Goddess Is Watching · Topping Presale', zh: '女神在看 · Topping预购', ja: '女神様が見ている · トッピング先行' },
+  '여신님이 보고 계셔 (4차 일반예매)': { en: 'The Goddess Is Watching · 4th Round, General Sale', zh: '女神在看 · 第4轮 普通购票', ja: '女神様が見ている · 4回 一般発売' },
+  '하트셉수트 (스페셜데이)': { en: 'Hatshepsut · Special Day', zh: '哈特谢普苏特 · 特别日', ja: 'ハトシェプスト · スペシャルデー' },
+  '식스 더 뮤지컬 (4차)': { en: 'SIX · 4th Round', zh: 'SIX · 第4轮', ja: 'SIX · 4回' },
+  '여신님이 보고 계셔 (히어위아 로터리 티켓)': { en: 'The Goddess Is Watching · HereWeAre Lottery Ticket', zh: '女神在看 · HereWeAre 抽签票', ja: '女神様が見ている · HereWeAre 抽選チケット' },
+  '프랑스 뮤지컬 〈로미오와 줄리엣〉': { en: 'French Musical · Roméo et Juliette', zh: '法国音乐剧 · 罗密欧与朱丽叶', ja: 'フランス・ミュージカル · ロミオとジュリエット' },
+  '돌아온다 [대학로]': { en: 'The Return [Daehakro]', zh: '归来 [大学路]', ja: '帰ってくる [大学路]' },
+  '하트셉수트 (굿바이 2026)': { en: 'Hatshepsut · Good-bye 2026', zh: '哈特谢普苏特 · 再见 2026', ja: 'ハトシェプスト · グッバイ 2026' },
+  '렛미플라이 [서울] (Good-bye)': { en: 'Let Me Fly [Seoul] · Good-bye', zh: 'Let Me Fly [首尔] · Good-bye', ja: 'レット・ミー・フライ [ソウル] · Good-bye' },
+  '앨런 튜링 [대학로]': { en: 'Alan Turing [Daehakro]', zh: '艾伦·图灵 [大学路]', ja: 'アラン・チューリング [大学路]' },
+  '여신님이 보고 계셔': { en: 'The Goddess Is Watching', zh: '女神在看', ja: '女神様が見ている' },
+  '콰이어 오브 맨 [대학로]': { en: 'The Choir of Man [Daehakro]', zh: 'The Choir of Man [大学路]', ja: 'クワイア・オブ・マン [大学路]' },
+  '언더 문보우 (혜공 연습실 산책)': { en: 'Under Moonbow · Hye-gong Practice Room Walk', zh: '月虹之下 · 惠共练习室漫步', ja: 'アンダー・ムーンボウ · ヘゴン練習室さんぽ' },
+  '언더 문보우 (해피뉴이어)': { en: 'Under Moonbow · Happy New Year', zh: '月虹之下 · 新年快乐', ja: 'アンダー・ムーンボウ · ハッピーニューイヤー' },
+  '렛미플라이 [서울]': { en: 'Let Me Fly [Seoul]', zh: 'Let Me Fly [首尔]', ja: 'レット・ミー・フライ [ソウル]' },
+  '윌리엄과 윌리엄의 윌리엄들': { en: "William and William's Williams", zh: '威廉与威廉的威廉们', ja: 'ウィリアムとウィリアムのウィリアムたち' },
+  '얼음나무 숲 [대학로]': { en: 'The Ice Tree Forest [Daehakro]', zh: '冰树之林 [大学路]', ja: '氷の木の森 [大学路]' },
+  '인트라 무로스 (INTRA MUROS)': { en: 'Intra Muros', zh: 'Intra Muros', ja: 'イントラ・ムロス' },
+  '나르치스와 골드문트': { en: 'Narcissus and Goldmund', zh: '纳尔齐斯与歌尔德蒙', ja: 'ナルツィスとゴルトムント' },
+  '꽃의 비밀 [서울 앵콜]': { en: 'The Secret of Flowers [Seoul Encore]', zh: '花的秘密 [首尔 安可]', ja: '花の秘密 [ソウル アンコール]' },
+  '하트셉수트 (생일 기념)': { en: 'Hatshepsut · Birthday Special', zh: '哈特谢普苏特 · 生日纪念', ja: 'ハトシェプスト · 誕生日記念' },
+  '포쉬 [대학로]': { en: 'Posh [Daehakro]', zh: '波什 [大学路]', ja: 'ポッシュ [大学路]' },
+  '바닷마을 다이어리 [서울]': { en: 'Umimachi Diary [Seoul]', zh: '海街日记 [首尔]', ja: '海街diary [ソウル]' },
+  '인간실격: 사양 편': { en: 'No Longer Human · Disqualified', zh: '人间失格 · 失格篇', ja: '人間失格 · 失格編' },
+  '아가사 AGATHA [대학로]': { en: 'Agatha [Daehakro]', zh: '阿加莎 [大学路]', ja: 'アガサ [大学路]' },
+  '얼음나무 숲 (할인권 증정 위크)': { en: 'The Ice Tree Forest · Discount Voucher Week', zh: '冰树之林 · 赠券周', ja: '氷の木の森 · 割引券プレゼント週間' },
+  '피장파장의 오류 [대학로]': { en: 'The Fallacy of Tit for Tat [Daehakro]', zh: '半斤八两的谬误 [大学路]', ja: 'どっちもどっちの誤り [大学路]' },
+  '식스 더 뮤지컬 (SIX)': { en: 'SIX', zh: 'SIX', ja: 'SIX' },
+  '하트셉수트 (엔젤티켓)': { en: 'Hatshepsut · Angel Ticket', zh: '哈特谢普苏特 · Angel Ticket', ja: 'ハトシェプスト · エンジェルチケット' },
+  '리플리': { en: 'Ripley', zh: '瑞普利', ja: 'リプリー' }
+};
+
+function t(key, vars) {
+  const dict = I18N[LANG] || I18N.ko;
+  let s = dict[key];
+  if (s === undefined || s === null) s = I18N.ko[key];
+  if (s === undefined || s === null) return '';
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));
+  return s;
+}
+
+/* 데이터 라벨 번역 (사전에 없으면 원문) */
+function tl(label) {
+  if (!label) return label || '';
+  const m = LABEL_TRANS[label];
+  return (m && m[LANG]) || label;
+}
+
+/* 한국어 공식 제목 외에 병기할 번역 제목 (없으면 '') */
+function titleTrans(rawTitle, lang) {
+  const lg = lang || LANG;
+  if (!rawTitle || lg === 'ko') return '';
+  const full = TITLE_FULL_TRANS[rawTitle];
+  if (full && full[lg]) return full[lg];
+  let best = '';
+  for (const k in TITLE_TRANS) {
+    if (rawTitle.indexOf(k) !== -1 && k.length > best.length) best = k;
+  }
+  return best ? TITLE_TRANS[best][lg] : '';
+}
+
+/* 공연명 렌더링: ko는 공식 한국어 제목만, en/zh/ja는 한국어 제목 옆에 번역 제목을 괄호로 병기 */
+function titleHtml(rawTitle) {
+  const ko = esc(rawTitle);
+  if (LANG === 'ko') return ko;
+  const tr = titleTrans(rawTitle, LANG);
+  if (!tr) return ko;
+  return `${ko} <span class="title-tr" lang="${HTML_LANG[LANG]}">(${esc(tr)})</span>`;
+}
+
+/* 상세 시트의 예매 버튼 라벨(데이터 bookingLabel) 번역 */
+function bookingLabelText(d) {
+  const lbl = d.bookingLabel;
+  if (!lbl) return t('fallbackBooking');
+  if (LANG === 'ko') return lbl;
+  let m = lbl.match(/^(.*?)\s*예매하기$/);
+  if (m) return `${titleTrans(m[1], LANG) || m[1]} ${t('bookSuffix')}`;
+  m = lbl.match(/^(.*?)\s*선예매$/);
+  if (m) return `${titleTrans(m[1], LANG) || m[1]} ${tl('선예매')}`;
+  m = lbl.match(/^(.*?)\s*일반예매$/);
+  if (m) return `${titleTrans(m[1], LANG) || m[1]} ${tl('일반예매')}`;
+  m = lbl.match(/^(.*?)\s*예매\(NOL\)$/);
+  if (m) return `${titleTrans(m[1], LANG) || m[1]} ${t('bookSuffix')} (NOL)`;
+  if (lbl === '티켓링크 공지 보기') return LANG === 'en' ? 'View Ticketlink notice' : (LANG === 'zh' ? '查看 Ticketlink 公告' : 'Ticketlink 告知を見る');
+  return lbl;
+}
+
+function detectLang() {
+  try {
+    const p = new URLSearchParams(window.location.search).get('lang');
+    if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+  } catch (e) {}
+  try {
+    const s = localStorage.getItem('cd_lang');
+    if (s && LANGS.indexOf(s) !== -1) return s;
+  } catch (e) {}
+  return 'ko';
+}
+
+function applyLanguage(lang, persist) {
+  LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+  document.documentElement.lang = HTML_LANG[LANG];
+  document.title = t('pageTitle');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(btn => {
+    const on = btn.getAttribute('data-lang') === LANG;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if (persist) {
+    try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+    try {
+      if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', LANG);
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch (e) {}
+  }
+  renderAll();
+  if (currentSheetId) openDetail(currentSheetId);
+}
+
 let activeCat = 'open';       // 기본 첫 화면: 티켓오픈(날짜·시간대별)
 let openTypeFilter = 'all';   // all | presale | general
 let showClosed = false;
@@ -2277,30 +2945,31 @@ function catBadgeClass(cat) {
 }
 
 function formatDayTitle(dateStr) {
-  const days = ['일','월','화','수','목','금','토'];
+  const dict = I18N[LANG] || I18N.ko;
   const dt = new Date(dateStr + 'T00:00:00+09:00');
   const m = dt.getMonth() + 1;
   const d = dt.getDate();
-  const w = days[dt.getDay()];
+  const w = dict.weekdays[dt.getDay()];
+  const mon = dict.months ? dict.months[m - 1] : m;
   const isToday = dateStr === TODAY;
   const diff = Math.round((dt - new Date(TODAY + 'T00:00:00+09:00')) / 86400000);
   const tag = isToday
-    ? ' <span class="today-tag">오늘</span>'
+    ? ` <span class="today-tag">${esc(t('todayTag'))}</span>`
     : (diff > 0 ? ` <span class="badge b-open" style="margin-left:6px;vertical-align:middle">D-${diff}</span>` : '');
-  return `${m}월 ${d}일 (${w})${tag}`;
+  return `${esc(dict.dayFmt.replace('{m}', mon).replace('{d}', d).replace('{w}', w))}${tag}`;
 }
 
 function ddayLabel(d) {
-  if (d.status === 'closed') return { text: '마감', urgent: false };
+  if (d.status === 'closed') return { text: t('dClosed'), urgent: false };
   const datePart = d.sortDate.slice(0, 10);
   const diff = Math.round((new Date(datePart + 'T00:00:00+09:00') - new Date(TODAY + 'T00:00:00+09:00')) / 86400000);
   if (d.cat === 'open') {
-    if (diff === 0) return { text: '오늘 오픈', urgent: true };
-    if (diff > 0) return { text: '오픈 D-' + diff, urgent: diff <= 2 };
+    if (diff === 0) return { text: t('dOpenToday'), urgent: true };
+    if (diff > 0) return { text: t('dOpensIn', { n: diff }), urgent: diff <= 2 };
   }
-  if (diff === 0) return { text: '오늘 마감/확인', urgent: true };
-  if (diff > 0) return { text: 'D-' + diff, urgent: diff <= 3 };
-  return { text: '날짜 확인', urgent: false };
+  if (diff === 0) return { text: t('dTodayDeadline'), urgent: true };
+  if (diff > 0) return { text: t('dLook', { n: diff }), urgent: diff <= 3 };
+  return { text: t('dCheckDate'), urgent: false };
 }
 
 function esc(s) {
@@ -2310,7 +2979,11 @@ function esc(s) {
 function matchSearch(d) {
   if (!searchText) return true;
   const q = searchText.toLowerCase();
-  return [d.title, d.venue, d.eventName, d.platform, d.catLabel, d.genre, d.saleTypeLabel || ''].join(' ').toLowerCase().includes(q);
+  const parts = [d.title, d.venue, d.eventName, d.platform, d.catLabel, d.genre, d.saleTypeLabel || ''];
+  if (LANG !== 'ko') {
+    parts.push(titleTrans(d.title, LANG) || '', tl(d.catLabel), tl(d.genre), tl(d.saleTypeLabel || ''));
+  }
+  return parts.join(' ').toLowerCase().includes(q);
 }
 
 function renderTabs() {
@@ -2322,7 +2995,7 @@ function renderTabs() {
     else if (c.id === 'saved') cnt = DEALS.filter(d => isSaved(d.id)).length;
     else cnt = DEALS.filter(d => d.cat === c.id && (showClosed || d.status !== 'closed')).length;
     return `<button class="tab ${activeCat === c.id ? 'active' : ''}" type="button" role="tab" aria-selected="${activeCat === c.id}" data-cat="${c.id}">
-      <span>${c.label}</span><span class="cnt">${cnt}</span>
+      <span class="tlab">${esc(t('cat_' + c.id) || c.label)}</span><span class="cnt">${cnt}</span>
     </button>`;
   }).join('');
   el.querySelectorAll('.tab').forEach(btn => {
@@ -2349,12 +3022,12 @@ function renderSubfilter() {
     sortEl.style.display = 'none';
     closedEl.style.display = 'none';
     const items = [
-      { id: 'all', label: '전체' },
-      { id: 'presale', label: '선예매·패키지' },
-      { id: 'general', label: '일반예매' }
+      { id: 'all', label: t('sub_all') },
+      { id: 'presale', label: t('sub_presale') },
+      { id: 'general', label: t('sub_general') }
     ];
     el.innerHTML = items.map(it =>
-      `<button class="subchip ${openTypeFilter === it.id ? 'active' : ''}" type="button" data-type="${it.id}">${it.label}</button>`
+      `<button class="subchip ${openTypeFilter === it.id ? 'active' : ''}" type="button" data-type="${it.id}">${esc(it.label)}</button>`
     ).join('');
     el.querySelectorAll('.subchip').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2399,7 +3072,7 @@ function renderOpenTimeline(container) {
   }).sort((a, b) => a.sortDate.localeCompare(b.sortDate));
 
   if (!items.length) {
-    container.innerHTML = `<div class="empty">조건에 맞는 티켓오픈 일정이 없습니다.</div>`;
+    container.innerHTML = `<div class="empty">${esc(t('emptyOpen'))}</div>`;
     return;
   }
 
@@ -2416,27 +3089,27 @@ function renderOpenTimeline(container) {
     html += `<section class="day-group">
       <div class="day-head">
         <h2>${formatDayTitle(dateKey)}</h2>
-        <span class="day-cnt">${arr.length}건</span>
+        <span class="day-cnt">${esc(t('dayCount', { n: arr.length }))}</span>
       </div>
       <div class="timeline-list">
         ${arr.map(d => {
           const saved = isSaved(d.id);
           const typeClass = d.saleType === 'presale' ? 'b-presale' : 'b-general';
           const platCount = d.platform.split('·').length;
-          const platShort = platCount > 1 ? `${platCount}곳` : d.platform.trim();
+          const platShort = platCount > 1 ? t('nSites', { n: platCount }) : d.platform.trim();
           return `<article class="open-row" data-id="${d.id}" role="button" tabindex="0">
             <div class="open-time">${esc(d.openTime)}<small>${esc(platShort)}</small></div>
             <div class="open-body">
               <div class="open-badges">
-                <span class="badge ${typeClass}">${esc(d.saleTypeLabel)}</span>
-                <span class="badge b-closed">${esc(d.genre)}</span>
-                ${d.exclusiveLabel ? `<span class="badge b-exclusive">단독</span>` : ''}
+                <span class="badge ${typeClass}">${esc(tl(d.saleTypeLabel))}</span>
+                <span class="badge b-closed">${esc(tl(d.genre))}</span>
+                ${d.exclusiveLabel ? `<span class="badge b-exclusive">${esc(t('badgeExclusive'))}</span>` : ''}
               </div>
-              <h3 class="open-title">${esc(d.title)}</h3>
-              <p class="open-meta">${esc(d.venue)} · 대상 ${esc(d.targetDates)}</p>
-              <p class="open-platform">예매처 ${esc(d.platform)}${d.exclusiveLabel ? ` · <strong>${esc(d.exclusiveLabel)}</strong>` : ''}</p>
+              <h3 class="open-title">${titleHtml(d.title)}</h3>
+              <p class="open-meta">${esc(d.venue)} · ${t('targetInline', { v: esc(d.targetDates) })}</p>
+              <p class="open-platform">${esc(t('rowPlatform'))} ${esc(d.platform)}${d.exclusiveLabel ? ` · <strong>${esc(tl(d.exclusiveLabel))}</strong>` : ''}</p>
             </div>
-            <button class="bookmark-btn ${saved ? 'saved' : ''}" type="button" data-save="${d.id}" aria-label="${saved ? '찜 해제' : '찜하기'}">${saved ? '♥' : '♡'}</button>
+            <button class="bookmark-btn ${saved ? 'saved' : ''}" type="button" data-save="${d.id}" aria-label="${saved ? esc(t('saveOn')) : esc(t('saveOff'))}">${saved ? '♥' : '♡'}</button>
           </article>`;
         }).join('')}
       </div>
@@ -2455,7 +3128,7 @@ function renderDealGrid(container) {
     return matchSearch(d);
   }).sort((a, b) => {
     if (sortMode === 'discount') return (b.discountNum - a.discountNum) || a.sortDate.localeCompare(b.sortDate);
-    if (sortMode === 'title') return a.title.localeCompare(b.title, 'ko');
+    if (sortMode === 'title') return (LANG === 'ko' ? a.title : (titleTrans(a.title, LANG) || a.title)).localeCompare(LANG === 'ko' ? b.title : (titleTrans(b.title, LANG) || b.title), LANG === 'ko' ? 'ko' : HTML_LANG[LANG]);
     if (a.status === 'closed' && b.status !== 'closed') return 1;
     if (b.status === 'closed' && a.status !== 'closed') return -1;
     return a.sortDate.localeCompare(b.sortDate);
@@ -2463,10 +3136,8 @@ function renderDealGrid(container) {
 
   if (!list.length) {
     const emptyMsg = (activeCat === 'lottery' && !showClosed)
-      ? '지금 진행 중인 로터리가 없어요. 위 <strong>마감 포함</strong>을 누르면 지난 로터리도 볼 수 있어요.'
-      : (activeCat === 'saved'
-        ? '아직 찜한 공연이 없어요. 마음에 드는 공연 오른쪽 하트(♡)를 눌러 모아 보세요.'
-        : '조건에 맞는 공연 공지가 없습니다.');
+      ? t('emptyLottery')
+      : (activeCat === 'saved' ? t('emptySaved') : t('emptyDefault'));
     container.innerHTML = `<div class="list"><div class="empty">${emptyMsg}</div></div>`;
     return;
   }
@@ -2477,28 +3148,28 @@ function renderDealGrid(container) {
     return `<article class="deal ${d.status === 'closed' ? 'closed' : ''}" data-id="${d.id}" role="button" tabindex="0">
       <div class="deal-head">
         <div class="badges">
-          <span class="badge ${catBadgeClass(d.cat)}">${esc(d.catLabel)}</span>
-          ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}">${esc(d.saleTypeLabel)}</span>` : ''}
-          ${d.exclusiveLabel ? `<span class="badge b-exclusive">단독</span>` : ''}
-          ${d.status === 'closed' ? `<span class="badge b-closed">응모 마감</span>` : ''}
-          ${d.verifyNeeded ? `<span class="badge b-warn">원문 확인 필요</span>` : ''}
+          <span class="badge ${catBadgeClass(d.cat)}">${esc(tl(d.catLabel))}</span>
+          ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}'>${esc(tl(d.saleTypeLabel))}</span>` : ''}
+          ${d.exclusiveLabel ? `<span class="badge b-exclusive">${esc(t('badgeExclusive'))}</span>` : ''}
+          ${d.status === 'closed' ? `<span class="badge b-closed">${esc(t('badgeClosed'))}</span>` : ''}
+          ${d.verifyNeeded ? `<span class="badge b-warn">${esc(t('badgeVerify'))}</span>` : ''}
         </div>
-        <button class="bookmark-btn ${saved ? 'saved' : ''}" type="button" data-save="${d.id}" aria-label="${saved ? '찜 해제' : '찜하기'}">${saved ? '♥' : '♡'}</button>
+        <button class="bookmark-btn ${saved ? 'saved' : ''}" type="button" data-save="${d.id}" aria-label="${saved ? esc(t('saveOn')) : esc(t('saveOff'))}">${saved ? '♥' : '♡'}</button>
       </div>
       <div>
-        <h2 class="deal-title">${esc(d.title)}</h2>
-        <p class="deal-venue">${esc(d.venue)} · ${esc(d.genre)}</p>
+        <h2 class="deal-title">${titleHtml(d.title)}</h2>
+        <p class="deal-venue">${esc(d.venue)} · ${esc(tl(d.genre))}</p>
       </div>
       <div class="deal-benefit ${dd.urgent ? 'urgent' : ''}">
         <strong>${esc(d.benefit)}</strong>
         <span>${esc(dd.text)}</span>
       </div>
       <div class="deal-rows">
-        <div class="row"><span class="k">${d.cat === 'open' ? '오픈 시각' : '판매/신청'}</span><span class="v">${esc(d.salePeriod)}</span></div>
-        <div class="row"><span class="k">대상 회차</span><span class="v">${esc(d.targetDates)}</span></div>
-        ${d.cat === 'open' ? `<div class="row"><span class="k">예매처</span><span class="v">${esc(d.platform)}${d.exclusiveLabel ? ` · ${esc(d.exclusiveLabel)}` : ''}</span></div>` : ''}
+        <div class="row"><span class="k">${d.cat === 'open' ? esc(t('rowOpenTime')) : esc(t('rowSaleWindow'))}</span><span class="v">${esc(d.salePeriod)}</span></div>
+        <div class="row"><span class="k">${esc(t('rowTarget'))}</span><span class="v">${esc(d.targetDates)}</span></div>
+        ${d.cat === 'open' ? `<div class="row"><span class="k">${esc(t('rowPlatform'))}</span><span class="v">${esc(d.platform)}${d.exclusiveLabel ? ` · ${esc(tl(d.exclusiveLabel))}` : ''}</span></div>` : ''}
       </div>
-      ${d.verifyNeeded ? `<div class="deal-warn-line">세부 조건 일부 누락 또는 불일치 — 눌러서 상세 확인</div>` : ''}
+      ${d.verifyNeeded ? `<div class="deal-warn-line">${esc(t('warnDetailLine'))}</div>` : ''}
     </article>`;
   }).join('')}</div>`;
   bindCardEvents(container);
@@ -2507,42 +3178,45 @@ function renderDealGrid(container) {
 function openDetail(id) {
   const d = DEALS.find(x => x.id === id);
   if (!d) return;
+  currentSheetId = d.id;
   const saved = isSaved(d.id);
   const sheet = document.getElementById('sheet');
+  const exclNote = (d.saleType === 'presale' ? t('exclPresale') : t('exclOnly'));
   sheet.innerHTML = `
     <div class="sheet-head">
       <div>
         <div class="badges">
-          <span class="badge ${catBadgeClass(d.cat)}">${esc(d.catLabel)}</span>
-          ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}">${esc(d.saleTypeLabel)}</span>` : ''}
-          <span class="badge ${d.status === 'closed' ? 'b-closed' : (d.verifyNeeded ? 'b-warn' : 'b-onsite')}">${esc(d.statusLabel)}</span>
-          ${d.exclusiveLabel ? `<span class="badge b-exclusive">${esc(d.exclusiveLabel)}</span>` : ''}
+          <span class="badge ${catBadgeClass(d.cat)}">${esc(tl(d.catLabel))}</span>
+          ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}">${esc(tl(d.saleTypeLabel))}</span>` : ''}
+          <span class="badge ${d.status === 'closed' ? 'b-closed' : (d.verifyNeeded ? 'b-warn' : 'b-onsite')}">${esc(tl(d.statusLabel))}</span>
+          ${d.exclusiveLabel ? `<span class="badge b-exclusive">${esc(tl(d.exclusiveLabel))}</span>` : ''}
         </div>
-        <h2 class="sheet-title" id="sheetTitle">${esc(d.title)}</h2>
+        <h2 class="sheet-title" id="sheetTitle">${titleHtml(d.title)}</h2>
         <p class="deal-venue">${esc(d.eventName)}</p>
       </div>
-      <button class="close-btn" type="button" id="closeSheet" aria-label="닫기">✕</button>
+      <button class="close-btn" type="button" id="closeSheet" aria-label="${esc(t('sheetCloseAria'))}">✕</button>
     </div>
 
     <div class="detail-list">
-      <div class="detail-item"><div class="dk">${d.cat === 'open' ? '오픈 시간' : '혜택 / 가격'}</div><div class="dv"><strong>${esc(d.benefit)}</strong></div></div>
-      <div class="detail-item"><div class="dk">공연장</div><div class="dv">${esc(d.venue)}</div></div>
-      <div class="detail-item"><div class="dk">${d.cat === 'open' ? '예매 일정' : '판매 / 신청 기간'}</div><div class="dv">${esc(d.salePeriod)}</div></div>
-      <div class="detail-item"><div class="dk">대상 회차</div><div class="dv">${esc(d.targetDates)}</div></div>
-      <div class="detail-item"><div class="dk">예매처 / 진행처</div><div class="dv">${esc(d.platform)}${d.exclusiveLabel ? `<span class="badge b-exclusive" style="margin-left:6px">${esc(d.exclusiveLabel)}</span>` : ''}</div></div>
-      <div class="detail-item"><div class="dk">확인된 조건</div><div class="dv">${esc(d.rules)}</div></div>
-      <div class="detail-item"><div class="dk">공지일 / 확인 기준</div><div class="dv">공지일 ${esc(d.noticedAt)} · 목록 확인일 ${TODAY}</div></div>
+      <div class="detail-item"><div class="dk">${d.cat === 'open' ? esc(t('sheetTimeOpen')) : esc(t('sheetBenefit'))}</div><div class="dv"><strong>${esc(d.benefit)}</strong></div></div>
+      <div class="detail-item"><div class="dk">${esc(t('sheetVenue'))}</div><div class="dv">${esc(d.venue)}</div></div>
+      <div class="detail-item"><div class="dk">${d.cat === 'open' ? esc(t('sheetSaleOpen')) : esc(t('sheetSalePeriod'))}</div><div class="dv">${esc(d.salePeriod)}</div></div>
+      <div class="detail-item"><div class="dk">${esc(t('sheetTarget'))}</div><div class="dv">${esc(d.targetDates)}</div></div>
+      <div class="detail-item"><div class="dk">${esc(t('sheetPlatform'))}</div><div class="dv">${esc(d.platform)}${d.exclusiveLabel ? `<span class="badge b-exclusive" style="margin-left:6px">${esc(tl(d.exclusiveLabel))}</span>` : ''}</div></div>
+      <div class="detail-item"><div class="dk">${esc(t('sheetRules'))}</div><div class="dv">${esc(d.rules)}</div></div>
+      <div class="detail-item"><div class="dk">${esc(t('sheetNoticed'))}</div><div class="dv">${esc(t('sheetNoticedVal', { date: d.noticedAt, today: TODAY }))}</div></div>
     </div>
 
-    ${d.caution ? `<div class="detail-caution">확인 필요: ${esc(d.caution)}</div>` : ''}
+    ${d.caution ? `<div class="detail-caution">${esc(t('cautionLabel'))}${esc(d.caution)}</div>` : ''}
 
     <div class="sheet-actions">
-      <button class="btn-secondary" type="button" id="sheetSave">${saved ? '♥ 찜 해제' : '♡ 찜하기'}</button>
+      <button class="btn-secondary" type="button" id="sheetSave">${saved ? esc(t('sheetSaveOn')) : esc(t('sheetSaveOff'))}</button>
       ${(d.bookingLinks && d.bookingLinks.length)
-        ? d.bookingLinks.map((b, i) => `<a class="${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.label)}${b.exclusive ? (d.saleType === 'presale' ? '\u00A0(선예매\u00A0단독)' : '\u00A0(단독)') : '\u00A0예매하기'}\u00A0↗</a>`).join('')
-        : (d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.bookingLabel || '해당 공연 바로가기')} ↗</a>` : '')}
-      ${d.sourceUrl ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel)} ↗</a>` : ""}
+        ? d.bookingLinks.map((b, i) => `<a class="${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.label)}${b.exclusive ? `\u00A0(${esc(exclNote)})` : `\u00A0${esc(t('bookSuffix'))}`}\u00A0↗</a>`).join('')
+        : (d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(bookingLabelText(d))} ↗</a>` : '')}
+      ${d.sourceUrl ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(tl(d.sourceLabel))} ↗</a>` : ""}
     </div>
+    ${LANG !== 'ko' ? `<p class="sheet-note-tr" lang="${HTML_LANG[LANG]}">${esc(t('sheetNotice'))}</p>` : ''}
   `;
   document.getElementById('backdrop').classList.add('open');
   document.getElementById('closeSheet').addEventListener('click', closeDetail);
@@ -2554,6 +3228,7 @@ function openDetail(id) {
 }
 
 function closeDetail() {
+  currentSheetId = null;
   document.getElementById('backdrop').classList.remove('open');
 }
 
@@ -2586,14 +3261,14 @@ function renderMain() {
 
 function renderGuideTab(container) {
   container.innerHTML = `<div class="guide-list">
-    <div class="guide-note">티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 가이드 3편이에요. 카드를 누르면 ymhotdeal.com의 가이드 페이지로 열려요.</div>
+    <div class="guide-note">${esc(t('guideNote'))}</div>
     ${GUIDES.map(g => `<a class="guide-card" href="https://ymhotdeal.com/guide/${g.slug}">
-      <div class="guide-tags">${g.tags.map(t => `<span class="badge b-guide">#${esc(t)}</span>`).join('')}</div>
+      <div class="guide-tags">${g.tags.map(tag => `<span class="badge b-guide">#${esc(tag)}</span>`).join('')}</div>
       <h3>${esc(g.title)}</h3>
       <p>${esc(g.summary)}</p>
-      <div class="guide-meta">${esc(g.date)} · 약 ${g.readMin}분</div>
+      <div class="guide-meta">${esc(g.date)} · ${esc(t('guideReadMin', { n: g.readMin }))}</div>
     </a>`).join('')}
-    <a class="guide-more" href="https://ymhotdeal.com/guide/">전체 가이드 보기 ↗</a>
+    <a class="guide-more" href="https://ymhotdeal.com/guide/">${esc(t('guideMore'))}</a>
   </div>`;
 }
 
@@ -2602,7 +3277,15 @@ function renderAll() {
   renderSubfilter();
   renderMain();
 }
-renderAll();
+
+document.querySelectorAll('#langSwitch .lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang'), true));
+});
+(function bootLang() {
+  let q = null;
+  try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+  applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

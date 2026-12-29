@@ -2480,7 +2480,9 @@ const I18N = {
     dLook: 'D-{n}',
     dCheckDate: 'Check date',
     dayCount: '{n} deals',
+    dayCountOne: '1 deal',
     nSites: '{n} sites',
+    nSitesOne: '1 site',
     targetInline: 'Dates: {v}',
     badgeExclusive: 'Exclusive',
     badgeClosed: 'Closed',
@@ -2826,7 +2828,7 @@ const TITLE_FULL_TRANS = {
 
 function t(key, vars) {
   const dict = I18N[LANG] || I18N.ko;
-  let s = dict[key];
+  let s = (vars && vars.n === 1 && dict[key + 'One'] !== undefined) ? dict[key + 'One'] : dict[key];
   if (s === undefined || s === null) s = I18N.ko[key];
   if (s === undefined || s === null) return '';
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));

@@ -1370,6 +1370,37 @@ const DEALS = [
     verifyNeeded: false
   },
   {
+    id: 'open-night-figs-1',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '연극',
+    title: '밤에 먹는 무화과',
+    eventName: '티켓 오픈',
+    venue: '국립정동극장',
+    openDate: '2026-12-30',
+    openTime: '15:00',
+    benefit: '15:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 15:00 오픈 (국립정동극장 선오픈 14:00)',
+    targetDates: '2027-02-02 ~ 2027-02-28',
+    sortDate: '2026-12-30T15:00',
+    platform: 'NOL · 국립정동극장',
+    rules: '2027 국립정동극장 기획공연. 전석 50,000원, 100분, 7세 이상 관람가. 국립정동극장 선오픈 14:00, NOL 일반예매 15:00.',
+    caution: 'A열 1~7번·B열 1~8번·C열 1~7번 좌석은 무대보다 낮고 단차가 없음.',
+    noticedAt: '2026-12-29',
+    bookingLabel: '밤에 먹는 무화과 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26018084',
+    bookingLinks: [
+      { label: 'NOL 티켓', url: 'https://nol.yanolja.com/ticket/products/26018084' }
+    ],
+    sourceLabel: '예매 정보 보기',
+    verifyNeeded: false
+  },
+  {
     id: 'open-seomgoti-1',
     cat: 'open',
     catLabel: '티켓오픈',
@@ -1615,6 +1646,68 @@ const DEALS = [
     ],
     sourceUrl: 'https://x.com/gleam__company/status/2137458535025999964',
     sourceLabel: '공지 원문 보기',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-mianhae-appa-3',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '연극',
+    title: '미안해 아빠 (3차)',
+    eventName: '3차 티켓 오픈',
+    venue: '대학로 아트하우스',
+    openDate: '2026-12-31',
+    openTime: '14:00',
+    benefit: '14:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 14:00 오픈',
+    targetDates: '2027-02-02 ~ 2027-03-01',
+    sortDate: '2026-12-31T14:00',
+    platform: 'NOL 티켓',
+    rules: 'NOL 단독판매. 특별석 66,000원·일반석 55,000원, 100분, 만 7세 이상. 설 연휴(2/6~2/9) 14시·17시, 2/10 휴관.',
+    caution: '',
+    noticedAt: '2026-12-29',
+    bookingLabel: '미안해 아빠 예매하기',
+    bookingUrl: 'https://nol.yanolja.com/ticket/products/26015035',
+    bookingLinks: [
+      { label: 'NOL 티켓', url: 'https://nol.yanolja.com/ticket/products/26015035', exclusive: true }
+    ],
+    sourceLabel: '예매 정보 보기',
+    verifyNeeded: false
+  },
+  {
+    id: 'open-wild-wild-2702',
+    cat: 'open',
+    catLabel: '티켓오픈',
+    saleType: 'general',
+    saleTypeLabel: '일반예매',
+    status: 'upcoming',
+    statusLabel: '예정',
+    genre: '뮤지컬',
+    title: '와일드 와일드 (2~3월)',
+    eventName: '2~3월 티켓 오픈',
+    venue: '명보아트홀 와일드 와일드 전용관',
+    openDate: '2026-12-31',
+    openTime: '16:00',
+    benefit: '16:00 일반예매 오픈',
+    discountNum: 0,
+    salePeriod: '2026-12-31(목) 16:00 오픈',
+    targetDates: '2027년 2월 ~ 3월',
+    sortDate: '2026-12-31T16:00',
+    platform: 'NOL 티켓 (인터파크)',
+    rules: '성인 대상 쇼뮤지컬(만 19세 이상). 75분. WILDEVENT석 149,000원 ~ 시야방해석 66,000원. 2/7(일) 설날 당일 휴무.',
+    caution: '만 19세 이상 관람가, 현장수령 전용.',
+    noticedAt: '2026-12-28',
+    bookingLabel: '와일드 와일드 예매하기',
+    bookingUrl: 'https://tickets.interpark.com/goods/25006677',
+    bookingLinks: [
+      { label: 'NOL 티켓', url: 'https://tickets.interpark.com/goods/25006677', exclusive: true }
+    ],
+    sourceLabel: '예매 정보 보기',
     verifyNeeded: false
   },
   {
@@ -2823,7 +2916,10 @@ const TITLE_FULL_TRANS = {
   '피장파장의 오류 [대학로]': { en: 'The Fallacy of Tit for Tat [Daehakro]', zh: '半斤八两的谬误 [大学路]', ja: 'どっちもどっちの誤り [大学路]' },
   '식스 더 뮤지컬 (SIX)': { en: 'SIX', zh: 'SIX', ja: 'SIX' },
   '하트셉수트 (엔젤티켓)': { en: 'Hatshepsut · Angel Ticket', zh: '哈特谢普苏特 · Angel Ticket', ja: 'ハトシェプスト · エンジェルチケット' },
-  '리플리': { en: 'Ripley', zh: '瑞普利', ja: 'リプリー' }
+  '리플리': { en: 'Ripley', zh: '瑞普利', ja: 'リプリー' },
+  '밤에 먹는 무화과': { en: 'Figs Eaten at Night', zh: '夜晚吃的无花果', ja: '夜に食べるイチジク' },
+  '미안해 아빠 (3차)': { en: 'Sorry, Dad · 3rd Round', zh: '对不起，爸爸 · 第3轮', ja: 'ごめんねパパ · 3回' },
+  '와일드 와일드 (2~3월)': { en: 'WILD WILD · Feb–Mar', zh: 'WILD WILD · 2~3月', ja: 'ワイルド・ワイルド · 2~3月' }
 };
 
 function t(key, vars) {

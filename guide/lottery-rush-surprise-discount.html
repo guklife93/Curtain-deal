@@ -102,112 +102,494 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
 .foot-links a { text-decoration: none; }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-bar { margin: -2px 0 12px; }
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag { font-size: 13px; line-height: 1; }
+.lang-btn.active { background: var(--key); color: var(--on-key); }
+.lang-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="topnav" aria-label="상단 이동">
-    <a href="../">← 연뮤핫딜</a>
-    <a href="./">← 가이드 목록</a>
+  <nav class="topnav" aria-label="상단 이동" data-i18n-aria="topnavAria">
+    <a href="../" data-i18n="backHome" data-keep-lang>← 연뮤핫딜</a>
+    <a href="./" data-i18n="backGuide" data-keep-lang>← 가이드 목록</a>
   </nav>
+
+  <div class="lang-bar">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+    </div>
+  </div>
 
   <article>
     <div class="kicker">
-      <span class="tag">로터리</span>
-      <span class="tag t2">현장할인</span>
-      <span class="tag t3">타임특가</span>
+      <span class="tag" data-i18n="tag1">로터리</span>
+      <span class="tag t2" data-i18n="tag2">현장할인</span>
+      <span class="tag t3" data-i18n="tag3">타임특가</span>
     </div>
-    <h1>로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</h1>
-    <p class="lede">이름만 보면 다 '싸게 보는 방법' 같죠. 실제로는 돈을 내는 시점도, 티켓을 받는 곳도, 취소가 되는지도 달라요.</p>
-    <p class="byline">2026-12-29 · 약 8분 · 연뮤핫딜 가이드</p>
+    <h1 data-i18n="h1">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</h1>
+    <p class="lede" data-i18n="lede">이름만 보면 다 '싸게 보는 방법' 같죠. 실제로는 돈을 내는 시점도, 티켓을 받는 곳도, 취소가 되는지도 달라요.</p>
+    <p class="byline" data-i18n="byline">2026-12-29 · 약 8분 · 연뮤핫딜 가이드</p>
 
-    <p>핫딜 목록을 보다 보면 40%, 50% 숫자가 먼저 눈에 들어와요. 막상 예매하려고 들어가면 조건이 달라서 헤매게 되죠. 로터리는 응모한다고 티켓이 바로 오는 게 아니고, 현장할인은 매표소에 가야 하고, 깜짝할인은 드레스코드나 증빙이 붙어 있기도 해요. 네 가지를 같은 줄에 놓고 비교해 둘게요.</p>
+    <p data-i18n="intro">핫딜 목록을 보다 보면 40%, 50% 숫자가 먼저 눈에 들어와요. 막상 예매하려고 들어가면 조건이 달라서 헤매게 되죠. 로터리는 응모한다고 티켓이 바로 오는 게 아니고, 현장할인은 매표소에 가야 하고, 깜짝할인은 드레스코드나 증빙이 붙어 있기도 해요. 네 가지를 같은 줄에 놓고 비교해 둘게요.</p>
 
-    <h2>네 가지 방식을 한 표로</h2>
+    <h2 data-i18n="h2a">네 가지 방식을 한 표로</h2>
     <div class="table-wrap">
       <table>
-        <caption>할인 방식별 비교 (2026-12-29 기준, 작품별 공지가 우선)</caption>
+        <caption data-i18n="cap1">할인 방식별 비교 (2026-12-29 기준, 작품별 공지가 우선)</caption>
         <thead>
-          <tr><th>방식</th><th>돈 내는 때</th><th>티켓 받는 곳</th><th>좌석·등급</th><th>취소·환불</th></tr>
+          <tr><th data-i18n="thType">방식</th><th data-i18n="thPay">돈 내는 때</th><th data-i18n="thWhere">티켓 받는 곳</th><th data-i18n="thSeat">좌석·등급</th><th data-i18n="thCancel">취소·환불</th></tr>
         </thead>
         <tbody>
-          <tr><td>로터리</td><td>응모할 때 결제(예: 50,000원)</td><td>당첨되면 공연 당일 매표소</td><td>등급·좌석 랜덤</td><td>낙첨은 전액 환불, 당첨 후에는 교환·환불 불가</td></tr>
-          <tr><td>현장할인</td><td>공연장 매표소에서 당일 결제</td><td>매표소에서 바로</td><td>남은 좌석, 회차별 조건</td><td>공연·회차별 안내에 따름</td></tr>
-          <tr><td>깜짝할인</td><td>온라인 예매 때 할인 권종 적용</td><td>예매처 안내에 따라 다름</td><td>권종마다 다름</td><td>예매처 취소 규정 그대로</td></tr>
-          <tr><td>타임특가</td><td>정해진 판매 기간에 온라인 결제</td><td>예매처 안내에 따라 다름</td><td>대상 회차·등급 한정</td><td>예매처 취소 규정 그대로</td></tr>
+          <tr><td data-i18n="r1a">로터리</td><td data-i18n="r1b">응모할 때 결제(예: 50,000원)</td><td data-i18n="r1c">당첨되면 공연 당일 매표소</td><td data-i18n="r1d">등급·좌석 랜덤</td><td data-i18n="r1e">낙첨은 전액 환불, 당첨 후에는 교환·환불 불가</td></tr>
+          <tr><td data-i18n="r2a">현장할인</td><td data-i18n="r2b">공연장 매표소에서 당일 결제</td><td data-i18n="r2c">매표소에서 바로</td><td data-i18n="r2d">남은 좌석, 회차별 조건</td><td data-i18n="r2e">공연·회차별 안내에 따름</td></tr>
+          <tr><td data-i18n="r3a">깜짝할인</td><td data-i18n="r3b">온라인 예매 때 할인 권종 적용</td><td data-i18n="r3c">예매처 안내에 따라 다름</td><td data-i18n="r3d">권종마다 다름</td><td data-i18n="r3e">예매처 취소 규정 그대로</td></tr>
+          <tr><td data-i18n="r4a">타임특가</td><td data-i18n="r4b">정해진 판매 기간에 온라인 결제</td><td data-i18n="r4c">예매처 안내에 따라 다름</td><td data-i18n="r4d">대상 회차·등급 한정</td><td data-i18n="r4e">예매처 취소 규정 그대로</td></tr>
         </tbody>
       </table>
     </div>
-    <p>표만 보면 다 비슷해 보이죠. 실제로 갈리는 건 조건을 못 맞췄을 때예요. 하나씩 풀어 볼게요.</p>
+    <p data-i18n="pTable">표만 보면 다 비슷해 보이죠. 실제로 갈리는 건 조건을 못 맞췄을 때예요. 하나씩 풀어 볼게요.</p>
 
-    <h2>로터리: 응모 전에 일정부터 정해야 해요</h2>
-    <p>로터리는 추첨이에요. 회차당 몇십 매에서 백 매쯤을 뽑고, 응모할 때 티켓값을 먼저 결제해요. 프랑스 뮤지컬 〈로미오와 줄리엣〉은 회차당 100매, 1인 2매, 50,000원으로 응모를 받았어요. 낙첨되면 전액 돌려받고, 당첨되면 그 값에 티켓이 확정되죠. 좌석은 등급도 자리도 랜덤이에요. VIP가 나올 수도, A석이 나올 수도 있어요.</p>
-    <p>가장 큰 함정은 당첨 후 교환·환불이 안 된다는 점이에요. 응모할 때는 싸게 보겠다는 마음이 앞서는데, 막상 당첨되고 나면 그 날 못 가게 되는 일이 생겨요. 그때는 티켓값을 그냥 날리게 되죠. 그러니 응모 전에 회차별 일정을 캘린더에 박아 두고, 여러 회차에 걸었다면 전부 갈 수 있는지 먼저 따져 보세요. 중복 당첨되는 경우도 있어요.</p>
-    <p>응모는 신용카드만 받는 경우가 있고, 당첨 발표 뒤 정해진 시간 안에 결제나 당첨 확인을 마쳐야 확정되는 방식도 있어요. 알림을 놓치면 기회가 넘어가니 발표 시각도 같이 메모해 두세요.</p>
+    <h2 data-i18n="h2b">로터리: 응모 전에 일정부터 정해야 해요</h2>
+    <p data-i18n="pLot1">로터리는 추첨이에요. 회차당 몇십 매에서 백 매쯤을 뽑고, 응모할 때 티켓값을 먼저 결제해요. 프랑스 뮤지컬 〈로미오와 줄리엣〉은 회차당 100매, 1인 2매, 50,000원으로 응모를 받았어요. 낙첨되면 전액 돌려받고, 당첨되면 그 값에 티켓이 확정되죠. 좌석은 등급도 자리도 랜덤이에요. VIP가 나올 수도, A석이 나올 수도 있어요.</p>
+    <p data-i18n="pLot2">가장 큰 함정은 당첨 후 교환·환불이 안 된다는 점이에요. 응모할 때는 싸게 보겠다는 마음이 앞서는데, 막상 당첨되고 나면 그 날 못 가게 되는 일이 생겨요. 그때는 티켓값을 그냥 날리게 되죠. 그러니 응모 전에 회차별 일정을 캘린더에 박아 두고, 여러 회차에 걸었다면 전부 갈 수 있는지 먼저 따져 보세요. 중복 당첨되는 경우도 있어요.</p>
+    <p data-i18n="pLot3">응모는 신용카드만 받는 경우가 있고, 당첨 발표 뒤 정해진 시간 안에 결제나 당첨 확인을 마쳐야 확정되는 방식도 있어요. 알림을 놓치면 기회가 넘어가니 발표 시각도 같이 메모해 두세요.</p>
 
-    <h2>현장할인: 매표소 앞에서 갈리는 것들</h2>
-    <p>현장할인은 공연 당일 매표소에서 결제하는 방식인데, 두 갈래로 나뉘어요. 하나는 그날 바로 값을 깎아 주는 현장 쿠폰이에요. 아가사는 현장 50% 할인쿠폰 실물을 공개하는 이벤트를 열었죠. 다른 하나는 유료 티켓을 산 사람에게 다음에 쓸 할인권을 주는 경우예요. 얼음나무 숲은 12월 29일부터 1월 3일까지 유료 티켓 1매당 50% 할인권 2매를 줘요.</p>
-    <p>앞의 것은 매표소에서 바로 깎아 주니까 간단해요. 문제는 뒤의 것이죠. 다음 관람에 쓰는 할인권이라 이 공연을 한 번 더 볼지, 같이 간 사람이 쓸지에 따라 쓸모가 달라져요. 어떤 회차에 쓸 수 있는지, 재관람 할인과 겹쳐도 되는지를 공지에서 확인해야 하고요.</p>
-    <p>매표소에 갈 때는 신분증과 할인 증빙을 꼭 챙기세요. 대상 확인이 필요한 권종은 현장에서 서류를 보고, 없으면 정가 차액을 내야 입장할 수 있어요. 재관람 할인처럼 실물 티켓을 요구하는 경우도 있으니 집을 나서기 전에 지갑을 한 번 열어 보세요. 수량이 한정된 경우가 많아서 매표소 운영 시간 직전에 도착하는 게 안전해요. 공연 시작 직전에는 줄이 길어져요.</p>
+    <h2 data-i18n="h2c">현장할인: 매표소 앞에서 갈리는 것들</h2>
+    <p data-i18n="pOn1">현장할인은 공연 당일 매표소에서 결제하는 방식인데, 두 갈래로 나뉘어요. 하나는 그날 바로 값을 깎아 주는 현장 쿠폰이에요. 아가사는 현장 50% 할인쿠폰 실물을 공개하는 이벤트를 열었죠. 다른 하나는 유료 티켓을 산 사람에게 다음에 쓸 할인권을 주는 경우예요. 얼음나무 숲은 12월 29일부터 1월 3일까지 유료 티켓 1매당 50% 할인권 2매를 줘요.</p>
+    <p data-i18n="pOn2">앞의 것은 매표소에서 바로 깎아 주니까 간단해요. 문제는 뒤의 것이죠. 다음 관람에 쓰는 할인권이라 이 공연을 한 번 더 볼지, 같이 간 사람이 쓸지에 따라 쓸모가 달라져요. 어떤 회차에 쓸 수 있는지, 재관람 할인과 겹쳐도 되는지를 공지에서 확인해야 하고요.</p>
+    <p data-i18n="pOn3">매표소에 갈 때는 신분증과 할인 증빙을 꼭 챙기세요. 대상 확인이 필요한 권종은 현장에서 서류를 보고, 없으면 정가 차액을 내야 입장할 수 있어요. 재관람 할인처럼 실물 티켓을 요구하는 경우도 있으니 집을 나서기 전에 지갑을 한 번 열어 보세요. 수량이 한정된 경우가 많아서 매표소 운영 시간 직전에 도착하는 게 안전해요. 공연 시작 직전에는 줄이 길어져요.</p>
 
-    <h2>깜짝할인: 조건을 못 맞추면 할인이 사라져요</h2>
-    <p>깜짝할인은 예매처에 특정 이름으로 올라오는 할인이에요. 넵프라이즈, 엔젤티켓, 생일 기념 타임세일, 드레스코드 이벤트처럼 이름이 붙어 있죠. 할인율은 보통 35~50%인데 조건이 함께 붙어요.</p>
-    <p>피장파장의 오류는 드레스코드 이벤트로 전석 45%를 걸었어요. 어떤 색이나 아이템을 갖춰 입어야 하는지는 원문 공지에 있으니 예매 전에 확인해야 하고요. 리플리는 회차별로 할인권이 달라서 3회차 40%, 5회차 50%였어요. 하트셉수트처럼 예매처 이벤트(엔젤티켓)로 40%가 붙는 경우도 있고요.</p>
-    <p>문제는 예매할 때 권종을 잘못 고르거나 조건을 못 맞추는 경우예요. 할인 권종은 보통 하나만 고를 수 있고, 조기예매·재관람·학생 할인처럼 다른 할인과 같이 못 쓰는 경우가 많아요. 조건을 못 맞추면 공연 당일 매표소에서 정가와의 차액을 내야 해요. 싸게 산 줄 알았는데 나중에 돈을 더 내는 꼴이 되죠.</p>
+    <h2 data-i18n="h2d">깜짝할인: 조건을 못 맞추면 할인이 사라져요</h2>
+    <p data-i18n="pSur1">깜짝할인은 예매처에 특정 이름으로 올라오는 할인이에요. 넵프라이즈, 엔젤티켓, 생일 기념 타임세일, 드레스코드 이벤트처럼 이름이 붙어 있죠. 할인율은 보통 35~50%인데 조건이 함께 붙어요.</p>
+    <p data-i18n="pSur2">피장파장의 오류는 드레스코드 이벤트로 전석 45%를 걸었어요. 어떤 색이나 아이템을 갖춰 입어야 하는지는 원문 공지에 있으니 예매 전에 확인해야 하고요. 리플리는 회차별로 할인권이 달라서 3회차 40%, 5회차 50%였어요. 하트셉수트처럼 예매처 이벤트(엔젤티켓)로 40%가 붙는 경우도 있고요.</p>
+    <p data-i18n="pSur3">문제는 예매할 때 권종을 잘못 고르거나 조건을 못 맞추는 경우예요. 할인 권종은 보통 하나만 고를 수 있고, 조기예매·재관람·학생 할인처럼 다른 할인과 같이 못 쓰는 경우가 많아요. 조건을 못 맞추면 공연 당일 매표소에서 정가와의 차액을 내야 해요. 싸게 산 줄 알았는데 나중에 돈을 더 내는 꼴이 되죠.</p>
 
-    <h2>타임특가: 기간과 회차가 따로 놀아요</h2>
-    <p>타임특가는 예매처나 제작사가 정한 기간 안에 특정 회차를 정률로 깎아 주는 방식이에요. 12월 21일부터 31일까지, 12월 22일부터 1월 10일 회차를 전석 40%로 판다는 식이죠.</p>
-    <p>헷갈리는 건 판매 기간과 대상 회차가 따로 놀 때예요. 판매는 12월 31일에 끝나는데 대상 회차는 1월 17일까지인 경우가 있어요. 내가 보려는 날짜가 대상 회차에 들어가는지, 판매 마감은 몇 시인지 둘 다 봐야 하죠. 공지에는 마감 시각이 잘려 있는 경우가 많아서 예매 화면이나 원문 공지를 확인해야 정확해요.</p>
-    <p>같은 작품에 타임특가가 두 개 붙기도 해요. 언더 문보우는 전석 50%와 전석 40%가 따로 진행됐고, 앨런 튜링은 35%와 25%가 각각 있었어요. 대상 회차가 겹치면 더 깎아 주는 쪽을 고르면 되고요. 잔여석 한정이라 주말 저녁보다 평일 낮이 남아 있기 쉬워요.</p>
+    <h2 data-i18n="h2e">타임특가: 기간과 회차가 따로 놀아요</h2>
+    <p data-i18n="pTime1">타임특가는 예매처나 제작사가 정한 기간 안에 특정 회차를 정률로 깎아 주는 방식이에요. 12월 21일부터 31일까지, 12월 22일부터 1월 10일 회차를 전석 40%로 판다는 식이죠.</p>
+    <p data-i18n="pTime2">헷갈리는 건 판매 기간과 대상 회차가 따로 놀 때예요. 판매는 12월 31일에 끝나는데 대상 회차는 1월 17일까지인 경우가 있어요. 내가 보려는 날짜가 대상 회차에 들어가는지, 판매 마감은 몇 시인지 둘 다 봐야 하죠. 공지에는 마감 시각이 잘려 있는 경우가 많아서 예매 화면이나 원문 공지를 확인해야 정확해요.</p>
+    <p data-i18n="pTime3">같은 작품에 타임특가가 두 개 붙기도 해요. 언더 문보우는 전석 50%와 전석 40%가 따로 진행됐고, 앨런 튜링은 35%와 25%가 각각 있었어요. 대상 회차가 겹치면 더 깎아 주는 쪽을 고르면 되고요. 잔여석 한정이라 주말 저녁보다 평일 낮이 남아 있기 쉬워요.</p>
 
-    <h2>할인율 숫자만 보고 속지 않으려면</h2>
-    <p>할인율이 높다고 무조건 남는 건 아니에요. 결제 전에 볼 것이 몇 가지 있어요.</p>
+    <h2 data-i18n="h2f">할인율 숫자만 보고 속지 않으려면</h2>
+    <p data-i18n="pRateIntro">할인율이 높다고 무조건 남는 건 아니에요. 결제 전에 볼 것이 몇 가지 있어요.</p>
     <ul>
-      <li>어느 등급까지 붙는지. '전석 40%'가 아니라 'R석 40%'면 VIP는 빠질 수 있어요.</li>
-      <li>대상 회차가 얼마나 되는지. 3주인지 이틀인지에 따라 내가 갈 수 있는 날이 갈려요.</li>
-      <li>내가 고르는 좌석의 실제 결제 금액. 정가에서 할인한 값에 예매수수료를 더해 비교하세요.</li>
-      <li>증빙 조건. 신분증, 학생증, 실물 티켓, 드레스코드가 붙으면 당일 챙길 것이 늘어요.</li>
-      <li>다른 할인과 겹치는지. 조기예매와 재관람은 같이 못 쓰는 경우가 많아요.</li>
-      <li>취소 규정. 할인으로 샀다고 취소가 쉬워지는 건 없어요. 예매한 곳의 규정 그대로예요.</li>
+      <li data-i18n="liR1">어느 등급까지 붙는지. '전석 40%'가 아니라 'R석 40%'면 VIP는 빠질 수 있어요.</li>
+      <li data-i18n="liR2">대상 회차가 얼마나 되는지. 3주인지 이틀인지에 따라 내가 갈 수 있는 날이 갈려요.</li>
+      <li data-i18n="liR3">내가 고르는 좌석의 실제 결제 금액. 정가에서 할인한 값에 예매수수료를 더해 비교하세요.</li>
+      <li data-i18n="liR4">증빙 조건. 신분증, 학생증, 실물 티켓, 드레스코드가 붙으면 당일 챙길 것이 늘어요.</li>
+      <li data-i18n="liR5">다른 할인과 겹치는지. 조기예매와 재관람은 같이 못 쓰는 경우가 많아요.</li>
+      <li data-i18n="liR6">취소 규정. 할인으로 샀다고 취소가 쉬워지는 건 없어요. 예매한 곳의 규정 그대로예요.</li>
     </ul>
 
-    <h2>실패를 줄이는 루틴</h2>
+    <h2 data-i18n="h2g">실패를 줄이는 루틴</h2>
     <ol>
-      <li>공지 원문부터 봐요. 제작사 인스타그램이나 X의 공지 사진, 예매처 상세의 '할인정보'와 '유의사항' 순이에요.</li>
-      <li>판매 마감 시각과 대상 회차를 캘린더에 적고, 마감 30분 전과 시작 시각에 알림을 걸어요.</li>
-      <li>증빙을 미리 챙겨요. 신분증은 가방에, 실물 티켓은 티켓북에, 학생증은 사진이 보이게 넣어 둬요.</li>
-      <li>현장할인은 매표소 운영 시간보다 20~30분 일찍 가요.</li>
-      <li>로터리는 '당첨되면 무조건 간다'는 마음이 들 때만 응모해요.</li>
+      <li data-i18n="liT1">공지 원문부터 봐요. 제작사 인스타그램이나 X의 공지 사진, 예매처 상세의 '할인정보'와 '유의사항' 순이에요.</li>
+      <li data-i18n="liT2">판매 마감 시각과 대상 회차를 캘린더에 적고, 마감 30분 전과 시작 시각에 알림을 걸어요.</li>
+      <li data-i18n="liT3">증빙을 미리 챙겨요. 신분증은 가방에, 실물 티켓은 티켓북에, 학생증은 사진이 보이게 넣어 둬요.</li>
+      <li data-i18n="liT4">현장할인은 매표소 운영 시간보다 20~30분 일찍 가요.</li>
+      <li data-i18n="liT5">로터리는 '당첨되면 무조건 간다'는 마음이 들 때만 응모해요.</li>
     </ol>
 
-    <div class="callout warn"><b>숫자보다 조건이 먼저예요.</b> 공지에 적힌 조건을 안 읽고 할인율만 보고 결제하면, 싸게 보려다 오히려 손해가 되기 쉬워요. 시간이 없으면 예매처 안내문의 '유의사항' 첫 줄만이라도 읽어 보세요.</div>
+    <div class="callout warn" data-i18n-html="calloutWarn"><b>숫자보다 조건이 먼저예요.</b> 공지에 적힌 조건을 안 읽고 할인율만 보고 결제하면, 싸게 보려다 오히려 손해가 되기 쉬워요. 시간이 없으면 예매처 안내문의 '유의사항' 첫 줄만이라도 읽어 보세요.</div>
   </article>
 
-  <section class="readnext" aria-label="이어 읽기">
-    <h2>이어 읽기</h2>
+  <section class="readnext" aria-label="이어 읽기" data-i18n-aria="nextAria">
+    <h2 data-i18n="nextHeading">이어 읽기</h2>
     <div class="next-list">
-      <a class="next-card" href="ticketing-cancel-tickets.html">
-        <div class="n-label">티켓팅</div>
-        <div class="n-title">예매처별 티켓팅·취소표 잡는 현실 루틴</div>
-        <p class="n-sub">취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전 세팅.</p>
+      <a class="next-card" href="ticketing-cancel-tickets.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc1Label">티켓팅</div>
+        <div class="n-title" data-i18n="nc1Title">예매처별 티켓팅·취소표 잡는 현실 루틴</div>
+        <p class="n-sub" data-i18n="nc1Sub">취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전 세팅.</p>
       </a>
-      <a class="next-card" href="opera-glass-seat-guide.html">
-        <div class="n-label">좌석·장비</div>
-        <div class="n-title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</div>
-        <p class="n-sub">대극장 1~3층 거리감, 8배·10배·12배 차이, 시야제한석 체크 포인트.</p>
+      <a class="next-card" href="opera-glass-seat-guide.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc2Label">좌석·장비</div>
+        <div class="n-title" data-i18n="nc2Title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</div>
+        <p class="n-sub" data-i18n="nc2Sub">대극장 1~3층 거리감, 8배·10배·12배 차이, 시야제한석 체크 포인트.</p>
       </a>
     </div>
   </section>
 
   <footer>
-    <nav class="foot-links" aria-label="안내 페이지">
-      <a href="../about.html">소개</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../contact.html">문의</a>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="../about.html" data-i18n="footAbout" data-keep-lang>소개</a>
+      <a href="../privacy.html" data-i18n="footPrivacy" data-keep-lang>개인정보처리방침</a>
+      <a href="../contact.html" data-i18n="footContact" data-keep-lang>문의</a>
     </nav>
-    <div>연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
+    <div data-i18n="footInfo">연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
   </footer>
 </div>
+<script>
+(function () {
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+  var I18N = {
+    en: {
+      _title: "Lottery, on-site discount, surprise discount and time sale: how they differ and how to play them · YM Hotdeal Guide",
+      langAria: "Language",
+      topnavAria: "Top navigation",
+      backHome: "← YM Hotdeal",
+      backGuide: "← Guide list",
+      tag1: "Lottery",
+      tag2: "On-site discount",
+      tag3: "Time sale",
+      h1: "Lottery, on-site discount, surprise discount and time sale: how they differ and how to play them",
+      lede: "By name they all sound like “ways to see it cheap.” In reality, when you pay, where you get the ticket, and whether you can cancel are all different.",
+      byline: "2026-12-29 · 8 min read · YM Hotdeal Guide",
+      intro: "Scanning a hot-deal list, the 40% and 50% numbers catch your eye first. When you actually go to book, the conditions are different and you get lost. A lottery doesn’t send you a ticket just because you entered; an on-site discount means going to the box office; a surprise discount may come with a dress code or proof. Let’s line up the four and compare.",
+      h2a: "The four ways in one table",
+      cap1: "Comparison by discount type (as of 2026-12-29; each show’s notice takes priority)",
+      thType: "Type",
+      thPay: "When you pay",
+      thWhere: "Where you get the ticket",
+      thSeat: "Seat · grade",
+      thCancel: "Cancel · refund",
+      r1a: "Lottery",
+      r1b: "Pay when you enter (e.g. 50,000 won)",
+      r1c: "At the box office on the day, if you win",
+      r1d: "Grade and seat are random",
+      r1e: "Full refund if you lose; no exchange or refund after winning",
+      r2a: "On-site discount",
+      r2b: "Pay on the day at the venue box office",
+      r2c: "Right at the box office",
+      r2d: "Remaining seats, conditions per performance",
+      r2e: "Per the notice for each show/performance",
+      r3a: "Surprise discount",
+      r3b: "Apply the discount ticket type when booking online",
+      r3c: "Varies by ticket site notice",
+      r3d: "Varies by ticket type",
+      r3e: "Ticket site’s cancellation rules as usual",
+      r4a: "Time sale",
+      r4b: "Pay online during the set sales period",
+      r4c: "Varies by ticket site notice",
+      r4d: "Limited to eligible performances and grades",
+      r4e: "Ticket site’s cancellation rules as usual",
+      pTable: "Looking at the table, they all seem similar. Where they really split is when you fail the conditions. Let’s unpack each one.",
+      h2b: "Lottery: settle your dates before you enter",
+      pLot1: "A lottery is a draw. Around a few dozen to a hundred tickets are drawn per performance, and you pay the ticket price when you enter. The French musical 〈Roméo et Juliette〉 took entries at 100 tickets per performance, up to 2 per person, for 50,000 won. Lose and you get a full refund; win and the ticket is confirmed at that price. Seat grade and location are random — you might get VIP or you might get A seats.",
+      pLot2: "The biggest trap is that there is no exchange or refund after you win. When entering, the wish to see it cheap takes over, but once you actually win, something can come up on that date. Then the ticket money is simply gone. So before entering, mark each performance date in your calendar, and if you entered several, work out first whether you can attend them all. You can win more than once.",
+      pLot3: "Some lotteries only accept credit cards, and some confirm your ticket only if you complete payment or check your win within a set time after the results are announced. Miss the notification and the chance passes, so note the announcement time too.",
+      h2c: "On-site discount: what decides it at the box office",
+      pOn1: "An on-site discount is paid at the box office on the day, and it comes in two types. One is an on-site coupon that cuts the price right there that day. Agatha ran an event revealing a physical 50% on-site discount coupon. The other gives people who bought a paid ticket a discount voucher for next time. The Ice Tree Forest gives 2 vouchers of 50% off per paid ticket from December 29 to January 3.",
+      pOn2: "The first kind is simple, since the box office takes it off on the spot. The second is the tricky one. The voucher is for a future visit, so its usefulness depends on whether you’ll see this show again or whether the person you came with will use it. You need to check the notice for which performances it applies to and whether it can be combined with the repeat-viewing discount.",
+      pOn3: "When you go to the box office, be sure to bring ID and proof for the discount. For ticket types that require eligibility checks, staff inspect the documents on site; without them, you have to pay the price difference to get in. Some discounts, like repeat-viewing, ask for a physical ticket, so open your wallet once before leaving home. Quantities are often limited, so arriving just before the box office opens is safer. The line gets long right before the show starts.",
+      h2d: "Surprise discount: miss the conditions and the discount disappears",
+      pSur1: "A surprise discount is listed on a ticket site under a particular name — Nep Prize, Angel Ticket, birthday time sale, dress-code event and so on. The discount is usually 35–50%, but conditions come attached.",
+      pSur2: "The Fallacy of Tit for Tat ran a dress-code event at 45% off all seats. What color or item you need to wear is in the original notice, so check before booking. Ripley had different discount rates by performance: 40% for the 3rd performance and 50% for the 5th. Hatshepsut had 40% through a ticket-site event (Angel Ticket).",
+      pSur3: "The problem is choosing the wrong ticket type at booking or failing the conditions. You can usually pick only one discount type, and it often can’t be combined with others like early booking, repeat viewing or student discounts. Fail the conditions and you pay the difference from full price at the box office on the day. You thought you bought cheap and end up paying more.",
+      h2e: "Time sale: the sales period and eligible performances don’t line up",
+      pTime1: "A time sale cuts a set percentage off specific performances within a period set by the ticket site or producer. Something like: from December 21 to 31, performances from December 22 to January 10 are sold at 40% off all seats.",
+      pTime2: "What confuses people is when the sales period and eligible performances move separately. A sale can end December 31 while the eligible performances run to January 17. You have to check both whether the date you want is eligible and what time the sale closes. Notices often cut off the closing time, so check the booking screen or the original notice to be exact.",
+      pTime3: "One show can have two time sales at once. Under the Moonbow ran 50% off all seats and 40% off all seats separately, and Alan Turing had 35% and 25% respectively. Where the eligible performances overlap, pick the bigger discount. They’re limited to remaining seats, so weekday matinees tend to have more left than weekend evenings.",
+      h2f: "How not to be fooled by the discount number alone",
+      pRateIntro: "A higher discount rate doesn’t automatically mean you come out ahead. There are a few things to check before paying.",
+      liR1: "Which grades it covers. If it’s “R seats 40%” rather than “all seats 40%”, VIP may be excluded.",
+      liR2: "How many performances are eligible. Whether it’s three weeks or two days decides which dates you can go.",
+      liR3: "The actual amount you’ll pay for the seat you pick. Compare the discounted price plus the booking fee.",
+      liR4: "Proof conditions. If ID, student card, physical ticket or dress code is attached, there’s more to bring on the day.",
+      liR5: "Whether it stacks with other discounts. Early booking and repeat viewing often can’t be used together.",
+      liR6: "Cancellation terms. Buying at a discount doesn’t make canceling easier. The rules of the site you booked with still apply.",
+      h2g: "A routine that cuts down on misses",
+      liT1: "Start with the original notice. In order: the producer’s notice image on Instagram or X, then the “Discount info” and “Notes” on the ticket site’s detail page.",
+      liT2: "Put the sales closing time and eligible performances in your calendar, and set alerts 30 minutes before closing and at the start time.",
+      liT3: "Prepare the proof ahead. ID in your bag, physical tickets in your ticket book, student card with the photo visible.",
+      liT4: "For on-site discounts, arrive 20–30 minutes before the box office opens.",
+      liT5: "Enter a lottery only when you feel “if I win, I’m definitely going.”",
+      calloutWarn: "<b>Conditions come before the number.</b> If you pay looking only at the discount rate without reading the conditions in the notice, trying to save can easily leave you worse off. If you’re short on time, at least read the first line of “Notes” on the ticket site’s notice.",
+      nextAria: "Read next",
+      nextHeading: "Read next",
+      nc1Label: "Ticketing",
+      nc1Title: "A realistic ticketing & canceled-seat routine for each ticket site",
+      nc1Sub: "Cancellation-fee brackets, cancellation cut-off times, when canceled seats open up, and pre-booking setup.",
+      nc2Label: "Seats & gear",
+      nc2Title: "How to pick seats for musicals and plays & a realistic guide to opera-glass magnification",
+      nc2Sub: "How far 1st–3rd floors in large theatres feel, the 8×/10×/12× difference, and what to check on restricted-view seats.",
+      footAria: "Site pages",
+      footAbout: "About",
+      footPrivacy: "Privacy Policy",
+      footContact: "Contact",
+      footInfo: "YM Hotdeal · Musical & theatre ticket opens and discounts · Info as of 2026-12-29"
+    },
+    zh: {
+      _title: "抽签、现场优惠、惊喜折扣、限时特价：有什么区别，该怎么抢 · YM 演出特惠指南",
+      langAria: "选择语言",
+      topnavAria: "顶部导航",
+      backHome: "← YM 演出特惠",
+      backGuide: "← 指南列表",
+      tag1: "抽签",
+      tag2: "现场优惠",
+      tag3: "限时特价",
+      h1: "抽签、现场优惠、惊喜折扣、限时特价：有什么区别，该怎么抢",
+      lede: "光看名字都像“便宜看演出的方法”。实际上付款时间、取票地点、能不能退票都不一样。",
+      byline: "2026-12-29 · 约 8 分钟 · YM 演出特惠指南",
+      intro: "逛特惠列表时，40%、50%的数字最先进眼。真要去订票时，条件又不一样，让人摸不着头脑。抽签不是报名就马上拿到票，现场优惠得去售票处，惊喜折扣有时还附带着装要求或证明。下面把四种方式放在一起比较。",
+      h2a: "四种方式一张表",
+      cap1: "各折扣方式对比（2026-12-29 为准，以各作品公告为准）",
+      thType: "方式",
+      thPay: "付款时间",
+      thWhere: "取票地点",
+      thSeat: "座位·等级",
+      thCancel: "取消·退款",
+      r1a: "抽签",
+      r1b: "报名时付款（例：50,000韩元）",
+      r1c: "中签后演出当天在售票处",
+      r1d: "等级·座位随机",
+      r1e: "未中签全额退款，中签后不可换票·退款",
+      r2a: "现场优惠",
+      r2b: "演出当天在剧场售票处付款",
+      r2c: "售票处当场取",
+      r2d: "剩余座位，按场次条件",
+      r2e: "以演出·场次说明为准",
+      r3a: "惊喜折扣",
+      r3b: "在线订票时选择折扣票种",
+      r3c: "按各票务平台说明为准",
+      r3d: "因票种而异",
+      r3e: "照常适用票务平台取消规定",
+      r4a: "限时特价",
+      r4b: "在规定销售期内在线付款",
+      r4c: "按各票务平台说明为准",
+      r4d: "限指定场次·等级",
+      r4e: "照常适用票务平台取消规定",
+      pTable: "光看表格好像都差不多。真正拉开差距的是条件没满足的时候。下面一个个拆开看。",
+      h2b: "抽签：报名前先定好日程",
+      pLot1: "抽签就是抽选。每场抽出几十张到一百张左右，报名时先付票款。法国音乐剧《罗密欧与朱丽叶》每场100张、每人限2张、50,000韩元接受报名。未中签全额退还，中签就以该价格确定门票。座位等级和位置都是随机的，可能抽到VIP，也可能抽到A席。",
+      pLot2: "最大的陷阱是中签后不能换票·退款。报名时满脑子都是“便宜看”，真中签了却可能那天去不了，票钱就这么打水漂了。所以报名前先把各场次日程写进日历，如果报了多场，先想好是否都能去。也有重复中签的情况。",
+      pLot3: "有的抽签只接受信用卡，也有公布中签后须在规定时间内完成付款或确认中签才生效的方式。错过通知机会就溜走了，所以公布时间也一起记下来。",
+      h2c: "现场优惠：在售票处前分出胜负",
+      pOn1: "现场优惠是演出当天在售票处付款的方式，分两类。一类是当天直接减价的现场优惠券。阿加莎办过公开实物50%现场折扣券的活动。另一类是给购买付费票的观众下次可用的折扣券。冰树之林12月29日至1月3日每张付费票送2张50%折扣券。",
+      pOn2: "前一种在售票处当场减免，所以简单。问题在后一种。那是下次观演用的折扣券，所以取决于你会不会二刷、还是同行的人用，价值会不一样。得看公告确认能用于哪些场次、能不能和再观折扣叠加。",
+      pOn3: "去售票处时一定要带好身份证件和折扣证明。需要核验对象的票种会在现场查看材料，没有的话要补正价差额才能入场。像再观折扣那样要求实体票的情况也有，出门前先把钱包打开检查一遍。数量常常有限，踩在售票处开放时间前到比较稳妥。演出开始前队伍会变长。",
+      h2d: "惊喜折扣：条件不满足，折扣就没了",
+      pSur1: "惊喜折扣是在票务平台以特定名称上架的折扣，比如 Nep Prize、Angel Ticket、生日纪念限时特卖、着装要求活动等。折扣率通常35~50%，但会附带条件。",
+      pSur2: "《半斤八两的谬误》办过着装要求活动，全场45%。要穿什么颜色或单品写在原公告里，订票前得确认。《瑞普利》按场次折扣不同，第3场40%、第5场50%。像《哈特谢普苏特》也有通过票务平台活动（Angel Ticket）打40%的情况。",
+      pSur3: "问题是订票时选错票种或没满足条件。折扣票种通常只能选一个，而且常常不能和早鸟、再观、学生折扣等叠加。条件不满足的话，演出当天要在售票处补正价差额。本以为是便宜买的，结果反倒多掏钱。",
+      h2e: "限时特价：销售期和场次各走各的",
+      pTime1: "限时特价是在票务平台或制作方规定的期间内，对特定场次按比例打折。比如从12月21日到31日，12月22日至1月10日的场次全场40%。",
+      pTime2: "让人头疼的是销售期和目标场次各走各的。有时销售到12月31日结束，目标场次却到1月17日。既要看我想要的日期是否在目标场次里，也要看销售几点截止。公告常常把截止时间截掉，得看预订页面或原公告才准确。",
+      pTime3: "同一部作品还可能同时有两个限时特价。《Under the Moonbow》全席50%和全席40%分别进行，《艾伦·图灵》则分别有35%和25%。目标场次重叠时，选折扣更大的那个就行。因为限剩余座位，平日白天比周末晚上更容易有票。",
+      h2f: "如何不被折扣数字忽悠",
+      pRateIntro: "折扣率高不一定就划算。付款前有几件事要看。",
+      liR1: "适用于哪些等级。如果不是“全场40%”而是“R席40%”，VIP可能不包含。",
+      liR2: "目标场次有多少。是三周还是两天，决定了我能去哪些日子。",
+      liR3: "我选的座位实际付款金额。把正价折后再加上订票手续费来比较。",
+      liR4: "证明条件。要带身份证件、学生证、实体票、着装要求的话，当天要准备的东西就多了。",
+      liR5: "是否能和其他折扣叠加。早鸟和再观常常不能一起用。",
+      liR6: "取消规定。便宜买的并不会让退票更容易，照常按订票平台的规定。",
+      h2g: "减少失败的流程",
+      liT1: "先看原公告。顺序是制作方 Instagram 或 X 的公告图片，再是票务平台详情里的“折扣信息”和“注意事项”。",
+      liT2: "把销售截止时间和目标场次写进日历，并在截止前30分钟和开始时间设提醒。",
+      liT3: "提前准备好证明。身份证件放包里，实体票放票夹里，学生证放成能看见照片的方向。",
+      liT4: "现场优惠的话，比售票处开放时间早20~30分钟去。",
+      liT5: "抽签只在有“中了就一定要去”的把握时才报名。",
+      calloutWarn: "<b>条件比数字更重要。</b>不看公告里的条件、只看折扣率就付款，本想省钱反而容易吃亏。没时间的话，至少读一下票务平台说明里的“注意事项”第一行。",
+      nextAria: "继续阅读",
+      nextHeading: "继续阅读",
+      nc1Label: "抢票",
+      nc1Title: "各票务平台抢票与捡漏退票的实用流程",
+      nc1Sub: "退票手续费档位和退票截止时间、退票放出的时机、订票前的设置。",
+      nc2Label: "座位·装备",
+      nc2Title: "音乐剧·话剧选座指南 & 观剧望远镜倍数实用指南",
+      nc2Sub: "大剧场1~3层的距离感，8倍·10倍·12倍的区别，视线遮挡席的检查要点。",
+      footAria: "站内页面",
+      footAbout: "关于",
+      footPrivacy: "隐私政策",
+      footContact: "联系我们",
+      footInfo: "YM 演出特惠 · 音乐剧·话剧开票与优惠汇总 · 信息基准 2026-12-29"
+    },
+    ja: {
+      _title: "抽選・当日会場割引・サプライズ割引・タイムセール、何が違ってどう狙うか · YM ホットディール ガイド",
+      langAria: "言語選択",
+      topnavAria: "ページ上部へ",
+      backHome: "← YM ホットディール",
+      backGuide: "← ガイド一覧",
+      tag1: "抽選",
+      tag2: "当日会場割引",
+      tag3: "タイムセール",
+      h1: "抽選・当日会場割引・サプライズ割引・タイムセール、何が違ってどう狙うか",
+      lede: "名前だけ見るとどれも「安く観る方法」に見えます。実際には、お金を払う時点も、チケットを受け取る場所も、キャンセルできるかも違います。",
+      byline: "2026-12-29 · 約8分 · YM ホットディール ガイド",
+      intro: "お得情報の一覧を見ていると、40%、50%という数字がまず目に入ります。いざ予約しようと開くと条件が違い、戸惑ってしまいます。抽選は応募したからといってすぐにチケットが来るわけではなく、当日会場割引は窓口に行く必要があり、サプライズ割引はドレスコードや証明が付くこともあります。4つを同じ並びに置いて比べてみます。",
+      h2a: "4つの方式を1つの表に",
+      cap1: "割引方式別の比較（2026-12-29基準、作品ごとの告知が優先）",
+      thType: "方式",
+      thPay: "支払う時点",
+      thWhere: "チケット受け取り場所",
+      thSeat: "座席・等級",
+      thCancel: "キャンセル・払い戻し",
+      r1a: "抽選",
+      r1b: "応募時に決済（例：50,000ウォン）",
+      r1c: "当選したら公演当日に窓口",
+      r1d: "等級・座席はランダム",
+      r1e: "落選は全額返金、当選後は交換・払い戻し不可",
+      r2a: "当日会場割引",
+      r2b: "公演当日に会場窓口で決済",
+      r2c: "窓口でその場で",
+      r2d: "残席、回ごとの条件",
+      r2e: "公演・回ごとの案内による",
+      r3a: "サプライズ割引",
+      r3b: "オンライン予約時に割引券種を適用",
+      r3c: "予約サイトの案内による",
+      r3d: "券種ごとに異なる",
+      r3e: "予約サイトのキャンセル規定どおり",
+      r4a: "タイムセール",
+      r4b: "決められた販売期間にオンライン決済",
+      r4c: "予約サイトの案内による",
+      r4d: "対象回・等級限定",
+      r4e: "予約サイトのキャンセル規定どおり",
+      pTable: "表だけ見ると似たり寄ったりに見えます。実際に差が出るのは、条件を満たせなかったときです。1つずつ見ていきましょう。",
+      h2b: "抽選：応募の前に日程から決める",
+      pLot1: "抽選はくじ引きです。1回あたり数十枚から100枚ほどを抽選し、応募時にチケット代を先に決済します。フランスのミュージカル〈ロミオとジュリエット〉は1回100枚、1人2枚、50,000ウォンで応募を受け付けました。落選すれば全額戻り、当選すればその金額でチケットが確定します。座席は等級も位置もランダムです。VIPが出ることもあれば、A席が出ることもあります。",
+      pLot2: "一番の落とし穴は、当選後に交換・払い戻しができないことです。応募のときは安く観たい気持ちが先に立ちますが、いざ当選すると、その日に来られなくなることも起きます。そうなるとチケット代はそのまま無駄になります。ですから応募前に回ごとの日程をカレンダーに入れておき、複数の回に応募したなら全部行けるか先に確かめましょう。重複当選する場合もあります。",
+      pLot3: "応募はクレジットカードのみの場合があり、当選発表のあと決められた時間内に決済や当選確認を終えないと確定しない方式もあります。通知を見逃すとチャンスが過ぎてしまうので、発表時刻も一緒にメモしておきましょう。",
+      h2c: "当日会場割引：窓口の前で分かれること",
+      pOn1: "当日会場割引は公演当日に窓口で支払う方式で、2つに分かれます。1つはその日すぐ値引きしてくれる当日クーポンです。アガサは当日50%割引クーポンの実物を公開するイベントを開きました。もう1つは、有料チケットを買った人に次に使える割引券を渡す場合です。氷の木の森は12月29日から1月3日まで、有料チケット1枚につき50%割引券2枚を配ります。",
+      pOn2: "前者は窓口ですぐ引いてくれるので簡単です。問題は後者です。次の観覧に使う割引券なので、この公演をもう一度観るのか、一緒に行った人が使うのかで使い道が変わります。どの回に使えるのか、再観覧割引と重ねられるのかを告知で確認する必要があります。",
+      pOn3: "窓口に行くときは身分証と割引の証明を必ず持って行きましょう。対象確認が必要な券種は現地で書類を見られ、なければ定価との差額を払わないと入場できません。再観覧割引のように実物チケットを求められることもあるので、家を出る前に財布を一度開いてみてください。数量限定の場合が多いので、窓口の営業開始直前に着くのが安全です。開演直前は列が長くなります。",
+      h2d: "サプライズ割引：条件を満たせないと割引が消える",
+      pSur1: "サプライズ割引は、予約サイトに特定の名前で載る割引です。ネッププライズ、エンジェルチケット、誕生日記念タイムセール、ドレスコードイベントのように名前が付いています。割引率は通常35〜50%ですが、条件が一緒に付いてきます。",
+      pSur2: "〈どっちもどっちの誤り〉はドレスコードイベントで全席45%を打ち出しました。どの色やアイテムを身に着ける必要があるかは原文の告知にあるので、予約前に確認しましょう。〈リプリー〉は回ごとに割引率が違い、3回目40%、5回目50%でした。〈ハトシェプスト〉のように予約サイトのイベント（エンジェルチケット）で40%が付く場合もあります。",
+      pSur3: "問題は、予約時に券種を間違えるか、条件を満たせない場合です。割引券種は通常1つしか選べず、早割・再観覧・学生割引など他の割引と併用できないことが多いです。条件を満たせないと、公演当日に窓口で定価との差額を払うことになります。安く買ったつもりが、あとから余計に払う羽目になるのです。",
+      h2e: "タイムセール：期間と回が別々に動く",
+      pTime1: "タイムセールは、予約サイトや制作会社が定めた期間内に特定の回を定率で値引きする方式です。12月21日から31日まで、12月22日から1月10日の回を全席40%で売る、といった具合です。",
+      pTime2: "ややこしいのは、販売期間と対象回が別々に動くときです。販売は12月31日に終わるのに、対象回は1月17日まで、という場合があります。観たい日が対象回に入っているか、販売締切は何時か、両方を見なければなりません。告知では締切時刻が切れていることが多いので、予約画面か原文の告知を確認してこそ正確です。",
+      pTime3: "同じ作品にタイムセールが2つ付くこともあります。〈アンダー・ザ・ムーンボウ〉は全席50%と全席40%が別々に行われ、〈アラン・チューリング〉は35%と25%がそれぞれありました。対象回が重なるなら、より安くなる方を選べばよいのです。残席限定なので、週末の夜より平日の昼が残りやすいです。",
+      h2f: "割引率の数字だけ見てだまされないために",
+      pRateIntro: "割引率が高いからといって必ず得とは限りません。決済前に見るべきことがいくつかあります。",
+      liR1: "どの等級まで付くか。「全席40%」ではなく「R席40%」なら、VIPは外れる場合があります。",
+      liR2: "対象回がどのくらいあるか。3週間なのか2日間なのかで、行ける日が変わります。",
+      liR3: "自分が選ぶ席の実際の決済額。定価から値引いた額に予約手数料を足して比べましょう。",
+      liR4: "証明の条件。身分証、学生証、実物チケット、ドレスコードが付くなら、当日持ち物が増えます。",
+      liR5: "他の割引と重なるか。早割と再観覧は併用できないことが多いです。",
+      liR6: "キャンセル規定。割引で買ったからといってキャンセルが楽になるわけではありません。予約したサイトの規定のとおりです。",
+      h2g: "失敗を減らすルーティン",
+      liT1: "まず告知の原文を見ます。制作側のInstagramやXの告知画像、予約サイト詳細の「割引情報」と「注意事項」の順です。",
+      liT2: "販売締切時刻と対象回をカレンダーに書き、締切30分前と開始時刻に通知をかけます。",
+      liT3: "証明を先に用意します。身分証はカバンに、実物チケットはチケットブックに、学生証は写真が見えるように入れておきます。",
+      liT4: "当日会場割引は、窓口の営業時間より20〜30分早めに行きます。",
+      liT5: "抽選は「当選したら必ず行く」と思えるときだけ応募します。",
+      calloutWarn: "<b>数字より条件が先です。</b>告知に書かれた条件を読まず、割引率だけ見て決済すると、安く観ようとしてかえって損になりがちです。時間がなければ、予約サイトの案内文の「注意事項」の最初の行だけでも読んでみてください。",
+      nextAria: "続けて読む",
+      nextHeading: "続けて読む",
+      nc1Label: "チケッティング",
+      nc1Title: "予約サイト別 チケッティング・キャンセル席を狙う現実的なルーティン",
+      nc1Sub: "キャンセル手数料の区間と締切時刻、キャンセル席が出るタイミング、予約前の設定。",
+      nc2Label: "座席・道具",
+      nc2Title: "ミュージカル・演劇の座席の選び方＆オペラグラスの倍率リアルガイド",
+      nc2Sub: "大劇場1〜3階の距離感、8倍・10倍・12倍の違い、見切れ席のチェックポイント。",
+      footAria: "案内ページ",
+      footAbout: "紹介",
+      footPrivacy: "プライバシーポリシー",
+      footContact: "お問い合わせ",
+      footInfo: "YM ホットディール · ミュージカル・演劇のチケット発売・割引まとめ · 情報基準 2026-12-29"
+    }
+  };
+  var LANG = 'ko';
+  var origTitle = document.title;
+  var origs = [];
+  function snap() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { origs.push({ el: el, kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { origs.push({ el: el, kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { origs.push({ el: el, kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') }); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) { a.dataset.baseHref = a.getAttribute('href'); });
+  }
+  function tr(key) {
+    var d = I18N[LANG];
+    return (d && d[key] !== undefined) ? d[key] : null;
+  }
+  function applyLanguage(lang, persist) {
+    LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+    document.documentElement.lang = HTML_LANG[LANG];
+    document.title = LANG === 'ko' ? origTitle : (tr('_title') || origTitle);
+    origs.forEach(function (o) {
+      var val = LANG === 'ko' ? null : tr(o.key);
+      if (o.kind === 'text') o.el.textContent = val !== null ? val : o.v;
+      else if (o.kind === 'html') o.el.innerHTML = val !== null ? val : o.v;
+      else if (o.kind === 'aria') o.el.setAttribute('aria-label', val !== null ? val : o.v);
+    });
+    document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === LANG;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.dataset.baseHref || a.getAttribute('href');
+      var hi = base.indexOf('#');
+      var hash = hi !== -1 ? base.slice(hi) : '';
+      var path = hi !== -1 ? base.slice(0, hi) : base;
+      var sep = path.indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', path + sep + 'lang=' + LANG + hash);
+    });
+    if (persist) {
+      try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+      try {
+        if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', LANG);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+  }
+  function detectLang() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem('cd_lang');
+      if (s && LANGS.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return 'ko';
+  }
+  snap();
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang'), true); });
+  });
+  (function bootLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  })();
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

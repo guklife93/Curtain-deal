@@ -102,134 +102,576 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
 .foot-links a { text-decoration: none; }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-bar { margin: -2px 0 12px; }
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag { font-size: 13px; line-height: 1; }
+.lang-btn.active { background: var(--key); color: var(--on-key); }
+.lang-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="topnav" aria-label="상단 이동">
-    <a href="../">← 연뮤핫딜</a>
-    <a href="./">← 가이드 목록</a>
+  <nav class="topnav" aria-label="상단 이동" data-i18n-aria="topnavAria">
+    <a href="../" data-i18n="backHome" data-keep-lang>← 연뮤핫딜</a>
+    <a href="./" data-i18n="backGuide" data-keep-lang>← 가이드 목록</a>
   </nav>
+
+  <div class="lang-bar">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+    </div>
+  </div>
 
   <article>
     <div class="kicker">
-      <span class="tag">티켓팅</span>
-      <span class="tag t2">취소표</span>
-      <span class="tag t3">취소수수료</span>
+      <span class="tag" data-i18n="tag1">티켓팅</span>
+      <span class="tag t2" data-i18n="tag2">취소표</span>
+      <span class="tag t3" data-i18n="tag3">취소수수료</span>
     </div>
-    <h1>예매처별 티켓팅·취소표 잡는 현실 루틴</h1>
-    <p class="lede">NOL 티켓, 티켓링크, YES24 티켓, 멜론티켓. 규칙은 비슷해도 막히는 자리는 달라요.</p>
-    <p class="byline">2026-12-29 · 약 7분 · 연뮤핫딜 가이드</p>
+    <h1 data-i18n="h1">예매처별 티켓팅·취소표 잡는 현실 루틴</h1>
+    <p class="lede" data-i18n="lede">NOL 티켓, 티켓링크, YES24 티켓, 멜론티켓. 규칙은 비슷해도 막히는 자리는 달라요.</p>
+    <p class="byline" data-i18n="byline">2026-12-29 · 약 7분 · 연뮤핫딜 가이드</p>
 
-    <p>티켓팅은 빠른 손보다 미리 끝내 둔 준비에서 갈려요. 같은 시각에 같은 버튼을 눌러도 로그인 화면에서 3분을 날리는 사람이 있고, 20초 만에 결제 창까지 넘어가는 사람이 있거든요. 네 곳의 규칙과 취소표가 풀리는 자리, 제가 쓰는 세팅을 적어 둘게요.</p>
+    <p data-i18n="intro">티켓팅은 빠른 손보다 미리 끝내 둔 준비에서 갈려요. 같은 시각에 같은 버튼을 눌러도 로그인 화면에서 3분을 날리는 사람이 있고, 20초 만에 결제 창까지 넘어가는 사람이 있거든요. 네 곳의 규칙과 취소표가 풀리는 자리, 제가 쓰는 세팅을 적어 둘게요.</p>
 
-    <h2>예매처 이름부터 정리하면</h2>
-    <p>NOL 티켓은 옛 인터파크 티켓이에요. 2024년 말 놀유니버스 출범 뒤 2025년 봄부터 NOL 티켓으로 이름을 바꿨어요. 검색하면 아직 인터파크 주소가 섞여 나오는데 같은 서비스죠. 지금은 <strong>nol.yanolja.com/ticket</strong>으로 들어가면 돼요.</p>
-    <p>나머지 세 곳은 티켓링크, YES24 티켓, 멜론티켓이에요. 네 곳 다 공연 티켓을 팔지만 취소 마감 시각과 예매수수료, 결제 흐름이 조금씩 달라요. 같은 작품이라도 어디서 사느냐에 따라 남는 돈이 달라지는 이유죠.</p>
+    <h2 data-i18n="h2a">예매처 이름부터 정리하면</h2>
+    <p data-i18n-html="pNol">NOL 티켓은 옛 인터파크 티켓이에요. 2024년 말 놀유니버스 출범 뒤 2025년 봄부터 NOL 티켓으로 이름을 바꿨어요. 검색하면 아직 인터파크 주소가 섞여 나오는데 같은 서비스죠. 지금은 <strong>nol.yanolja.com/ticket</strong>으로 들어가면 돼요.</p>
+    <p data-i18n="pSites">나머지 세 곳은 티켓링크, YES24 티켓, 멜론티켓이에요. 네 곳 다 공연 티켓을 팔지만 취소 마감 시각과 예매수수료, 결제 흐름이 조금씩 달라요. 같은 작품이라도 어디서 사느냐에 따라 남는 돈이 달라지는 이유죠.</p>
 
     <div class="table-wrap">
       <table>
-        <caption>예매처별 기본 규칙 (공연 기준 · 상품별 안내가 우선)</caption>
+        <caption data-i18n="cap1">예매처별 기본 규칙 (공연 기준 · 상품별 안내가 우선)</caption>
         <thead>
-          <tr><th>예매처</th><th>취소 마감</th><th>예매수수료</th><th>기억해 둘 점</th></tr>
+          <tr><th data-i18n="thSite">예매처</th><th data-i18n="thCut">취소 마감</th><th data-i18n="thFee">예매수수료</th><th data-i18n="thNote">기억해 둘 점</th></tr>
         </thead>
         <tbody>
-          <tr><td>NOL 티켓</td><td>전날이 평일·일요일·공휴일이면 오후 5시, 토요일이면 오전 11시</td><td>공연 장당 2,000원, 연극 1,000원 수준</td><td>옛 인터파크 티켓. 대형 공연은 한 아이디로 여러 기기 동시 접속을 막기도 해요.</td></tr>
-          <tr><td>티켓링크</td><td>행사일 하루 전 오후 5시까지(현장 수령 기준)</td><td>상품별 안내 확인</td><td>매진 공연은 취소표대기 신청이 가능한 경우가 있어요.</td></tr>
-          <tr><td>YES24 티켓</td><td>화~토 공연은 전날 오후 5시, 일·월 공연은 토요일 오전 11시</td><td>뮤지컬·콘서트 장당 2,000원, 연극 1,000원</td><td>공휴일 공연은 전날이 평일이면 오후 5시, 주말이면 토요일 오전 11시예요.</td></tr>
-          <tr><td>멜론티켓</td><td>화~토 공연은 전날 오후 5시, 일·월 공연은 토요일 오전 11시</td><td>장당 2,000원(전화 예매 3,000원)</td><td>좌석을 고르면 5분 안에 결제를 마쳐야 해요. 본인인증이 필요해요.</td></tr>
+          <tr><td data-i18n="r1n">NOL 티켓</td><td data-i18n="r1c">전날이 평일·일요일·공휴일이면 오후 5시, 토요일이면 오전 11시</td><td data-i18n="r1f">공연 장당 2,000원, 연극 1,000원 수준</td><td data-i18n="r1m">옛 인터파크 티켓. 대형 공연은 한 아이디로 여러 기기 동시 접속을 막기도 해요.</td></tr>
+          <tr><td data-i18n="r2n">티켓링크</td><td data-i18n="r2c">행사일 하루 전 오후 5시까지(현장 수령 기준)</td><td data-i18n="r2f">상품별 안내 확인</td><td data-i18n="r2m">매진 공연은 취소표대기 신청이 가능한 경우가 있어요.</td></tr>
+          <tr><td data-i18n="r3n">YES24 티켓</td><td data-i18n="r3c">화~토 공연은 전날 오후 5시, 일·월 공연은 토요일 오전 11시</td><td data-i18n="r3f">뮤지컬·콘서트 장당 2,000원, 연극 1,000원</td><td data-i18n="r3m">공휴일 공연은 전날이 평일이면 오후 5시, 주말이면 토요일 오전 11시예요.</td></tr>
+          <tr><td data-i18n="r4n">멜론티켓</td><td data-i18n="r4c">화~토 공연은 전날 오후 5시, 일·월 공연은 토요일 오전 11시</td><td data-i18n="r4f">장당 2,000원(전화 예매 3,000원)</td><td data-i18n="r4m">좌석을 고르면 5분 안에 결제를 마쳐야 해요. 본인인증이 필요해요.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p>표에 적은 건 예매처가 공개한 기본값이에요. 작품마다 상품 상세에 적힌 취소 규정이 우선하니, 결제 전에 예매 페이지의 '취소·환불 안내'를 한 번 펼쳐 보세요.</p>
+    <p data-i18n="pTableNote">표에 적은 건 예매처가 공개한 기본값이에요. 작품마다 상품 상세에 적힌 취소 규정이 우선하니, 결제 전에 예매 페이지의 '취소·환불 안내'를 한 번 펼쳐 보세요.</p>
 
-    <h2>취소수수료, 네 곳이 같은 줄이 있는 이유</h2>
-    <p>네 예매처 모두 소비자분쟁해결기준의 공연업 기준을 따라요. 그래서 공연 티켓은 아래 구간이 거의 똑같아요. 작품별로 따로 정한 규정이 없으면 이 표대로 계산된다고 보면 돼요.</p>
+    <h2 data-i18n="h2b">취소수수료, 네 곳이 같은 줄이 있는 이유</h2>
+    <p data-i18n="pFeeStd">네 예매처 모두 소비자분쟁해결기준의 공연업 기준을 따라요. 그래서 공연 티켓은 아래 구간이 거의 똑같아요. 작품별로 따로 정한 규정이 없으면 이 표대로 계산된다고 보면 돼요.</p>
 
     <div class="table-wrap">
       <table>
-        <caption>공연 취소수수료 기본 구간 (네 예매처 공통)</caption>
+        <caption data-i18n="cap2">공연 취소수수료 기본 구간 (네 예매처 공통)</caption>
         <thead>
-          <tr><th>취소하는 때</th><th>수수료</th><th>메모</th></tr>
+          <tr><th data-i18n="thWhen">취소하는 때</th><th data-i18n="thFee2">수수료</th><th data-i18n="thMemo">메모</th></tr>
         </thead>
         <tbody>
-          <tr><td>예매한 날 밤 12시 전</td><td>0원</td><td>예매수수료도 돌려받아요. 시각으로 24시간이 아니라 그날 자정까지예요.</td></tr>
-          <tr><td>예매 후 7일 이내</td><td>0원</td><td>관람일까지 10일이 안 남았으면 아래 구간이 우선 적용돼요.</td></tr>
-          <tr><td>관람일 10일 전까지</td><td>뮤지컬·콘서트·클래식 장당 4,000원, 연극·전시 장당 2,000원</td><td>티켓값의 10%를 넘지 않아요. 3만 원 연극은 1,500원이 빠져요.</td></tr>
-          <tr><td>관람일 9~7일 전</td><td>티켓값의 10%</td><td>하루 차이로 수수료가 몇 배 뛰어요.</td></tr>
-          <tr><td>관람일 6~3일 전</td><td>티켓값의 20%</td><td></td></tr>
-          <tr><td>관람일 2~1일 전</td><td>티켓값의 30%</td><td>마감 시각을 넘기면 이마저도 안 돼요.</td></tr>
-          <tr><td>관람일 당일</td><td>당일 취소가 되는 상품만 90%</td><td>대부분의 공연은 당일 취소·환불이 안 돼요.</td></tr>
+          <tr><td data-i18n="f1a">예매한 날 밤 12시 전</td><td data-i18n="f1b">0원</td><td data-i18n="f1c">예매수수료도 돌려받아요. 시각으로 24시간이 아니라 그날 자정까지예요.</td></tr>
+          <tr><td data-i18n="f2a">예매 후 7일 이내</td><td data-i18n="f2b">0원</td><td data-i18n="f2c">관람일까지 10일이 안 남았으면 아래 구간이 우선 적용돼요.</td></tr>
+          <tr><td data-i18n="f3a">관람일 10일 전까지</td><td data-i18n="f3b">뮤지컬·콘서트·클래식 장당 4,000원, 연극·전시 장당 2,000원</td><td data-i18n="f3c">티켓값의 10%를 넘지 않아요. 3만 원 연극은 1,500원이 빠져요.</td></tr>
+          <tr><td data-i18n="f4a">관람일 9~7일 전</td><td data-i18n="f4b">티켓값의 10%</td><td data-i18n="f4c">하루 차이로 수수료가 몇 배 뛰어요.</td></tr>
+          <tr><td data-i18n="f5a">관람일 6~3일 전</td><td data-i18n="f5b">티켓값의 20%</td><td></td></tr>
+          <tr><td data-i18n="f6a">관람일 2~1일 전</td><td data-i18n="f6b">티켓값의 30%</td><td data-i18n="f6c">마감 시각을 넘기면 이마저도 안 돼요.</td></tr>
+          <tr><td data-i18n="f7a">관람일 당일</td><td data-i18n="f7b">당일 취소가 되는 상품만 90%</td><td data-i18n="f7c">대부분의 공연은 당일 취소·환불이 안 돼요.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p>여기서 가장 많이 놓치는 건 <strong>관람일 기준이 먼저</strong>라는 부분이에요. 어제 예매했어도 관람일까지 8일 남았으면 10%가 빠져요. 반대로 20일 남았다면 예매한 지 8일이 지났어도 장당 4,000원(연극은 2,000원)만 내면 되고요. 3만 원짜리 연극은 2,000원이 아니라 1,500원이 빠지죠.</p>
-    <p>예매수수료는 예매한 날 밤 12시가 지나면 취소해도 돌아오지 않아요. 안 갈 공연이면 그날 안에 결정하는 게 이득이죠.</p>
+    <p data-i18n-html="pFeeTrap">여기서 가장 많이 놓치는 건 <strong>관람일 기준이 먼저</strong>라는 부분이에요. 어제 예매했어도 관람일까지 8일 남았으면 10%가 빠져요. 반대로 20일 남았다면 예매한 지 8일이 지났어도 장당 4,000원(연극은 2,000원)만 내면 되고요. 3만 원짜리 연극은 2,000원이 아니라 1,500원이 빠지죠.</p>
+    <p data-i18n="pFeeBook">예매수수료는 예매한 날 밤 12시가 지나면 취소해도 돌아오지 않아요. 안 갈 공연이면 그날 안에 결정하는 게 이득이죠.</p>
 
-    <h2>취소표는 언제 풀릴까</h2>
-    <p>공식적으로 "이 시각에 취소표가 열린다"고 안내하는 예매처는 없어요. 다만 사람들이 취소를 결심하는 시점은 규정 때문에 어느 정도 몰려요.</p>
+    <h2 data-i18n="h2c">취소표는 언제 풀릴까</h2>
+    <p data-i18n="pCancelIntro">공식적으로 "이 시각에 취소표가 열린다"고 안내하는 예매처는 없어요. 다만 사람들이 취소를 결심하는 시점은 규정 때문에 어느 정도 몰려요.</p>
     <ul>
-      <li><strong>예매한 날 밤 12시 직전.</strong> 수수료가 0원인 마지막 시각이라 일정이 꼬인 사람들이 그 전에 취소해요.</li>
-      <li><strong>취소 마감 시각 직전.</strong> 전날 오후 5시, 전날이 토요일이면 오전 11시. 이 시각이 지나면 취소 자체가 안 되니까 몰려요.</li>
-      <li><strong>무통장 입금 기한이 지나는 순간.</strong> 입금하지 않은 예매는 기한이 지나면 자동으로 풀려요. 기한은 예매 화면에 적힌 시각을 봐야 해요.</li>
-      <li><strong>수수료 구간이 오르기 전날.</strong> 관람일 10일 전, 9일 전, 6일 전, 2일 전처럼 요금이 뛰는 날 전에 취소하는 사람이 많아요.</li>
-      <li><strong>공연 전날과 당일 아침.</strong> 못 가게 된 사람들의 취소가 마지막으로 몰리는 구간이죠.</li>
+      <li data-i18n-html="liC1"><strong>예매한 날 밤 12시 직전.</strong> 수수료가 0원인 마지막 시각이라 일정이 꼬인 사람들이 그 전에 취소해요.</li>
+      <li data-i18n-html="liC2"><strong>취소 마감 시각 직전.</strong> 전날 오후 5시, 전날이 토요일이면 오전 11시. 이 시각이 지나면 취소 자체가 안 되니까 몰려요.</li>
+      <li data-i18n-html="liC3"><strong>무통장 입금 기한이 지나는 순간.</strong> 입금하지 않은 예매는 기한이 지나면 자동으로 풀려요. 기한은 예매 화면에 적힌 시각을 봐야 해요.</li>
+      <li data-i18n-html="liC4"><strong>수수료 구간이 오르기 전날.</strong> 관람일 10일 전, 9일 전, 6일 전, 2일 전처럼 요금이 뛰는 날 전에 취소하는 사람이 많아요.</li>
+      <li data-i18n-html="liC5"><strong>공연 전날과 당일 아침.</strong> 못 가게 된 사람들의 취소가 마지막으로 몰리는 구간이죠.</li>
     </ul>
-    <p>이 시간을 정확히 노려 잡는 건 운이 크게 작용해요. 현실적인 쪽은 대기 알림을 걸어 두고, 한가한 시간대에 한 번씩 들어가 보는 거라고 생각해요. 주말 성수기 공연 취소표는 올라오는 순간에도 몇 초 만에 사라지더라고요.</p>
-    <p>티켓링크는 취소표대기 서비스가 있어요. 예매 화면에서 좌석형·구역형·매수형 중 하나로 신청하면, 좌석이 확보됐을 때 알림톡이나 문자로 알려 주죠. <strong>알림을 받은 뒤 2시간 안에 결제를 마쳐야</strong> 하고(2026년 2월 12일부터 바뀐 기준), 밤 10시~오전 7시 취소건은 다음 날 오전 7시에 안내돼요. 이용료가 붙고 예매를 끝내면 환불되지 않아요.</p>
+    <p data-i18n="pLuck">이 시간을 정확히 노려 잡는 건 운이 크게 작용해요. 현실적인 쪽은 대기 알림을 걸어 두고, 한가한 시간대에 한 번씩 들어가 보는 거라고 생각해요. 주말 성수기 공연 취소표는 올라오는 순간에도 몇 초 만에 사라지더라고요.</p>
+    <p data-i18n-html="pTicketlink">티켓링크는 취소표대기 서비스가 있어요. 예매 화면에서 좌석형·구역형·매수형 중 하나로 신청하면, 좌석이 확보됐을 때 알림톡이나 문자로 알려 주죠. <strong>알림을 받은 뒤 2시간 안에 결제를 마쳐야</strong> 하고(2026년 2월 12일부터 바뀐 기준), 밤 10시~오전 7시 취소건은 다음 날 오전 7시에 안내돼요. 이용료가 붙고 예매를 끝내면 환불되지 않아요.</p>
 
-    <h2>티켓팅 전날 끝내 둘 세팅</h2>
+    <h2 data-i18n="h2d">티켓팅 전날 끝내 둘 세팅</h2>
     <ul>
-      <li>예매처 로그인과 본인인증을 미리 마쳐요. 멜론티켓처럼 예매할 때 본인인증을 요구하는 곳이 있어요.</li>
-      <li>결제수단을 등록해 둬요. 그때 카드 번호를 입력하다가 놓치는 경우가 많아요. 간편결제를 쓰면 비밀번호만으로 끝나죠.</li>
-      <li>받는 방법을 정해요. 현장 수령이면 주소가 필요 없고, 배송이면 미리 주소를 넣어 둬요. 무통장 입금은 기한이 짧아서 불리해요.</li>
-      <li>좌석을 1순위부터 3순위까지 정해요. 고민하는 3초에 좌석이 넘어가요.</li>
-      <li>할인 권종을 미리 확인해요. 예매 화면에서 권종을 안 고르면 할인이 안 붙어요.</li>
-      <li>휴대폰 시계를 맞춰 둬요. 몇 초씩 늦는 경우가 있어요.</li>
+      <li data-i18n="liS1">예매처 로그인과 본인인증을 미리 마쳐요. 멜론티켓처럼 예매할 때 본인인증을 요구하는 곳이 있어요.</li>
+      <li data-i18n="liS2">결제수단을 등록해 둬요. 그때 카드 번호를 입력하다가 놓치는 경우가 많아요. 간편결제를 쓰면 비밀번호만으로 끝나죠.</li>
+      <li data-i18n="liS3">받는 방법을 정해요. 현장 수령이면 주소가 필요 없고, 배송이면 미리 주소를 넣어 둬요. 무통장 입금은 기한이 짧아서 불리해요.</li>
+      <li data-i18n="liS4">좌석을 1순위부터 3순위까지 정해요. 고민하는 3초에 좌석이 넘어가요.</li>
+      <li data-i18n="liS5">할인 권종을 미리 확인해요. 예매 화면에서 권종을 안 고르면 할인이 안 붙어요.</li>
+      <li data-i18n="liS6">휴대폰 시계를 맞춰 둬요. 몇 초씩 늦는 경우가 있어요.</li>
     </ul>
-    <p>PC와 모바일 중 뭐가 유리하냐는 말이 많지만 공식적으로 보장되는 건 없어요. 평소에 결제까지 해 본 기기가 낫다는 게 제 생각이에요. NOL 티켓처럼 한 아이디로 여러 기기 동시 접속을 막는 곳도 있으니 PC와 휴대폰을 같이 켜 두는 건 피하세요. 대기열 화면에서는 새로고침을 누르지 말고 기다리세요. 순번이 뒤로 밀리는 곳이 있어요.</p>
+    <p data-i18n="pDevice">PC와 모바일 중 뭐가 유리하냐는 말이 많지만 공식적으로 보장되는 건 없어요. 평소에 결제까지 해 본 기기가 낫다는 게 제 생각이에요. NOL 티켓처럼 한 아이디로 여러 기기 동시 접속을 막는 곳도 있으니 PC와 휴대폰을 같이 켜 두는 건 피하세요. 대기열 화면에서는 새로고침을 누르지 말고 기다리세요. 순번이 뒤로 밀리는 곳이 있어요.</p>
 
-    <h2>자주 날리는 실수들</h2>
+    <h2 data-i18n="h2e">자주 날리는 실수들</h2>
     <ul>
-      <li>전날 밤까지 취소할 수 있다고 생각하기. 일·월요일 공연은 토요일 오전 11시에 이미 끝나요. NOL 티켓은 월요일 공연도 일요일 오후 5시까지라 반나절 차이가 나요.</li>
-      <li>예매 당일 무료를 '24시간'으로 받아들이기.</li>
-      <li>관람일이 가까우면 예매 후 7일도 소용없다는 걸 모르기.</li>
-      <li>구입한 예매처가 아닌 다른 곳에서 취소하려 하기. 취소는 산 곳에서만 돼요.</li>
-      <li>무통장 입금을 걸어 두고 잊기. 기한이 지나면 자동으로 취소돼요.</li>
-      <li>복합결제(카드와 포인트 등)로 산 티켓을 부분 취소하려다 막히기.</li>
-      <li>취소한 뒤 다시 예매하면 원래 좌석을 잡을 수 있다고 믿기. 보장되지 않아요.</li>
+      <li data-i18n="liM1">전날 밤까지 취소할 수 있다고 생각하기. 일·월요일 공연은 토요일 오전 11시에 이미 끝나요. NOL 티켓은 월요일 공연도 일요일 오후 5시까지라 반나절 차이가 나요.</li>
+      <li data-i18n="liM2">예매 당일 무료를 '24시간'으로 받아들이기.</li>
+      <li data-i18n="liM3">관람일이 가까우면 예매 후 7일도 소용없다는 걸 모르기.</li>
+      <li data-i18n="liM4">구입한 예매처가 아닌 다른 곳에서 취소하려 하기. 취소는 산 곳에서만 돼요.</li>
+      <li data-i18n="liM5">무통장 입금을 걸어 두고 잊기. 기한이 지나면 자동으로 취소돼요.</li>
+      <li data-i18n="liM6">복합결제(카드와 포인트 등)로 산 티켓을 부분 취소하려다 막히기.</li>
+      <li data-i18n="liM7">취소한 뒤 다시 예매하면 원래 좌석을 잡을 수 있다고 믿기. 보장되지 않아요.</li>
     </ul>
 
-    <div class="callout warn"><b>이건 꼭 기억하세요.</b> 취소표에 공식 오픈 시각은 없어요. 사람들이 움직이는 건 수수료 구간과 취소 마감 시각 직전이에요. 이 두 가지만 적어 두면 절반은 알고 들어가는 셈이죠.</div>
+    <div class="callout warn" data-i18n-html="calloutWarn"><b>이건 꼭 기억하세요.</b> 취소표에 공식 오픈 시각은 없어요. 사람들이 움직이는 건 수수료 구간과 취소 마감 시각 직전이에요. 이 두 가지만 적어 두면 절반은 알고 들어가는 셈이죠.</div>
   </article>
 
-  <section class="readnext" aria-label="이어 읽기">
-    <h2>이어 읽기</h2>
+  <section class="readnext" aria-label="이어 읽기" data-i18n-aria="nextAria">
+    <h2 data-i18n="nextHeading">이어 읽기</h2>
     <div class="next-list">
-      <a class="next-card" href="lottery-rush-surprise-discount.html">
-        <div class="n-label">할인 방식</div>
-        <div class="n-title">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</div>
-        <p class="n-sub">네 가지 방식을 표로 비교하고, 조건을 못 맞췄을 때 생기는 일을 정리했어요.</p>
+      <a class="next-card" href="lottery-rush-surprise-discount.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc1Label">할인 방식</div>
+        <div class="n-title" data-i18n="nc1Title">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</div>
+        <p class="n-sub" data-i18n="nc1Sub">네 가지 방식을 표로 비교하고, 조건을 못 맞췄을 때 생기는 일을 정리했어요.</p>
       </a>
-      <a class="next-card" href="opera-glass-seat-guide.html">
-        <div class="n-label">좌석·장비</div>
-        <div class="n-title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</div>
-        <p class="n-sub">대극장 1~3층 거리감, 8배·10배·12배 차이, 시야제한석 체크 포인트.</p>
+      <a class="next-card" href="opera-glass-seat-guide.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc2Label">좌석·장비</div>
+        <div class="n-title" data-i18n="nc2Title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</div>
+        <p class="n-sub" data-i18n="nc2Sub">대극장 1~3층 거리감, 8배·10배·12배 차이, 시야제한석 체크 포인트.</p>
       </a>
     </div>
   </section>
 
   <footer>
-    <nav class="foot-links" aria-label="안내 페이지">
-      <a href="../about.html">소개</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../contact.html">문의</a>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="../about.html" data-i18n="footAbout" data-keep-lang>소개</a>
+      <a href="../privacy.html" data-i18n="footPrivacy" data-keep-lang>개인정보처리방침</a>
+      <a href="../contact.html" data-i18n="footContact" data-keep-lang>문의</a>
     </nav>
-    <div>연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
+    <div data-i18n="footInfo">연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
   </footer>
 </div>
+<script>
+(function () {
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+  var I18N = {
+    en: {
+      _title: "Ticketing & canceled-seat routine by ticket site · YM Hotdeal Guide",
+      langAria: "Language",
+      topnavAria: "Top navigation",
+      backHome: "← YM Hotdeal",
+      backGuide: "← Guide list",
+      tag1: "Ticketing",
+      tag2: "Canceled seats",
+      tag3: "Cancellation fees",
+      h1: "A realistic ticketing & canceled-seat routine for each ticket site",
+      lede: "NOL Ticket, Ticketlink, YES24 Ticket and Melon Ticket. The rules look alike, but each one trips you up in a different place.",
+      byline: "2026-12-29 · 7 min read · YM Hotdeal Guide",
+      intro: "Ticketing is decided less by fast fingers than by the prep you finished beforehand. Even when everyone taps the same button at the same second, one person can lose three minutes at the login screen while another reaches the payment window in 20 seconds. Here are the four sites’ rules, when canceled seats open up, and the setup I use.",
+      h2a: "First, the ticket sites by name",
+      pNol: "NOL Ticket used to be Interpark Ticket. After Nol Universe launched in late 2024, it was renamed NOL Ticket in spring 2025. Search results still mix in old Interpark addresses, but it is the same service. Now you just go to <strong>nol.yanolja.com/ticket</strong>.",
+      pSites: "The other three are Ticketlink, YES24 Ticket and Melon Ticket. All four sell performance tickets, but their cancellation cut-off times, booking fees and payment flows differ slightly — which is why the same show can leave you with a different amount left over depending on where you buy.",
+      cap1: "Basic rules by ticket site (performance bookings · the notice for each product comes first)",
+      thSite: "Ticket site",
+      thCut: "Cancellation cut-off",
+      thFee: "Booking fee",
+      thNote: "Keep in mind",
+      r1n: "NOL Ticket",
+      r1c: "5 p.m. if the day before is a weekday, Sunday or public holiday; 11 a.m. if it is Saturday",
+      r1f: "Around 2,000 won per ticket for performances, 1,000 won for plays",
+      r1m: "Formerly Interpark Ticket. For big shows, one account can be blocked from logging in on several devices at once.",
+      r2n: "Ticketlink",
+      r2c: "Until 5 p.m. the day before the event (for on-site pickup)",
+      r2f: "Check the notice for each product",
+      r2m: "For sold-out shows, you may be able to join a canceled-seat waitlist.",
+      r3n: "YES24 Ticket",
+      r3c: "For Tue–Sat shows, 5 p.m. the day before; for Sun–Mon shows, 11 a.m. Saturday",
+      r3f: "2,000 won per ticket for musicals and concerts, 1,000 won for plays",
+      r3m: "For shows on public holidays: 5 p.m. if the day before is a weekday, 11 a.m. Saturday if it falls after a weekend.",
+      r4n: "Melon Ticket",
+      r4c: "For Tue–Sat shows, 5 p.m. the day before; for Sun–Mon shows, 11 a.m. Saturday",
+      r4f: "2,000 won per ticket (3,000 won by phone)",
+      r4m: "After you pick a seat, you must finish payment within 5 minutes. Identity verification is required.",
+      pTableNote: "What’s in the table are the basics each site publishes. Each show’s own cancellation terms in the product details take precedence, so before you pay, open the “Cancellation · Refund guide” on the booking page once.",
+      h2b: "Cancellation fees: why all four sites share the same brackets",
+      pFeeStd: "All four sites follow the performance-industry standards in Korea’s Consumer Dispute Resolution Criteria. So performance tickets share almost the same brackets below. Unless a show sets its own rules, you can expect to be charged by this table.",
+      cap2: "Standard performance cancellation-fee brackets (common to all four sites)",
+      thWhen: "When you cancel",
+      thFee2: "Fee",
+      thMemo: "Note",
+      f1a: "Before midnight on the day you booked",
+      f1b: "0 won",
+      f1c: "You get the booking fee back too. It is until midnight that day, not 24 hours from the time.",
+      f2a: "Within 7 days of booking",
+      f2b: "0 won",
+      f2c: "If fewer than 10 days remain before the show, the brackets below take priority.",
+      f3a: "Until 10 days before the show",
+      f3b: "4,000 won per ticket for musicals, concerts and classical; 2,000 won for plays and exhibitions",
+      f3c: "It never exceeds 10% of the ticket price. A 30,000-won play ticket loses 1,500 won.",
+      f4a: "9–7 days before the show",
+      f4b: "10% of ticket price",
+      f4c: "A one-day difference can multiply the fee.",
+      f5a: "6–3 days before the show",
+      f5b: "20% of ticket price",
+      f6a: "2–1 days before the show",
+      f6b: "30% of ticket price",
+      f6c: "Miss the cut-off time and even this is no longer possible.",
+      f7a: "On the day of the show",
+      f7b: "90% only for products that allow same-day cancellation",
+      f7c: "Most shows do not allow same-day cancellation or refunds.",
+      pFeeTrap: "What people miss most here is that <strong>the count from the show date comes first</strong>. Even if you booked yesterday, if only 8 days remain until the show, 10% is deducted. Conversely, if 20 days remain, even after 8 days since booking you only pay 4,000 won per ticket (2,000 won for plays). For a 30,000-won play, the deduction is 1,500 won, not 2,000 won.",
+      pFeeBook: "The booking fee is not returned if you cancel after midnight on the day you booked. If you’re not going to a show, deciding that same day pays off.",
+      h2c: "When do canceled tickets open up?",
+      pCancelIntro: "No ticket site officially announces “canceled tickets open at this time.” Still, the moments when people decide to cancel cluster around the rules.",
+      liC1: "<strong>Just before midnight on the booking day.</strong> It’s the last moment when the fee is 0 won, so people whose plans got tangled cancel before then.",
+      liC2: "<strong>Just before the cancellation cut-off.</strong> 5 p.m. the day before, or 11 a.m. if the day before is Saturday. After that you can’t cancel at all, so it piles up.",
+      liC3: "<strong>The moment a bank-transfer deadline passes.</strong> Bookings left unpaid release automatically once the deadline passes. Check the time shown on the booking screen.",
+      liC4: "<strong>The day before the fee bracket goes up.</strong> Many cancel ahead of the days the rate jumps — 10, 9, 6 and 2 days before the show.",
+      liC5: "<strong>The day before and the morning of the show.</strong> This is the last rush of cancellations from people who can no longer go.",
+      pLuck: "Catching one by aiming at these times is mostly luck. The realistic approach, I think, is to set an alert and check in once in a while during quiet hours. For weekend peak-season shows, canceled seats vanish within seconds of appearing.",
+      pTicketlink: "Ticketlink has a canceled-seat wait service. Apply on the booking screen as seat-specific, zone or quantity type, and it notifies you by KakaoTalk notification or text when a seat is secured. <strong>You must complete payment within 2 hours of the notification</strong> (a change effective 12 February 2026); cancellations between 10 p.m. and 7 a.m. are notified at 7 a.m. the next day. There is a service fee, and it is not refunded once the booking is completed.",
+      h2d: "Setup to finish the day before ticketing",
+      liS1: "Log in to the ticket site and finish identity verification in advance. Some, like Melon Ticket, ask for verification at booking.",
+      liS2: "Register your payment method. People often miss out while typing a card number at that moment. With simple payment, a password is all it takes.",
+      liS3: "Decide how you’ll receive the tickets. On-site pickup needs no address; for delivery, enter your address in advance. Bank transfer has a short deadline, so it’s a disadvantage.",
+      liS4: "Pick seats in order of 1st to 3rd choice. Three seconds of hesitation and the seat is gone.",
+      liS5: "Check the discount ticket types in advance. If you don’t select one on the booking screen, the discount won’t apply.",
+      liS6: "Sync your phone clock. It can run several seconds late.",
+      pDevice: "People argue about whether PC or mobile is better, but nothing official guarantees either. My view is that the device you have actually paid on before is better. Some sites, like NOL Ticket, block one account from using several devices at once, so avoid having PC and phone both open. On a queue screen, don’t hit refresh — just wait. Some sites push your number back.",
+      h2e: "Mistakes people often make",
+      liM1: "Thinking you can cancel until the night before. For Sunday and Monday shows, it already ends at 11 a.m. Saturday. NOL Ticket gives until 5 p.m. Sunday even for Monday shows — a half-day difference.",
+      liM2: "Reading “free on booking day” as “24 hours”.",
+      liM3: "Not knowing that the 7-day rule is useless when the show date is close.",
+      liM4: "Trying to cancel somewhere other than the site you bought from. Cancellation is only possible where you bought.",
+      liM5: "Booking bank transfer and forgetting. Once the deadline passes, it’s automatically canceled.",
+      liM6: "Getting stuck trying to partially cancel a ticket bought with mixed payment (card plus points, etc.).",
+      liM7: "Believing that rebooking after canceling gets you the original seat. It’s not guaranteed.",
+      calloutWarn: "<b>Remember this.</b> There is no official opening time for canceled tickets. People move just before the fee bracket changes and the cancellation cut-off. Note these two and you go in knowing half the game.",
+      nextAria: "Read next",
+      nextHeading: "Read next",
+      nc1Label: "Discount types",
+      nc1Title: "Lottery, on-site discount, surprise discount and time sale: how they differ and how to play them",
+      nc1Sub: "We compare the four ways in a table and cover what happens when you miss the conditions.",
+      nc2Label: "Seats & gear",
+      nc2Title: "How to pick seats for musicals and plays & a realistic guide to opera-glass magnification",
+      nc2Sub: "How far 1st–3rd floors in large theatres feel, the 8×/10×/12× difference, and what to check on restricted-view seats.",
+      footAria: "Site pages",
+      footAbout: "About",
+      footPrivacy: "Privacy Policy",
+      footContact: "Contact",
+      footInfo: "YM Hotdeal · Musical & theatre ticket opens and discounts · Info as of 2026-12-29"
+    },
+    zh: {
+      _title: "各票务平台抢票与捡漏退票的实用流程 · YM 演出特惠指南",
+      langAria: "选择语言",
+      topnavAria: "顶部导航",
+      backHome: "← YM 演出特惠",
+      backGuide: "← 指南列表",
+      tag1: "抢票",
+      tag2: "退票捡漏",
+      tag3: "退票手续费",
+      h1: "各票务平台抢票与捡漏退票的实用流程",
+      lede: "NOL Ticket、Ticketlink、YES24、Melon Ticket。规则相似，但卡壳的地方各不相同。",
+      byline: "2026-12-29 · 约 7 分钟 · YM 演出特惠指南",
+      intro: "抢票拼的不是手速，而是提前做好的准备。同一秒点同一个按钮，有人会在登录页面浪费3分钟，有人20秒就能进到付款窗口。下面整理四个平台的规则、退票放出的时机，以及我常用的设置。",
+      h2a: "先说清楚票务平台的名字",
+      pNol: "NOL Ticket 就是原来的 Interpark Ticket。2024年底 Nol Universe 成立后，从2025年春季起改名为 NOL Ticket。搜索时还会混出 Interpark 的旧地址，但其实是同一个服务。现在直接进入 <strong>nol.yanolja.com/ticket</strong> 即可。",
+      pSites: "另外三家是 Ticketlink、YES24 和 Melon Ticket。四家都卖演出票，但退票截止时间、订票手续费和付款流程各有差异。所以同一部作品，在不同平台购买省下的钱也不一样。",
+      cap1: "各票务平台基本规则（演出标准 · 以各商品说明为准）",
+      thSite: "票务平台",
+      thCut: "退票截止",
+      thFee: "订票手续费",
+      thNote: "需要记住",
+      r1n: "NOL Ticket",
+      r1c: "前一天为工作日、周日或公休日时下午5点；周六时上午11点",
+      r1f: "演出每张约2,000韩元，话剧1,000韩元",
+      r1m: "原 Interpark Ticket。大型演出有时会禁止同一账号多设备同时登录。",
+      r2n: "Ticketlink",
+      r2c: "至活动前一天下午5点（现场取票标准）",
+      r2f: "查看各商品说明",
+      r2m: "售罄的演出有时可以申请退票候补。",
+      r3n: "YES24",
+      r3c: "周二至周六的演出为前一天下午5点；周日、周一的演出为周六上午11点",
+      r3f: "音乐剧·演唱会每张2,000韩元，话剧1,000韩元",
+      r3m: "公休日演出：前一天为工作日时下午5点，周末时周六上午11点。",
+      r4n: "Melon Ticket",
+      r4c: "周二至周六的演出为前一天下午5点；周日、周一的演出为周六上午11点",
+      r4f: "每张2,000韩元（电话订票3,000韩元）",
+      r4m: "选好座位后须在5分钟内完成付款。需要本人身份验证。",
+      pTableNote: "表中内容是各平台公开的基本规则。每部作品以商品详情中的取消规定为准，付款前请先展开预订页面的“取消·退款说明”看一眼。",
+      h2b: "退票手续费：为什么四家有相同的档位",
+      pFeeStd: "四家平台都遵循韩国《消费者纠纷解决标准》中的演出业标准。因此演出票的档位几乎相同。若作品没有另行规定，就按这张表计算。",
+      cap2: "演出退票手续费基本档位（四家平台通用）",
+      thWhen: "退票时间",
+      thFee2: "手续费",
+      thMemo: "备注",
+      f1a: "购票当天晚上12点前",
+      f1b: "0韩元",
+      f1c: "订票手续费也会退还。不是按时间的24小时，而是到当天午夜为止。",
+      f2a: "购票后7天内",
+      f2b: "0韩元",
+      f2c: "距离观演日不足10天时，优先适用下面的档位。",
+      f3a: "至观演日前10天",
+      f3b: "音乐剧·演唱会·古典乐每张4,000韩元，话剧·展览每张2,000韩元",
+      f3c: "不超过票价10%。3万韩元的话剧票会扣1,500韩元。",
+      f4a: "观演日前9~7天",
+      f4b: "票价的10%",
+      f4c: "差一天，手续费就可能翻几倍。",
+      f5a: "观演日前6~3天",
+      f5b: "票价的20%",
+      f6a: "观演日前2~1天",
+      f6b: "票价的30%",
+      f6c: "过了截止时间，连这个也不行。",
+      f7a: "观演日当天",
+      f7b: "仅限支持当天退票的商品90%",
+      f7c: "大部分演出当天不能取消·退款。",
+      pFeeTrap: "这里最容易被忽略的是<strong>以观演日为准优先</strong>。就算昨天才买票，只要距观演日只剩8天，也会扣10%。反过来，如果还剩20天，就算买票已过8天，也只需每张付4,000韩元（话剧2,000韩元）。3万韩元的话剧扣的是1,500韩元，而不是2,000韩元。",
+      pFeeBook: "订票手续费在购票当天晚上12点后就退不回来了。不打算去的演出，当天决定更划算。",
+      h2c: "退票什么时候放出？",
+      pCancelIntro: "没有平台会官方公告“这个时间放出退票”。不过因为规定，大家决定退票的时间点会有一定集中。",
+      liC1: "<strong>购票当天临近午夜。</strong>这是手续费为0韩元的最后时刻，行程有变的人会赶在那之前退票。",
+      liC2: "<strong>退票截止时间之前。</strong>前一天下午5点，前一天是周六则是上午11点。过了这个时间连退票都不行，所以会扎堆。",
+      liC3: "<strong>银行转账期限过去的瞬间。</strong>未付款的预订一旦过期会自动释放。期限要看预订页面写的时间。",
+      liC4: "<strong>手续费档位上涨的前一天。</strong>很多人会在费用跳档的前一天退票，比如观演日前10天、9天、6天、2天。",
+      liC5: "<strong>演出前一天和当天早上。</strong>去不了的人会集中在这时退票。",
+      pLuck: "精准卡这些时间抢票，运气成分很大。更现实的做法是设置候补提醒，并在空闲时段进去看一眼。周末旺季演出的退票，放出来的瞬间几秒就没了。",
+      pTicketlink: "Ticketlink 有退票候补服务。在预订页面选择座位指定型、区域型或数量型之一申请后，有座位时会通过通知或短信告知。<strong>收到通知后须在2小时内完成付款</strong>（2026年2月12日起变更的标准），晚上10点~早上7点的退票会在次日早上7点通知。会收取服务费，完成订票后不予退还。",
+      h2d: "抢票前一天要完成的设置",
+      liS1: "提前登录票务平台并完成本人验证。像 Melon Ticket，有的平台订票时会要求本人验证。",
+      liS2: "提前登记支付方式。很多人就是那时输卡号来不及。用快捷支付的话，只需密码即可完成。",
+      liS3: "决定取票方式。现场取票不需要地址，邮寄就提前填好地址。银行转账期限很短，比较不利。",
+      liS4: "把座位排好第1到第3志愿。犹豫3秒，座位就没了。",
+      liS5: "提前确认折扣票种。预订页面不选票种的话，折扣不会生效。",
+      liS6: "校准手机时间。有时会慢几秒。",
+      pDevice: "关于PC和手机哪个更有利众说纷纭，但官方没有任何保证。我的看法是，平时用过并走到付款的那台设备更好。像 NOL Ticket 会阻止同一账号多设备同时登录，所以不要PC和手机同时开着。在排队页面不要刷新，耐心等。有的平台会把你的排号往后推。",
+      h2e: "常犯的错误",
+      liM1: "以为可以退到前一天晚上。周日、周一的演出在周六上午11点就截止了。NOL Ticket 连周一演出也到周日下午5点，差了整整半天。",
+      liM2: "把购票当天免费理解成“24小时”。",
+      liM3: "不知道观演日临近时，购票后7天的规则也不管用。",
+      liM4: "想在购买平台以外的地方退票。退票只能在买的地方办理。",
+      liM5: "选了银行转账却忘了付。期限一过会自动取消。",
+      liM6: "想部分退掉用组合支付（银行卡和积分等）买的票时卡住。",
+      liM7: "以为退票后重新预订就能拿回原来的座位。没有保障。",
+      calloutWarn: "<b>一定要记住这一点。</b>退票没有官方开放时间。大家行动的时间都在手续费档位变化和退票截止之前。记住这两点，就等于带着一半答案进场。",
+      nextAria: "继续阅读",
+      nextHeading: "继续阅读",
+      nc1Label: "折扣方式",
+      nc1Title: "抽签、现场优惠、惊喜折扣、限时特价：有什么区别，该怎么抢",
+      nc1Sub: "用表格对比四种方式，并整理条件没满足时会发生什么。",
+      nc2Label: "座位·装备",
+      nc2Title: "音乐剧·话剧选座指南 & 观剧望远镜倍数实用指南",
+      nc2Sub: "大剧场1~3层的距离感，8倍·10倍·12倍的区别，视线遮挡席的检查要点。",
+      footAria: "站内页面",
+      footAbout: "关于",
+      footPrivacy: "隐私政策",
+      footContact: "联系我们",
+      footInfo: "YM 演出特惠 · 音乐剧·话剧开票与优惠汇总 · 信息基准 2026-12-29"
+    },
+    ja: {
+      _title: "予約サイト別 チケッティング・キャンセル席を狙う現実的なルーティン · YM ホットディール ガイド",
+      langAria: "言語選択",
+      topnavAria: "ページ上部へ",
+      backHome: "← YM ホットディール",
+      backGuide: "← ガイド一覧",
+      tag1: "チケッティング",
+      tag2: "キャンセル席",
+      tag3: "キャンセル手数料",
+      h1: "予約サイト別 チケッティング・キャンセル席を狙う現実的なルーティン",
+      lede: "NOLチケット、チケットリンク、YES24チケット、Melonチケット。ルールは似ていても、つまずく場所はそれぞれ違います。",
+      byline: "2026-12-29 · 約7分 · YM ホットディール ガイド",
+      intro: "チケッティングは速い手より、前もって済ませた準備で差がつきます。同じ時刻に同じボタンを押しても、ログイン画面で3分を無駄にする人もいれば、20秒で決済画面まで進む人もいます。4サイトのルール、キャンセル席が出るタイミング、私が使っている設定を書いておきます。",
+      h2a: "まず予約サイトの名前を整理すると",
+      pNol: "NOLチケットは旧Interparkチケットです。2024年末にNolユニバースが発足してから、2025年春にNOLチケットへと名前が変わりました。検索するとまだInterparkのアドレスが混ざって出てきますが、同じサービスです。今は<strong>nol.yanolja.com/ticket</strong>から入れます。",
+      pSites: "残りの3つはチケットリンク、YES24チケット、Melonチケットです。4つとも公演チケットを扱っていますが、キャンセル締切時刻、予約手数料、決済の流れが少しずつ違います。同じ作品でも、どこで買うかで残るお金が変わる理由です。",
+      cap1: "予約サイト別の基本ルール（公演基準・商品ごとの案内が優先）",
+      thSite: "予約サイト",
+      thCut: "キャンセル締切",
+      thFee: "予約手数料",
+      thNote: "覚えておくこと",
+      r1n: "NOLチケット",
+      r1c: "前日が平日・日曜・祝日なら午後5時、土曜なら午前11時",
+      r1f: "公演は1枚2,000ウォン、演劇は1,000ウォン程度",
+      r1m: "旧Interparkチケット。大型公演では、1つのアカウントで複数端末の同時接続を制限することもあります。",
+      r2n: "チケットリンク",
+      r2c: "公演日の前日午後5時まで（会場受け取りの場合）",
+      r2f: "商品ごとの案内を確認",
+      r2m: "完売した公演では、キャンセル席待機を申し込める場合があります。",
+      r3n: "YES24チケット",
+      r3c: "火〜土の公演は前日午後5時、日・月の公演は土曜午前11時",
+      r3f: "ミュージカル・コンサートは1枚2,000ウォン、演劇は1,000ウォン",
+      r3m: "祝日の公演は、前日が平日なら午後5時、週末なら土曜午前11時です。",
+      r4n: "Melonチケット",
+      r4c: "火〜土の公演は前日午後5時、日・月の公演は土曜午前11時",
+      r4f: "1枚2,000ウォン（電話予約3,000ウォン）",
+      r4m: "座席を選んだら5分以内に決済を完了する必要があります。本人認証が必要です。",
+      pTableNote: "表に書いたのは各サイトが公開している基本値です。作品ごとに商品詳細のキャンセル規定が優先されるので、決済前に予約ページの「キャンセル・払い戻し案内」を一度開いてみてください。",
+      h2b: "キャンセル手数料、4サイトに同じ区間がある理由",
+      pFeeStd: "4つの予約サイトはすべて、消費者紛争解決基準の公演業基準に従っています。そのため公演チケットの区間はほぼ同じです。作品ごとに別の規定がなければ、この表のとおりに計算されると考えてよいでしょう。",
+      cap2: "公演キャンセル手数料の基本区間（4サイト共通）",
+      thWhen: "キャンセルする時点",
+      thFee2: "手数料",
+      thMemo: "メモ",
+      f1a: "予約した日の夜12時前",
+      f1b: "0ウォン",
+      f1c: "予約手数料も返ってきます。時刻から24時間ではなく、その日の深夜0時までです。",
+      f2a: "予約から7日以内",
+      f2b: "0ウォン",
+      f2c: "観覧日まで10日を切っている場合は、下の区間が優先されます。",
+      f3a: "観覧日の10日前まで",
+      f3b: "ミュージカル・コンサート・クラシックは1枚4,000ウォン、演劇・展示は1枚2,000ウォン",
+      f3c: "チケット代の10%は超えません。3万ウォンの演劇なら1,500ウォンが引かれます。",
+      f4a: "観覧日の9〜7日前",
+      f4b: "チケット代の10%",
+      f4c: "1日の違いで手数料が何倍にも跳ね上がります。",
+      f5a: "観覧日の6〜3日前",
+      f5b: "チケット代の20%",
+      f6a: "観覧日の2〜1日前",
+      f6b: "チケット代の30%",
+      f6c: "締切時刻を過ぎると、これすらできなくなります。",
+      f7a: "観覧日当日",
+      f7b: "当日キャンセルできる商品のみ90%",
+      f7c: "ほとんどの公演は当日キャンセル・払い戻しができません。",
+      pFeeTrap: "ここで一番見落とされがちなのが、<strong>観覧日基準が先に来る</strong>という点です。昨日予約したとしても、観覧日まで8日しか残っていなければ10%が引かれます。反対に20日残っているなら、予約から8日経っていても1枚4,000ウォン（演劇は2,000ウォン）を払うだけで済みます。3万ウォンの演劇なら、2,000ウォンではなく1,500ウォンが引かれるわけです。",
+      pFeeBook: "予約手数料は、予約した日の夜12時を過ぎるとキャンセルしても戻りません。行かない公演なら、その日のうちに決めた方が得です。",
+      h2c: "キャンセル席はいつ出る？",
+      pCancelIntro: "「この時刻にキャンセル席が開く」と公式に案内している予約サイトはありません。ただ、人がキャンセルを決意する時点は、規定のせいである程度固まります。",
+      liC1: "<strong>予約した日の夜12時直前。</strong>手数料が0ウォンの最後の瞬間なので、予定が狂った人がその前にキャンセルします。",
+      liC2: "<strong>キャンセル締切時刻の直前。</strong>前日午後5時、前日が土曜なら午前11時。この時刻を過ぎるとキャンセル自体ができないので集中します。",
+      liC3: "<strong>銀行振込の期限が過ぎる瞬間。</strong>入金されていない予約は期限が来ると自動的に解放されます。期限は予約画面に書かれた時刻を確認しましょう。",
+      liC4: "<strong>手数料の区間が上がる前日。</strong>観覧日の10日前、9日前、6日前、2日前のように料金が跳ね上がる日の前にキャンセルする人が多いです。",
+      liC5: "<strong>公演前日と当日の朝。</strong>行けなくなった人のキャンセルが最後に集中する区間です。",
+      pLuck: "この時間を正確に狙って取るのは運に大きく左右されます。現実的なのは待機通知をかけておいて、空いている時間帯に一度覗いてみることだと思っています。週末の繁忙期公演のキャンセル席は、出た瞬間に数秒で消えることもあります。",
+      pTicketlink: "チケットリンクにはキャンセル席待機サービスがあります。予約画面で座席指定型・エリア型・枚数型のいずれかで申し込むと、席が確保されたときに通知やSMSで知らせてくれます。<strong>通知を受けてから2時間以内に決済を完了する必要があり</strong>（2026年2月12日からの変更基準）、夜10時〜朝7時のキャンセル分は翌朝7時に案内されます。利用料がかかり、予約を完了すると返金されません。",
+      h2d: "チケッティング前日に済ませておく設定",
+      liS1: "予約サイトへのログインと本人認証を先に済ませます。Melonチケットのように、予約時に本人認証を求めるサイトもあります。",
+      liS2: "支払い方法を登録しておきます。その時にカード番号を入力しているうちに逃すことがよくあります。簡単決済ならパスワードだけで終わります。",
+      liS3: "受け取り方法を決めます。会場受け取りなら住所は不要、配送なら住所を先に入れておきます。銀行振込は期限が短いので不利です。",
+      liS4: "座席を第1希望から第3希望まで決めておきます。迷う3秒で席が流れます。",
+      liS5: "割引券種を先に確認します。予約画面で券種を選ばないと割引が付きません。",
+      liS6: "スマホの時計を合わせておきます。数秒遅れていることがあります。",
+      pDevice: "PCとスマホのどちらが有利かはよく議論されますが、公式に保証されているものはありません。普段から決済まで済ませたことのある端末がよい、というのが私の考えです。NOLチケットのように1つのアカウントで複数端末の同時接続を禁じるサイトもあるので、PCとスマホを同時に開いておくのは避けましょう。待機列の画面ではリフレッシュを押さずに待ちます。順番が後ろに下がるサイトもあります。",
+      h2e: "よくやらかすミス",
+      liM1: "前日の夜までキャンセルできると思うこと。日・月曜の公演は土曜午前11時にもう終わります。NOLチケットは月曜の公演も日曜午後5時までなので、半日の差があります。",
+      liM2: "予約当日無料を「24時間」と受け取ること。",
+      liM3: "観覧日が近いと、予約から7日ルールも意味がないと知らないこと。",
+      liM4: "購入した予約サイト以外でキャンセルしようとすること。キャンセルは買った場所でしかできません。",
+      liM5: "銀行振込のまま忘れること。期限が過ぎると自動でキャンセルされます。",
+      liM6: "複合決済（カードとポイントなど）で買ったチケットを一部キャンセルしようとして詰まること。",
+      liM7: "キャンセルしてから取り直せば元の席を取れると信じること。保証はありません。",
+      calloutWarn: "<b>これは必ず覚えておいてください。</b>キャンセル席に公式のオープン時刻はありません。人が動くのは手数料の区間とキャンセル締切の直前です。この二つをメモしておけば、半分は分かって臨めることになります。",
+      nextAria: "続けて読む",
+      nextHeading: "続けて読む",
+      nc1Label: "割引方式",
+      nc1Title: "抽選・当日会場割引・サプライズ割引・タイムセール、何が違ってどう狙うか",
+      nc1Sub: "4つの方式を表で比べ、条件を満たせなかったときに何が起きるかをまとめました。",
+      nc2Label: "座席・道具",
+      nc2Title: "ミュージカル・演劇の座席の選び方＆オペラグラスの倍率リアルガイド",
+      nc2Sub: "大劇場1〜3階の距離感、8倍・10倍・12倍の違い、見切れ席のチェックポイント。",
+      footAria: "案内ページ",
+      footAbout: "紹介",
+      footPrivacy: "プライバシーポリシー",
+      footContact: "お問い合わせ",
+      footInfo: "YM ホットディール · ミュージカル・演劇のチケット発売・割引まとめ · 情報基準 2026-12-29"
+    }
+  };
+  var LANG = 'ko';
+  var origTitle = document.title;
+  var origs = [];
+  function snap() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { origs.push({ el: el, kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { origs.push({ el: el, kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { origs.push({ el: el, kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') }); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) { a.dataset.baseHref = a.getAttribute('href'); });
+  }
+  function tr(key) {
+    var d = I18N[LANG];
+    return (d && d[key] !== undefined) ? d[key] : null;
+  }
+  function applyLanguage(lang, persist) {
+    LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+    document.documentElement.lang = HTML_LANG[LANG];
+    document.title = LANG === 'ko' ? origTitle : (tr('_title') || origTitle);
+    origs.forEach(function (o) {
+      var val = LANG === 'ko' ? null : tr(o.key);
+      if (o.kind === 'text') o.el.textContent = val !== null ? val : o.v;
+      else if (o.kind === 'html') o.el.innerHTML = val !== null ? val : o.v;
+      else if (o.kind === 'aria') o.el.setAttribute('aria-label', val !== null ? val : o.v);
+    });
+    document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === LANG;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.dataset.baseHref || a.getAttribute('href');
+      var hi = base.indexOf('#');
+      var hash = hi !== -1 ? base.slice(hi) : '';
+      var path = hi !== -1 ? base.slice(0, hi) : base;
+      var sep = path.indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', path + sep + 'lang=' + LANG + hash);
+    });
+    if (persist) {
+      try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+      try {
+        if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', LANG);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+  }
+  function detectLang() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem('cd_lang');
+      if (s && LANGS.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return 'ko';
+  }
+  snap();
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang'), true); });
+  });
+  (function bootLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  })();
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

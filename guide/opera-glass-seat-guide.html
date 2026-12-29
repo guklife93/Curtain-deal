@@ -102,106 +102,446 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
 .foot-links a { text-decoration: none; }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-bar { margin: -2px 0 12px; }
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag { font-size: 13px; line-height: 1; }
+.lang-btn.active { background: var(--key); color: var(--on-key); }
+.lang-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="topnav" aria-label="상단 이동">
-    <a href="../">← 연뮤핫딜</a>
-    <a href="./">← 가이드 목록</a>
+  <nav class="topnav" aria-label="상단 이동" data-i18n-aria="topnavAria">
+    <a href="../" data-i18n="backHome" data-keep-lang>← 연뮤핫딜</a>
+    <a href="./" data-i18n="backGuide" data-keep-lang>← 가이드 목록</a>
   </nav>
+
+  <div class="lang-bar">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+    </div>
+  </div>
 
   <article>
     <div class="kicker">
-      <span class="tag">좌석</span>
-      <span class="tag t2">오페라글라스</span>
-      <span class="tag t3">시야제한석</span>
+      <span class="tag" data-i18n="tag1">좌석</span>
+      <span class="tag t2" data-i18n="tag2">오페라글라스</span>
+      <span class="tag t3" data-i18n="tag3">시야제한석</span>
     </div>
-    <h1>뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</h1>
-    <p class="lede">무대까지의 거리, 단차, 사이드 시야, 그리고 8배·10배·12배. 숫자보다 먼저 볼 게 있어요.</p>
-    <p class="byline">2026-12-29 · 약 8분 · 연뮤핫딜 가이드</p>
+    <h1 data-i18n="h1">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</h1>
+    <p class="lede" data-i18n="lede">무대까지의 거리, 단차, 사이드 시야, 그리고 8배·10배·12배. 숫자보다 먼저 볼 게 있어요.</p>
+    <p class="byline" data-i18n="byline">2026-12-29 · 약 8분 · 연뮤핫딜 가이드</p>
 
-    <p>좌석 배치도를 처음 열면 번호가 빼곡해 보여요. 어디가 잘 보이는 자리인지 감이 안 오죠. 극장 크기에 따라 볼 포인트가 달라요. 대극장은 어느 층에서 볼지가 먼저 고민이고, 소극장은 앞열이 오히려 불편할 때가 있거든요.</p>
+    <p data-i18n="intro">좌석 배치도를 처음 열면 번호가 빼곡해 보여요. 어디가 잘 보이는 자리인지 감이 안 오죠. 극장 크기에 따라 볼 포인트가 달라요. 대극장은 어느 층에서 볼지가 먼저 고민이고, 소극장은 앞열이 오히려 불편할 때가 있거든요.</p>
 
-    <h2>대극장·중극장·소극장, 어디가 잘 보일까</h2>
-    <p>대극장 1층 앞쪽은 배우 표정이 보여요. 대신 무대를 올려다보게 되어 앞열로 갈수록 목이 아프죠. 무대 가장자리가 잘 안 보여서 배우가 무대 옆이나 높은 곳에 서면 얼굴이 가려지기도 해요. 1층 중간은 전체를 담기 좋고 가격은 높은 편이에요. 얼굴은 오페라글라스로 보면 되고요.</p>
-    <p>2층은 무대 전체를 내려다보는 뷰예요. 1층 뒤쪽보다 잘 보이고 가격은 중간 정도인 경우가 많아요. 3층은 무대가 그림처럼 통째로 들어오죠. 대신 표정은 포기해야 돼요. 난간이 시야를 가리는 자리, 앞사람 머리와 겹치는 자리가 있어서 배치도와 시야제한석 표시를 꼭 봐야 해요.</p>
+    <h2 data-i18n="h2a">대극장·중극장·소극장, 어디가 잘 보일까</h2>
+    <p data-i18n="pT1">대극장 1층 앞쪽은 배우 표정이 보여요. 대신 무대를 올려다보게 되어 앞열로 갈수록 목이 아프죠. 무대 가장자리가 잘 안 보여서 배우가 무대 옆이나 높은 곳에 서면 얼굴이 가려지기도 해요. 1층 중간은 전체를 담기 좋고 가격은 높은 편이에요. 얼굴은 오페라글라스로 보면 되고요.</p>
+    <p data-i18n="pT2">2층은 무대 전체를 내려다보는 뷰예요. 1층 뒤쪽보다 잘 보이고 가격은 중간 정도인 경우가 많아요. 3층은 무대가 그림처럼 통째로 들어오죠. 대신 표정은 포기해야 돼요. 난간이 시야를 가리는 자리, 앞사람 머리와 겹치는 자리가 있어서 배치도와 시야제한석 표시를 꼭 봐야 해요.</p>
 
     <div class="table-wrap">
       <table>
-        <caption>극장 규모별 좌석 감각 (일반적인 기준 · 극장마다 배치가 달라요)</caption>
+        <caption data-i18n="cap1">극장 규모별 좌석 감각 (일반적인 기준 · 극장마다 배치가 달라요)</caption>
         <thead>
-          <tr><th>구분</th><th>무난한 자리</th><th>아쉬운 자리</th><th>메모</th></tr>
+          <tr><th data-i18n="thSize">구분</th><th data-i18n="thSafe">무난한 자리</th><th data-i18n="thLess">아쉬운 자리</th><th data-i18n="thNote">메모</th></tr>
         </thead>
         <tbody>
-          <tr><td>대극장</td><td>1층 중간, 2층 중간</td><td>3층 난간 바로 뒤, 1층 사이드 끝</td><td>표정은 오페라글라스로 채우면 돼요.</td></tr>
-          <tr><td>중극장</td><td>1층 중간</td><td>사이드 1~2열</td><td>표정과 전체를 같이 보기 좋아요.</td></tr>
-          <tr><td>소극장</td><td>중간에서 뒤쪽</td><td>맨 앞열(고개를 들어야 해요)</td><td>배우와 가까운 게 장점이에요.</td></tr>
+          <tr><td data-i18n="r1a">대극장</td><td data-i18n="r1b">1층 중간, 2층 중간</td><td data-i18n="r1c">3층 난간 바로 뒤, 1층 사이드 끝</td><td data-i18n="r1d">표정은 오페라글라스로 채우면 돼요.</td></tr>
+          <tr><td data-i18n="r2a">중극장</td><td data-i18n="r2b">1층 중간</td><td data-i18n="r2c">사이드 1~2열</td><td data-i18n="r2d">표정과 전체를 같이 보기 좋아요.</td></tr>
+          <tr><td data-i18n="r3a">소극장</td><td data-i18n="r3b">중간에서 뒤쪽</td><td data-i18n="r3c">맨 앞열(고개를 들어야 해요)</td><td data-i18n="r3d">배우와 가까운 게 장점이에요.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p>소극장은 무대와 거의 붙어 있어요. 1열은 고개를 들게 되고 발소리, 숨소리까지 들리지만 배우와 눈이 마주치는 재미가 있죠. 전체를 보기 편한 건 중간에서 뒤쪽이에요.</p>
+    <p data-i18n="pT3">소극장은 무대와 거의 붙어 있어요. 1열은 고개를 들게 되고 발소리, 숨소리까지 들리지만 배우와 눈이 마주치는 재미가 있죠. 전체를 보기 편한 건 중간에서 뒤쪽이에요.</p>
 
-    <h2>사이드·단차·시야제한석 체크 포인트</h2>
+    <h2 data-i18n="h2b">사이드·단차·시야제한석 체크 포인트</h2>
     <ul>
-      <li>무대 정면에서 얼마나 꺾였는지. 배치도에서 무대 방향을 기준으로 각도를 봐요. 너무 옆이면 무대 세트 뒤나 커튼이 시야를 가려요.</li>
-      <li>시야제한석은 값이 싸요. 예매처가 '시야제한'이라고 미리 표시하는데, 한쪽 끝만 안 보이는지 절반이 가려지는지 배치도를 보고 판단해야 해요.</li>
-      <li>2층 맨 앞줄은 난간이나 안전 펜스가 화면 아래를 가릴 수 있어요. 난간 바로 뒤 자리는 앞사람이 기대면 시야가 가려지죠.</li>
-      <li>단차는 열마다 조금씩 올라가지만 앞사람 키에 따라 차이가 커요.</li>
-      <li>사이드 1~2열은 스피커 방향 때문에 소리가 한쪽으로 쏠릴 수 있어요.</li>
-      <li>휠체어석과 동반석은 따로 운영되니 공연장 안내를 봐야 해요.</li>
+      <li data-i18n="liC1">무대 정면에서 얼마나 꺾였는지. 배치도에서 무대 방향을 기준으로 각도를 봐요. 너무 옆이면 무대 세트 뒤나 커튼이 시야를 가려요.</li>
+      <li data-i18n="liC2">시야제한석은 값이 싸요. 예매처가 '시야제한'이라고 미리 표시하는데, 한쪽 끝만 안 보이는지 절반이 가려지는지 배치도를 보고 판단해야 해요.</li>
+      <li data-i18n="liC3">2층 맨 앞줄은 난간이나 안전 펜스가 화면 아래를 가릴 수 있어요. 난간 바로 뒤 자리는 앞사람이 기대면 시야가 가려지죠.</li>
+      <li data-i18n="liC4">단차는 열마다 조금씩 올라가지만 앞사람 키에 따라 차이가 커요.</li>
+      <li data-i18n="liC5">사이드 1~2열은 스피커 방향 때문에 소리가 한쪽으로 쏠릴 수 있어요.</li>
+      <li data-i18n="liC6">휠체어석과 동반석은 따로 운영되니 공연장 안내를 봐야 해요.</li>
     </ul>
-    <p>배치도만으로 판단이 안 될 때는 시야 사진을 찾아보게 되는데, 같은 좌석이라도 세트 높이와 연출에 따라 느낌이 달라요. 세트가 높게 올라가는 작품은 1층 앞열에서 무대 위쪽이 잘려 보이고, 배우가 객석 통로로 내려오는 연출이 있으면 사이드가 오히려 가깝게 느껴지죠. 연극은 소극장이 많아 오페라글라스 없이도 표정이 보이고, 뮤지컬 대극장은 2층 이상이면 하나쯤 챙기는 게 좋아요.</p>
+    <p data-i18n="pCheck">배치도만으로 판단이 안 될 때는 시야 사진을 찾아보게 되는데, 같은 좌석이라도 세트 높이와 연출에 따라 느낌이 달라요. 세트가 높게 올라가는 작품은 1층 앞열에서 무대 위쪽이 잘려 보이고, 배우가 객석 통로로 내려오는 연출이 있으면 사이드가 오히려 가깝게 느껴지죠. 연극은 소극장이 많아 오페라글라스 없이도 표정이 보이고, 뮤지컬 대극장은 2층 이상이면 하나쯤 챙기는 게 좋아요.</p>
 
-    <h2>오페라글라스, 8배·10배·12배 뭐가 다를까</h2>
-    <p>배율은 멀리 있는 걸 당기는 정도예요. 10배로 보면 20m 떨어진 무대가 2m 앞처럼 커져요. 계산은 거리를 배율로 나누면 돼요. 무대까지 30m쯤 되는 3층 끝자리라면 8배는 3.8m, 10배는 3m, 12배는 2.5m 거리 감각이 되죠.</p>
-    <p>배율이 높다고 다 좋은 건 아니에요. 8배는 시야가 넓고 손떨림이 덜해서 대극장 2층이나 중극장에 무난해요. 10배는 표정도 보이고 배우 동선도 따라가기 좋아서 가장 많이 쓰는 배율이죠. 12배는 얼굴을 크게 보는 대신 밝기가 어둡고 시야가 좁아요. 배우가 무대 끝으로 가면 놓치기 쉽고, 손떨림도 커지죠. 조명이 어두운 장면에서는 더 답답하고요. 3층 맨 뒤나 사이드에서 표정이 궁금할 때 쓰는 배율이에요.</p>
-    <p>같은 배율이어도 렌즈 구경이 크면 밝아요. 무조건 커야 좋은 건 아니고요. 무거워지고 가격도 올라가거든요. 렌즈 표기 '10×25'는 배율 10배, 구경 25mm라는 뜻이에요. 안경을 쓰면 접안부가 접히는 모델인지 확인하세요. 오래 들고 볼 테니 한 손으로 쥘 수 있는 크기인지도 봐야 하고요.</p>
-    <p>쓰는 방법도 조금 달라요. 팔꿈치를 몸에 붙이거나 앞좌석 팔걸이에 받치면 흔들림이 줄어요. 양손으로 잡고, 배우가 무대 끝으로 움직일 때는 미리 시선을 옮겨 두면 놓치지 않죠. 막이 오르기 전에 몇 번 들어다 보면 눈이 금방 적응해요.</p>
+    <h2 data-i18n="h2c">오페라글라스, 8배·10배·12배 뭐가 다를까</h2>
+    <p data-i18n="pM1">배율은 멀리 있는 걸 당기는 정도예요. 10배로 보면 20m 떨어진 무대가 2m 앞처럼 커져요. 계산은 거리를 배율로 나누면 돼요. 무대까지 30m쯤 되는 3층 끝자리라면 8배는 3.8m, 10배는 3m, 12배는 2.5m 거리 감각이 되죠.</p>
+    <p data-i18n="pM2">배율이 높다고 다 좋은 건 아니에요. 8배는 시야가 넓고 손떨림이 덜해서 대극장 2층이나 중극장에 무난해요. 10배는 표정도 보이고 배우 동선도 따라가기 좋아서 가장 많이 쓰는 배율이죠. 12배는 얼굴을 크게 보는 대신 밝기가 어둡고 시야가 좁아요. 배우가 무대 끝으로 가면 놓치기 쉽고, 손떨림도 커지죠. 조명이 어두운 장면에서는 더 답답하고요. 3층 맨 뒤나 사이드에서 표정이 궁금할 때 쓰는 배율이에요.</p>
+    <p data-i18n="pM3">같은 배율이어도 렌즈 구경이 크면 밝아요. 무조건 커야 좋은 건 아니고요. 무거워지고 가격도 올라가거든요. 렌즈 표기 '10×25'는 배율 10배, 구경 25mm라는 뜻이에요. 안경을 쓰면 접안부가 접히는 모델인지 확인하세요. 오래 들고 볼 테니 한 손으로 쥘 수 있는 크기인지도 봐야 하고요.</p>
+    <p data-i18n="pM4">쓰는 방법도 조금 달라요. 팔꿈치를 몸에 붙이거나 앞좌석 팔걸이에 받치면 흔들림이 줄어요. 양손으로 잡고, 배우가 무대 끝으로 움직일 때는 미리 시선을 옮겨 두면 놓치지 않죠. 막이 오르기 전에 몇 번 들어다 보면 눈이 금방 적응해요.</p>
 
-    <h2>대여할까, 살까</h2>
-    <p>대여는 공연장이나 공연별로 부스가 있어요. 공연에 따라 없을 수도 있으니 공연 안내나 극장 안내에서 찾아보세요. 대여료와 보증금, 반납 시각은 대여처마다 달라요. 대여용은 렌즈에 지문이 묻어 있는 경우가 있어 받으면 안경닦이로 한 번 닦고 쓰세요. 반납 시각을 꼭 기억하세요. 공연이 끝나고 바로 돌려줘야 하는 곳이 많아서 퇴장길에 줄이 길어져요. 렌즈 캡과 케이스, 끈이 같이 오는지 받을 때 확인하면 분실을 줄일 수 있고요.</p>
-    <p>1년에 한두 번 본다면 대여가 낫고, 자주 본다면 하나 사는 게 낫다는 게 제 생각이에요. 대여료를 몇 번씩 내는 대신 한 번 사 두면 어두운 공연장에서 바로 꺼내 쓸 수 있으니까요. 가격대는 모델마다 차이가 커서 대여료와 비교해 계산해 보세요.</p>
-    <p>보관할 때는 렌즈 캡을 끼우고, 렌즈가 직접 닿지 않게 케이스에 넣어요. 습기가 적은 곳에 두고, 온도 차가 심한 곳은 피하세요. 렌즈 캡은 잃어버리기 쉬워서 끈을 달아 두면 편해요.</p>
+    <h2 data-i18n="h2d">대여할까, 살까</h2>
+    <p data-i18n="pR1">대여는 공연장이나 공연별로 부스가 있어요. 공연에 따라 없을 수도 있으니 공연 안내나 극장 안내에서 찾아보세요. 대여료와 보증금, 반납 시각은 대여처마다 달라요. 대여용은 렌즈에 지문이 묻어 있는 경우가 있어 받으면 안경닦이로 한 번 닦고 쓰세요. 반납 시각을 꼭 기억하세요. 공연이 끝나고 바로 돌려줘야 하는 곳이 많아서 퇴장길에 줄이 길어져요. 렌즈 캡과 케이스, 끈이 같이 오는지 받을 때 확인하면 분실을 줄일 수 있고요.</p>
+    <p data-i18n="pR2">1년에 한두 번 본다면 대여가 낫고, 자주 본다면 하나 사는 게 낫다는 게 제 생각이에요. 대여료를 몇 번씩 내는 대신 한 번 사 두면 어두운 공연장에서 바로 꺼내 쓸 수 있으니까요. 가격대는 모델마다 차이가 커서 대여료와 비교해 계산해 보세요.</p>
+    <p data-i18n="pR3">보관할 때는 렌즈 캡을 끼우고, 렌즈가 직접 닿지 않게 케이스에 넣어요. 습기가 적은 곳에 두고, 온도 차가 심한 곳은 피하세요. 렌즈 캡은 잃어버리기 쉬워서 끈을 달아 두면 편해요.</p>
 
-    <h2>좌석 고르는 순서</h2>
+    <h2 data-i18n="h2e">좌석 고르는 순서</h2>
     <ol>
-      <li>좌석 배치도를 열어 무대 방향과 구역, 시야제한석 표시를 봐요.</li>
-      <li>예산 안에서 후보를 1순위부터 3순위까지 찍어요.</li>
-      <li>2층 이상이거나 사이드라면 오페라글라스를 챙길지 정해요.</li>
-      <li>예매 화면의 '시야제한' 안내와 가격 등급을 확인해요.</li>
-      <li>공연 당일 표를 받고, 대여했다면 렌즈를 닦고 들어가요.</li>
+      <li data-i18n="liO1">좌석 배치도를 열어 무대 방향과 구역, 시야제한석 표시를 봐요.</li>
+      <li data-i18n="liO2">예산 안에서 후보를 1순위부터 3순위까지 찍어요.</li>
+      <li data-i18n="liO3">2층 이상이거나 사이드라면 오페라글라스를 챙길지 정해요.</li>
+      <li data-i18n="liO4">예매 화면의 '시야제한' 안내와 가격 등급을 확인해요.</li>
+      <li data-i18n="liO5">공연 당일 표를 받고, 대여했다면 렌즈를 닦고 들어가요.</li>
     </ol>
 
-    <div class="callout warn"><b>비싼 자리가 잘 보이는 건 맞아요.</b> 그렇다고 좋은 공연이 되는 건 아니죠. 3층에서도 오페라글라스 하나면 충분히 만족스럽고, 소극장 앞열은 그것만의 재미가 있어요. 배치도만 꼼꼼히 보면 실패할 확률이 확 줄어요.</div>
+    <div class="callout warn" data-i18n-html="calloutWarn"><b>비싼 자리가 잘 보이는 건 맞아요.</b> 그렇다고 좋은 공연이 되는 건 아니죠. 3층에서도 오페라글라스 하나면 충분히 만족스럽고, 소극장 앞열은 그것만의 재미가 있어요. 배치도만 꼼꼼히 보면 실패할 확률이 확 줄어요.</div>
   </article>
 
-  <section class="readnext" aria-label="이어 읽기">
-    <h2>이어 읽기</h2>
+  <section class="readnext" aria-label="이어 읽기" data-i18n-aria="nextAria">
+    <h2 data-i18n="nextHeading">이어 읽기</h2>
     <div class="next-list">
-      <a class="next-card" href="ticketing-cancel-tickets.html">
-        <div class="n-label">티켓팅</div>
-        <div class="n-title">예매처별 티켓팅·취소표 잡는 현실 루틴</div>
-        <p class="n-sub">취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전 세팅.</p>
+      <a class="next-card" href="ticketing-cancel-tickets.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc1Label">티켓팅</div>
+        <div class="n-title" data-i18n="nc1Title">예매처별 티켓팅·취소표 잡는 현실 루틴</div>
+        <p class="n-sub" data-i18n="nc1Sub">취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전 세팅.</p>
       </a>
-      <a class="next-card" href="lottery-rush-surprise-discount.html">
-        <div class="n-label">할인 방식</div>
-        <div class="n-title">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</div>
-        <p class="n-sub">네 가지 방식을 표로 비교하고, 조건을 못 맞췄을 때 생기는 일을 정리했어요.</p>
+      <a class="next-card" href="lottery-rush-surprise-discount.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc2Label">할인 방식</div>
+        <div class="n-title" data-i18n="nc2Title">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</div>
+        <p class="n-sub" data-i18n="nc2Sub">네 가지 방식을 표로 비교하고, 조건을 못 맞췄을 때 생기는 일을 정리했어요.</p>
       </a>
     </div>
   </section>
 
   <footer>
-    <nav class="foot-links" aria-label="안내 페이지">
-      <a href="../about.html">소개</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../contact.html">문의</a>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="../about.html" data-i18n="footAbout" data-keep-lang>소개</a>
+      <a href="../privacy.html" data-i18n="footPrivacy" data-keep-lang>개인정보처리방침</a>
+      <a href="../contact.html" data-i18n="footContact" data-keep-lang>문의</a>
     </nav>
-    <div>연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
+    <div data-i18n="footInfo">연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
   </footer>
 </div>
+<script>
+(function () {
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+  var I18N = {
+    en: {
+      _title: "How to pick seats for musicals and plays & a realistic guide to opera-glass magnification · YM Hotdeal",
+      langAria: "Language",
+      topnavAria: "Top navigation",
+      backHome: "← YM Hotdeal",
+      backGuide: "← Guide list",
+      tag1: "Seats",
+      tag2: "Opera glasses",
+      tag3: "Restricted view",
+      h1: "How to pick seats for musicals and plays & a realistic guide to opera-glass magnification",
+      lede: "Distance to the stage, step height, side sightlines — and 8×, 10×, 12×. There are things to check before the numbers.",
+      byline: "2026-12-29 · 8 min read · YM Hotdeal Guide",
+      intro: "The first time you open a seating chart, it’s packed with numbers. You can’t tell where the good seats are. What to look for changes with the size of the theatre. In a large theatre, the first question is which floor to see from; in a small one, the front row can actually be uncomfortable.",
+      h2a: "Large, mid-size and small theatres: where do you see best?",
+      pT1: "The front of the first floor in a large theatre lets you see actors’ expressions. But you look up at the stage, so the closer to the front, the more your neck hurts. The stage edges are hard to see, and when an actor stands at the side or high up, their face can be blocked. The middle of the first floor takes in the whole show and is on the pricier side. For faces, use opera glasses.",
+      pT2: "The second floor looks down over the whole stage. It’s often a better view than the back of the first floor, at a mid-range price. From the third floor the stage comes in whole like a picture — but you give up expressions. Some seats are blocked by railings or line up with the head of the person in front, so always check the seating chart and the restricted-view markings.",
+      cap1: "How seats feel by theatre size (general guide · layouts differ by theatre)",
+      thSize: "Theatre size",
+      thSafe: "Safe picks",
+      thLess: "Less ideal seats",
+      thNote: "Note",
+      r1a: "Large theatre",
+      r1b: "Middle of 1st floor, middle of 2nd floor",
+      r1c: "Right behind a 3rd-floor railing, far side of 1st floor",
+      r1d: "Fill in the expressions with opera glasses.",
+      r2a: "Mid-size theatre",
+      r2b: "Middle of 1st floor",
+      r2c: "Side rows 1–2",
+      r2d: "Good for seeing expressions and the whole stage together.",
+      r3a: "Small theatre",
+      r3b: "Middle to back",
+      r3c: "Front row (you’ll have to look up)",
+      r3d: "The advantage is being close to the actors.",
+      pT3: "A small theatre is almost attached to the stage. The first row makes you look up, and you can hear footsteps and breathing, but there’s the fun of catching an actor’s eye. For comfortably seeing the whole thing, middle to back is best.",
+      h2b: "Checkpoints for side seats, steps and restricted-view seats",
+      liC1: "How far it angles from the centre of the stage. Look at the angle relative to the stage in the seating chart. Too far to the side and the set or the curtain blocks your view.",
+      liC2: "Restricted-view seats are cheap. The ticket site marks them “restricted view” in advance, but you have to judge from the chart whether just one edge is cut off or half is blocked.",
+      liC3: "On the front row of the second floor, a railing or safety fence can block the bottom of the view. Just behind a railing, if the person in front leans forward, your view is blocked.",
+      liC4: "The floor rises a little each row, but how much difference it makes depends a lot on the height of the person in front.",
+      liC5: "In side rows 1–2, sound can lean to one side because of the speaker direction.",
+      liC6: "Wheelchair and companion seats are handled separately, so check the venue’s guide.",
+      pCheck: "When the chart isn’t enough, you start searching for sightline photos — but the same seat feels different depending on set height and staging. Shows with tall sets cut off the top of the stage from the front row of the first floor, and if actors come down the aisle, the side can feel closer instead. Plays are often in small theatres where you can see expressions without opera glasses; for musicals in large theatres, on the second floor or higher, it’s worth having a pair.",
+      h2c: "Opera glasses: what’s the difference between 8×, 10× and 12×?",
+      pM1: "Magnification is how much it pulls distant things closer. At 10×, a stage 20 m away looks as big as if it were 2 m in front of you. The math is distance divided by magnification. From the far end of the third floor about 30 m from the stage, 8× gives a sense of 3.8 m, 10× 3 m, and 12× 2.5 m.",
+      pM2: "Higher magnification isn’t automatically better. 8× has a wide field of view and shows hand shake less, so it’s a safe choice on the second floor of a large theatre or in a mid-size one. 10× lets you see expressions and follow actors’ movement, which is why it’s the most common. 12× shows faces big, but it’s darker and the field of view is narrow. If an actor moves to the edge of the stage it’s easy to lose them, and hand shake is amplified. In dimly lit scenes it feels even more cramped. It’s the magnification for when you’re curious about expressions from the back of the third floor or the side.",
+      pM3: "At the same magnification, a larger lens diameter means a brighter image. Bigger isn’t always better — it gets heavier and pricier. A lens marking like “10×25” means 10× magnification and a 25 mm lens. If you wear glasses, check whether the eyecups fold down. You’ll be holding them for a long time, so check that they fit in one hand too.",
+      pM4: "How you use them matters a little too. Tuck your elbows against your body or rest them on the armrest in front to cut the shake. Hold them with both hands, and when an actor moves to the edge of the stage, shift your gaze ahead of them so you don’t lose them. Look through them a few times before the curtain rises and your eyes adapt quickly.",
+      h2d: "Rent or buy?",
+      pR1: "Rentals are at booths in the venue or per show. They may not exist for your show, so look in the show or venue guide. Rental fees, deposits and return times vary by provider. Rental lenses can have fingerprints, so wipe them once with a lens cloth when you get them. Remember the return time. Many places want them back right after the show, so the exit line gets long. Checking at pickup whether the lens caps, case and strap are included cuts down on losses.",
+      pR2: "My take: if you go once or twice a year, renting is better; if you go often, buying one is better. Instead of paying the rental fee again and again, buy once and you can pull it out straight away in a dark theatre. Prices vary a lot by model, so compare against the rental fee.",
+      pR3: "To store them, put the lens caps on and place them in the case so the lenses don’t touch anything directly. Keep them somewhere dry and avoid places with big temperature swings. Lens caps are easy to lose, so attaching a strap helps.",
+      h2e: "The order for choosing seats",
+      liO1: "Open the seating chart and check the stage direction, sections and restricted-view markings.",
+      liO2: "Mark candidates within your budget from 1st to 3rd choice.",
+      liO3: "If you’re on the second floor or higher, or on the side, decide whether to bring opera glasses.",
+      liO4: "Check the “restricted view” notice and price grade on the booking screen.",
+      liO5: "Pick up your ticket on the day, and if you rented, wipe the lenses before you go in.",
+      calloutWarn: "<b>It’s true that pricier seats see better.</b> That doesn’t make the show better, though. Even on the third floor, one pair of opera glasses is enough to be satisfied, and the front row of a small theatre has its own fun. Just reading the seating chart carefully cuts the chance of a bad seat way down.",
+      nextAria: "Read next",
+      nextHeading: "Read next",
+      nc1Label: "Ticketing",
+      nc1Title: "A realistic ticketing & canceled-seat routine for each ticket site",
+      nc1Sub: "Cancellation-fee brackets, cancellation cut-off times, when canceled seats open up, and pre-booking setup.",
+      nc2Label: "Discount types",
+      nc2Title: "Lottery, on-site discount, surprise discount and time sale: how they differ and how to play them",
+      nc2Sub: "We compare the four ways in a table and cover what happens when you miss the conditions.",
+      footAria: "Site pages",
+      footAbout: "About",
+      footPrivacy: "Privacy Policy",
+      footContact: "Contact",
+      footInfo: "YM Hotdeal · Musical & theatre ticket opens and discounts · Info as of 2026-12-29"
+    },
+    zh: {
+      _title: "音乐剧·话剧选座指南 & 观剧望远镜倍数实用指南 · YM 演出特惠",
+      langAria: "选择语言",
+      topnavAria: "顶部导航",
+      backHome: "← YM 演出特惠",
+      backGuide: "← 指南列表",
+      tag1: "座位",
+      tag2: "观剧望远镜",
+      tag3: "视线遮挡席",
+      h1: "音乐剧·话剧选座指南 & 观剧望远镜倍数实用指南",
+      lede: "到舞台的距离、台阶高差、侧面视线，还有8倍·10倍·12倍。有些东西得先于数字去看。",
+      byline: "2026-12-29 · 约 8 分钟 · YM 演出特惠指南",
+      intro: "第一次打开座位图，满眼都是编号，看不出哪里视野好。剧场大小不同，要看的地方也不同。大剧场先纠结坐哪层，小剧场反而可能前排更不舒服。",
+      h2a: "大剧场·中剧场·小剧场，哪里视野好？",
+      pT1: "大剧场1层前排能看到演员的表情。但得仰视舞台，越靠前脖子越酸。舞台边缘看不太清，演员站到台侧或高处时脸也会被挡住。1层中间适合看全景，价格偏高。脸用观剧望远镜看就好。",
+      pT2: "2层是俯瞰整个舞台的视角。通常比1层后排看得好，价格也中等。3层则能把舞台像画一样完整纳入视野，但表情就得放弃了。有些座位会被栏杆挡住，或者和前面人的头重叠，所以一定要看座位图和视线遮挡席标记。",
+      cap1: "各剧场规模的座位感受（一般标准 · 各剧场布局不同）",
+      thSize: "分类",
+      thSafe: "稳妥座位",
+      thLess: "欠佳座位",
+      thNote: "备注",
+      r1a: "大剧场",
+      r1b: "1层中间、2层中间",
+      r1c: "3层栏杆正后方、1层侧边尽头",
+      r1d: "表情用观剧望远镜补上就行。",
+      r2a: "中剧场",
+      r2b: "1层中间",
+      r2c: "侧边1~2排",
+      r2d: "适合同时看表情和全景。",
+      r3a: "小剧场",
+      r3b: "中间到后排",
+      r3c: "最前排（得抬头看）",
+      r3d: "离演员近是优点。",
+      pT3: "小剧场几乎贴着舞台。1排得抬头，连脚步声、呼吸声都听得见，但和演员对视的乐趣很有味道。看全景最舒服的是中间到后排。",
+      h2b: "侧座·台阶·视线遮挡席检查要点",
+      liC1: "偏离舞台正面多少。在座位图上以舞台方向为基准看角度。太靠边的话，舞台布景后面或幕布会挡住视线。",
+      liC2: "视线遮挡席便宜。票务平台会提前标“视线受限”，但只有一角看不到、还是被挡了一半，得看座位图判断。",
+      liC3: "2层最前排的栏杆或安全护栏可能挡住画面下方。栏杆正后方的座位，前面的人一靠上去视线就被挡。",
+      liC4: "台阶每排会稍微升高，但前面人的身高影响很大。",
+      liC5: "侧边1~2排因为音响方向，声音可能偏向一侧。",
+      liC6: "轮椅席和陪同席单独运营，要看剧场说明。",
+      pCheck: "光看座位图判断不了时，会去搜视野照片，但同一个座位也会因布景高度和导演手法而感觉不同。布景高的作品，从1层前排看舞台上沿会被切掉；有演员走到观众席过道的调度时，侧边反而觉得更近。话剧多在小剧场，不用望远镜也能看到表情；音乐剧大剧场的话，2层以上最好备一个。",
+      h2c: "观剧望远镜，8倍·10倍·12倍有什么区别？",
+      pM1: "倍数就是把远处拉近的程度。用10倍看，20米外的舞台会像在2米前一样放大。计算就是用距离除以倍数。如果离舞台约30米的3层最边座，8倍是3.8米、10倍是3米、12倍是2.5米的距离感。",
+      pM2: "倍数不是越高越好。8倍视野宽、手抖影响小，在大剧场2层或中剧场比较稳妥。10倍既能看到表情，也方便跟随演员走位，是最常用的倍数。12倍能把脸看大，但亮度偏暗、视野窄。演员走到舞台边缘容易跟丢，手抖也更明显。灯光暗的场面会更憋闷。这是在3层最后排或侧边想看清表情时用的倍数。",
+      pM3: "同样倍数下，镜头口径越大越亮。也不是越大越好，会变重、价格也更高。镜头标注“10×25”意思是10倍、口径25mm。戴眼镜的话，确认眼罩能不能翻折。要拿很久，也看看是不是单手能握住的尺寸。",
+      pM4: "用法也略有不同。把胳膊肘贴住身体或撑在前排扶手上，晃动会小一些。两手拿稳，演员往舞台边移动时提前把视线移过去就不会跟丢。开演前先看几次，眼睛很快就会适应。",
+      h2d: "租还是买",
+      pR1: "租赁在剧场或按演出设摊位。有的演出可能没有，在演出说明或剧场说明里找找看。租金、押金、归还时间各处不同。租用的镜片可能沾有指纹，拿到后先用眼镜布擦一下。一定要记住归还时间。很多地方演出结束马上就要还，出场路上队伍很长。领取时确认镜盖、盒子和挂绳是否齐全，能减少丢失。",
+      pR2: "我的想法是，一年看一两次租更好，常看就买一个更好。与其一次次付租金，不如买一个，在昏暗的剧场里随时能拿出来用。价格因型号差很多，和租金比较着算一下。",
+      pR3: "保管时盖上镜盖，放进盒子里、别让镜片直接摩擦到。放在干燥的地方，避开温差大的地方。镜盖容易丢，系上挂绳会方便些。",
+      h2e: "选座顺序",
+      liO1: "打开座位图，看舞台方向、区域、视线遮挡席标记。",
+      liO2: "在预算内标出第1到第3候选。",
+      liO3: "2层以上或侧边的话，决定要不要带观剧望远镜。",
+      liO4: "确认预订页面的“视线受限”说明和价格等级。",
+      liO5: "演出当天取票，如果租了就先擦好镜片再进场。",
+      calloutWarn: "<b>贵的座位视野确实好。</b>但这并不代表演出就更好。就算在3层，有一个观剧望远镜也足够满意；小剧场前排有它独有的乐趣。只要把座位图看仔细，踩雷的概率就会大大降低。",
+      nextAria: "继续阅读",
+      nextHeading: "继续阅读",
+      nc1Label: "抢票",
+      nc1Title: "各票务平台抢票与捡漏退票的实用流程",
+      nc1Sub: "退票手续费档位和退票截止时间、退票放出的时机、订票前的设置。",
+      nc2Label: "折扣方式",
+      nc2Title: "抽签、现场优惠、惊喜折扣、限时特价：有什么区别，该怎么抢",
+      nc2Sub: "用表格对比四种方式，并整理条件没满足时会发生什么。",
+      footAria: "站内页面",
+      footAbout: "关于",
+      footPrivacy: "隐私政策",
+      footContact: "联系我们",
+      footInfo: "YM 演出特惠 · 音乐剧·话剧开票与优惠汇总 · 信息基准 2026-12-29"
+    },
+    ja: {
+      _title: "ミュージカル・演劇の座席の選び方＆オペラグラスの倍率リアルガイド · YM ホットディール",
+      langAria: "言語選択",
+      topnavAria: "ページ上部へ",
+      backHome: "← YM ホットディール",
+      backGuide: "← ガイド一覧",
+      tag1: "座席",
+      tag2: "オペラグラス",
+      tag3: "見切れ席",
+      h1: "ミュージカル・演劇の座席の選び方＆オペラグラスの倍率リアルガイド",
+      lede: "舞台までの距離、段差、サイドの見え方、そして8倍・10倍・12倍。数字より先に見るものがあります。",
+      byline: "2026-12-29 · 約8分 · YM ホットディール ガイド",
+      intro: "座席図を初めて開くと、番号がびっしり並んで見えます。どこが見やすい席なのか見当がつきません。劇場の大きさによって見るべきポイントが変わります。大劇場はどの階で観るかがまず悩みどころで、小劇場は前列の方がかえって不便なことがあります。",
+      h2a: "大劇場・中劇場・小劇場、どこが見やすい？",
+      pT1: "大劇場の1階前方は俳優の表情が見えます。ただし舞台を見上げる形になるので、前列に近いほど首が痛くなります。舞台の端が見えにくく、俳優が舞台脇や高い場所に立つと顔が隠れることもあります。1階中央は全体を収めるのに良く、値段は高めです。顔はオペラグラスで見ればよいのです。",
+      pT2: "2階は舞台全体を見下ろす眺めです。1階後方より見やすく、値段は中くらいの場合が多いです。3階は舞台が絵のように丸ごと入ってきます。代わりに表情は諦めることになります。手すりが視界を遮る席や、前の人の頭と重なる席があるので、座席図と見切れ席の表示を必ず確認しましょう。",
+      cap1: "劇場規模別の座席感覚（一般的な基準・劇場ごとに配置は異なる）",
+      thSize: "区分",
+      thSafe: "無難な席",
+      thLess: "惜しい席",
+      thNote: "メモ",
+      r1a: "大劇場",
+      r1b: "1階中央、2階中央",
+      r1c: "3階手すりのすぐ後ろ、1階サイドの端",
+      r1d: "表情はオペラグラスで補えば十分です。",
+      r2a: "中劇場",
+      r2b: "1階中央",
+      r2c: "サイド1〜2列",
+      r2d: "表情と全体を一緒に見やすいです。",
+      r3a: "小劇場",
+      r3b: "中央から後方",
+      r3c: "最前列（顔を上げる必要があります）",
+      r3d: "俳優との近さが長所です。",
+      pT3: "小劇場は舞台とほぼくっついています。1列目は顔を上げることになり、足音や息遣いまで聞こえますが、俳優と目が合う楽しみがあります。全体を見やすいのは中央から後方です。",
+      h2b: "サイド・段差・見切れ席のチェックポイント",
+      liC1: "舞台正面からどれだけ曲がっているか。座席図で舞台の方向を基準に角度を見ます。横すぎると、舞台セットの裏や幕が視界を遮ります。",
+      liC2: "見切れ席は安いです。予約サイトが「視界制限」とあらかじめ表示しますが、片端だけ見えないのか半分が隠れるのかは、座席図を見て判断する必要があります。",
+      liC3: "2階の最前列は、手すりや安全柵が画面の下を隠すことがあります。手すりのすぐ後ろの席は、前の人が寄りかかると視界が遮られます。",
+      liC4: "段差は列ごとに少しずつ上がりますが、前の人の身長によって差が大きく出ます。",
+      liC5: "サイド1〜2列はスピーカーの向きのせいで、音が片側に寄ることがあります。",
+      liC6: "車いす席と同伴席は別枠で運用されるので、劇場の案内を見る必要があります。",
+      pCheck: "座席図だけでは判断できないとき、視界の写真を探すことになりますが、同じ席でもセットの高さや演出によって印象が変わります。セットが高く上がる作品は、1階前列だと舞台の上部が切れて見え、俳優が客席の通路に降りてくる演出があれば、サイドの方がかえって近く感じられます。演劇は小劇場が多いのでオペラグラスなしでも表情が見え、ミュージカルの大劇場なら2階以上では1つ持っておくとよいでしょう。",
+      h2c: "オペラグラス、8倍・10倍・12倍は何が違う？",
+      pM1: "倍率は遠くのものを引き寄せる度合いです。10倍で見ると、20m離れた舞台が2m先のように大きく見えます。計算は距離を倍率で割ればよいのです。舞台まで30mほどある3階の端の席なら、8倍は3.8m、10倍は3m、12倍は2.5mの距離感になります。",
+      pM2: "倍率が高いからといって良いわけではありません。8倍は視界が広く手ブレが少ないので、大劇場の2階や中劇場では無難です。10倍は表情も見えて俳優の動きも追いやすい、最もよく使われる倍率です。12倍は顔を大きく見られる代わりに暗く、視界が狭いです。俳優が舞台の端に行くと見失いやすく、手ブレも大きくなります。照明が暗い場面ではさらに窮屈です。3階の最後列やサイドで表情が気になるときに使う倍率です。",
+      pM3: "同じ倍率でもレンズの口径が大きいほど明るくなります。大きければいいというものでもなく、重くなり値段も上がります。レンズ表示の「10×25」は倍率10倍、口径25mmという意味です。メガネをかけるなら、接眼部が折りたためるモデルか確認しましょう。長く持って見るので、片手で握れる大きさかも見るべきです。",
+      pM4: "使い方も少し違います。ひじを体に付けるか、前の席の肘掛けに載せると揺れが減ります。両手で持ち、俳優が舞台の端へ動くときは先に視線を移しておくと見失いません。幕が上がる前に何度か覗いておくと、目がすぐ慣れます。",
+      h2d: "レンタルするか、買うか",
+      pR1: "レンタルは劇場や公演ごとにブースがあります。公演によっては無いこともあるので、公演案内や劇場案内で探してみてください。レンタル料と保証金、返却時刻は貸出先ごとに違います。レンタル品はレンズに指紋が付いていることがあるので、受け取ったらメガネ拭きで一度拭いてから使いましょう。返却時刻は必ず覚えておくこと。公演終了後すぐ返すところが多く、退場時に列が長くなります。レンズキャップとケース、ストラップが付いてくるか受け取り時に確認すると、紛失を減らせます。",
+      pR2: "年1〜2回ならレンタル、よく行くなら1つ買った方がいいというのが私の考えです。レンタル料を何度も払う代わりに一度買っておけば、暗い劇場ですぐ取り出して使えます。価格帯はモデルによって差が大きいので、レンタル料と比べて計算してみてください。",
+      pR3: "保管するときはレンズキャップを付け、レンズが直接当たらないようにケースに入れます。湿気の少ない場所に置き、温度差が大きい場所は避けましょう。レンズキャップはなくしやすいので、紐を付けておくと便利です。",
+      h2e: "座席を選ぶ順番",
+      liO1: "座席図を開いて、舞台の方向とエリア、見切れ席の表示を見ます。",
+      liO2: "予算内で候補を第1希望から第3希望まで挙げます。",
+      liO3: "2階以上かサイドなら、オペラグラスを持つか決めます。",
+      liO4: "予約画面の「視界制限」の案内と価格等級を確認します。",
+      liO5: "公演当日にチケットを受け取り、レンタルしたならレンズを拭いてから入場します。",
+      calloutWarn: "<b>高い席ほど見やすいのは確かです。</b>だからといって良い公演になるわけではありません。3階でもオペラグラスが1つあれば十分満足できますし、小劇場の前列にはそれならではの楽しさがあります。座席図を丁寧に見るだけで、失敗する確率はぐっと下がります。",
+      nextAria: "続けて読む",
+      nextHeading: "続けて読む",
+      nc1Label: "チケッティング",
+      nc1Title: "予約サイト別 チケッティング・キャンセル席を狙う現実的なルーティン",
+      nc1Sub: "キャンセル手数料の区間と締切時刻、キャンセル席が出るタイミング、予約前の設定。",
+      nc2Label: "割引方式",
+      nc2Title: "抽選・当日会場割引・サプライズ割引・タイムセール、何が違ってどう狙うか",
+      nc2Sub: "4つの方式を表で比べ、条件を満たせなかったときに何が起きるかをまとめました。",
+      footAria: "案内ページ",
+      footAbout: "紹介",
+      footPrivacy: "プライバシーポリシー",
+      footContact: "お問い合わせ",
+      footInfo: "YM ホットディール · ミュージカル・演劇のチケット発売・割引まとめ · 情報基準 2026-12-29"
+    }
+  };
+  var LANG = 'ko';
+  var origTitle = document.title;
+  var origs = [];
+  function snap() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { origs.push({ el: el, kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { origs.push({ el: el, kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { origs.push({ el: el, kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') }); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) { a.dataset.baseHref = a.getAttribute('href'); });
+  }
+  function tr(key) {
+    var d = I18N[LANG];
+    return (d && d[key] !== undefined) ? d[key] : null;
+  }
+  function applyLanguage(lang, persist) {
+    LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+    document.documentElement.lang = HTML_LANG[LANG];
+    document.title = LANG === 'ko' ? origTitle : (tr('_title') || origTitle);
+    origs.forEach(function (o) {
+      var val = LANG === 'ko' ? null : tr(o.key);
+      if (o.kind === 'text') o.el.textContent = val !== null ? val : o.v;
+      else if (o.kind === 'html') o.el.innerHTML = val !== null ? val : o.v;
+      else if (o.kind === 'aria') o.el.setAttribute('aria-label', val !== null ? val : o.v);
+    });
+    document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === LANG;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.dataset.baseHref || a.getAttribute('href');
+      var hi = base.indexOf('#');
+      var hash = hi !== -1 ? base.slice(hi) : '';
+      var path = hi !== -1 ? base.slice(0, hi) : base;
+      var sep = path.indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', path + sep + 'lang=' + LANG + hash);
+    });
+    if (persist) {
+      try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+      try {
+        if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', LANG);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+  }
+  function detectLang() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem('cd_lang');
+      if (s && LANGS.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return 'ko';
+  }
+  snap();
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang'), true); });
+  });
+  (function bootLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  })();
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

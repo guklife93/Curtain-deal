@@ -77,63 +77,277 @@ a { color: inherit; }
 footer { margin-top: 20px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
 .foot-links a { text-decoration: none; }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.head .lang-switch { margin-top: 12px; }
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag { font-size: 13px; line-height: 1; }
+.lang-btn.active { background: var(--key); color: var(--on-key); }
+.lang-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="topnav" aria-label="상단 이동">
-    <a href="../">← 연뮤핫딜</a>
+  <nav class="topnav" aria-label="상단 이동" data-i18n-aria="topnavAria">
+    <a href="../" data-i18n="backHome" data-keep-lang>← 연뮤핫딜</a>
   </nav>
 
   <header class="head">
-    <h1>가이드</h1>
-    <p>티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 이야기 세 편이에요. 현장에서 겪은 실수와 공식 안내 기준으로 정리했어요.</p>
+    <h1 data-i18n="pageHeading">가이드</h1>
+    <p data-i18n="pageLede">티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 이야기 세 편이에요. 현장에서 겪은 실수와 공식 안내 기준으로 정리했어요.</p>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+    </div>
   </header>
 
   <main class="cards">
-    <a class="gcard" href="ticketing-cancel-tickets.html">
+    <a class="gcard" href="ticketing-cancel-tickets.html" data-keep-lang>
       <div class="gtags">
-        <span class="tag">티켓팅</span>
-        <span class="tag t2">취소표</span>
-        <span class="tag t3">취소수수료</span>
+        <span class="tag" data-i18n="tagTicketing">티켓팅</span>
+        <span class="tag t2" data-i18n="tagCancelSeats">취소표</span>
+        <span class="tag t3" data-i18n="tagCancelFee">취소수수료</span>
       </div>
-      <h2>예매처별 티켓팅·취소표 잡는 현실 루틴</h2>
-      <p>NOL 티켓·티켓링크·YES24·멜론티켓의 취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전날 세팅까지.</p>
-      <div class="gmeta"><span>2026-12-29</span><span>약 7분</span></div>
+      <h2 data-i18n="c1Title">예매처별 티켓팅·취소표 잡는 현실 루틴</h2>
+      <p data-i18n="c1Sub">NOL 티켓·티켓링크·YES24·멜론티켓의 취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전날 세팅까지.</p>
+      <div class="gmeta"><span>2026-12-29</span><span data-i18n="read7">약 7분</span></div>
     </a>
 
-    <a class="gcard" href="lottery-rush-surprise-discount.html">
+    <a class="gcard" href="lottery-rush-surprise-discount.html" data-keep-lang>
       <div class="gtags">
-        <span class="tag">로터리</span>
-        <span class="tag t2">현장할인</span>
-        <span class="tag t3">타임특가</span>
+        <span class="tag" data-i18n="tagLottery">로터리</span>
+        <span class="tag t2" data-i18n="tagOnsite">현장할인</span>
+        <span class="tag t3" data-i18n="tagTimesale">타임특가</span>
       </div>
-      <h2>로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</h2>
-      <p>네 가지 방식을 표로 비교하고, 당첨 후 환불 불가 같은 함정과 할인율 숫자에 속지 않는 기준, 실패 줄이는 루틴을 정리했어요.</p>
-      <div class="gmeta"><span>2026-12-29</span><span>약 8분</span></div>
+      <h2 data-i18n="c2Title">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</h2>
+      <p data-i18n="c2Sub">네 가지 방식을 표로 비교하고, 당첨 후 환불 불가 같은 함정과 할인율 숫자에 속지 않는 기준, 실패 줄이는 루틴을 정리했어요.</p>
+      <div class="gmeta"><span>2026-12-29</span><span data-i18n="read8a">약 8분</span></div>
     </a>
 
-    <a class="gcard" href="opera-glass-seat-guide.html">
+    <a class="gcard" href="opera-glass-seat-guide.html" data-keep-lang>
       <div class="gtags">
-        <span class="tag">좌석</span>
-        <span class="tag t2">오페라글라스</span>
-        <span class="tag t3">시야제한석</span>
+        <span class="tag" data-i18n="tagSeat">좌석</span>
+        <span class="tag t2" data-i18n="tagOpera">오페라글라스</span>
+        <span class="tag t3" data-i18n="tagRestricted">시야제한석</span>
       </div>
-      <h2>뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</h2>
-      <p>대극장 1~3층과 중극장·소극장 거리감, 사이드·단차·시야제한석 체크 포인트, 8배·10배·12배 차이와 대여·구매 기준.</p>
-      <div class="gmeta"><span>2026-12-29</span><span>약 8분</span></div>
+      <h2 data-i18n="c3Title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</h2>
+      <p data-i18n="c3Sub">대극장 1~3층과 중극장·소극장 거리감, 사이드·단차·시야제한석 체크 포인트, 8배·10배·12배 차이와 대여·구매 기준.</p>
+      <div class="gmeta"><span>2026-12-29</span><span data-i18n="read8b">약 8분</span></div>
     </a>
   </main>
 
   <footer>
-    <nav class="foot-links" aria-label="안내 페이지">
-      <a href="../about.html">소개</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../contact.html">문의</a>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="../about.html" data-i18n="footAbout" data-keep-lang>소개</a>
+      <a href="../privacy.html" data-i18n="footPrivacy" data-keep-lang>개인정보처리방침</a>
+      <a href="../contact.html" data-i18n="footContact" data-keep-lang>문의</a>
     </nav>
-    <div>연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
+    <div data-i18n="footInfo">연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-29</div>
   </footer>
 </div>
+<script>
+(function () {
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+  var I18N = {
+    en: {
+      _title: 'Guide · YM Hotdeal',
+      langAria: 'Language',
+      topnavAria: 'Top navigation',
+      backHome: '← YM Hotdeal',
+      pageHeading: 'Guide',
+      pageLede: 'Three short reads to clear up the confusion before you book tickets. Drawn from mistakes made at the venue and what the official notices actually say.',
+      tagTicketing: 'Ticketing',
+      tagCancelSeats: 'Canceled seats',
+      tagCancelFee: 'Cancellation fees',
+      c1Title: 'A practical ticketing & canceled-seat routine for each ticket site',
+      c1Sub: 'Cancellation-fee brackets, cancellation cut-off times, when canceled seats open up, and the setup to finish the day before — for NOL Ticket, Ticketlink, YES24 Ticket and Melon Ticket.',
+      read7: '7 min read',
+      tagLottery: 'Lottery',
+      tagOnsite: 'On-site discount',
+      tagTimesale: 'Time sale',
+      c2Title: 'Lottery, on-site discount, surprise discount and time sale: how they differ and how to play them',
+      c2Sub: 'We compare the four in a table, cover traps like “no refunds after winning”, how not to be fooled by the discount number, and a routine that cuts down on misses.',
+      read8a: '8 min read',
+      tagSeat: 'Seats',
+      tagOpera: 'Opera glasses',
+      tagRestricted: 'Restricted view',
+      c3Title: 'How to pick seats for musicals and plays & a realistic guide to opera-glass magnification',
+      c3Sub: 'How far 1st–3rd floors in large theatres and mid/small theatres feel, what to check about side seats, steps and restricted views, the difference between 8×, 10× and 12×, and when to rent or buy.',
+      read8b: '8 min read',
+      footAria: 'Site pages',
+      footAbout: 'About',
+      footPrivacy: 'Privacy Policy',
+      footContact: 'Contact',
+      footInfo: 'YM Hotdeal · Musical & theatre ticket opens and discounts · Info as of 2026-12-29'
+    },
+    zh: {
+      _title: '指南 · YM 演出特惠',
+      langAria: '选择语言',
+      topnavAria: '顶部导航',
+      backHome: '← YM 演出特惠',
+      pageHeading: '指南',
+      pageLede: '购票前读一遍就能少踩坑的三篇文章。根据现场踩过的坑和官方公告整理而成。',
+      tagTicketing: '抢票',
+      tagCancelSeats: '退票捡漏',
+      tagCancelFee: '退票手续费',
+      c1Title: '各票务平台抢票与捡漏退票的实用流程',
+      c1Sub: 'NOL Ticket、Ticketlink、YES24、Melon Ticket 的退票手续费区间和截止时间、退票放出的时机，以及购票前一天要完成的准备。',
+      read7: '约 7 分钟',
+      tagLottery: '抽签',
+      tagOnsite: '现场优惠',
+      tagTimesale: '限时特价',
+      c2Title: '抽签、现场优惠、惊喜折扣、限时特价：有什么区别，该怎么抢',
+      c2Sub: '用表格对比四种方式，整理中签后不可退款的陷阱、不被折扣数字迷惑的判断标准，以及减少失败的套路。',
+      read8a: '约 8 分钟',
+      tagSeat: '座位',
+      tagOpera: '观剧望远镜',
+      tagRestricted: '视线遮挡席',
+      c3Title: '音乐剧·话剧选座指南 & 观剧望远镜倍数实用指南',
+      c3Sub: '大剧场1~3层与中剧场·小剧场的距离感，侧座·台阶·视线遮挡席的检查要点，8倍·10倍·12倍的区别以及租赁与购买标准。',
+      read8b: '约 8 分钟',
+      footAria: '站内页面',
+      footAbout: '关于',
+      footPrivacy: '隐私政策',
+      footContact: '联系我们',
+      footInfo: 'YM 演出特惠 · 音乐剧·话剧开票与优惠汇总 · 信息基准 2026-12-29'
+    },
+    ja: {
+      _title: 'ガイド · YM ホットディール',
+      langAria: '言語選択',
+      topnavAria: 'ページ上部へ',
+      backHome: '← YM ホットディール',
+      pageHeading: 'ガイド',
+      pageLede: 'チケットの前に一度読んでおくと迷いにくい3つの記事です。現場で経験した失敗と公式案内をもとにまとめました。',
+      tagTicketing: 'チケッティング',
+      tagCancelSeats: 'キャンセル席',
+      tagCancelFee: 'キャンセル手数料',
+      c1Title: '予約サイト別 チケッティング・キャンセル席を狙う現実的なルーティン',
+      c1Sub: 'NOLチケット・チケットリンク・YES24・Melonチケットのキャンセル手数料の区間と締切時刻、キャンセル席が出るタイミング、購入前日の設定まで。',
+      read7: '約7分',
+      tagLottery: '抽選',
+      tagOnsite: '当日会場割引',
+      tagTimesale: 'タイムセール',
+      c2Title: '抽選・当日会場割引・サプライズ割引・タイムセール、何が違ってどう狙うか',
+      c2Sub: '4方式を表で比べ、当選後の返金不可などの落とし穴、割引率の数字にだまされない基準、失敗を減らすルーティンをまとめました。',
+      read8a: '約8分',
+      tagSeat: '座席',
+      tagOpera: 'オペラグラス',
+      tagRestricted: '見切れ席',
+      c3Title: 'ミュージカル・演劇の座席の選び方＆オペラグラスの倍率リアルガイド',
+      c3Sub: '大劇場1〜3階と中劇場・小劇場の距離感、サイド・段差・見切れ席のチェックポイント、8倍・10倍・12倍の違いとレンタル・購入の基準。',
+      read8b: '約8分',
+      footAria: '案内ページ',
+      footAbout: '紹介',
+      footPrivacy: 'プライバシーポリシー',
+      footContact: 'お問い合わせ',
+      footInfo: 'YM ホットディール · ミュージカル・演劇のチケット発売・割引まとめ · 情報基準 2026-12-29'
+    }
+  };
+  var LANG = 'ko';
+  var origTitle = document.title;
+  var origs = [];
+  function snap() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { origs.push({ el: el, kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { origs.push({ el: el, kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { origs.push({ el: el, kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') }); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) { a.dataset.baseHref = a.getAttribute('href'); });
+  }
+  function tr(key) {
+    var d = I18N[LANG];
+    return (d && d[key] !== undefined) ? d[key] : null;
+  }
+  function applyLanguage(lang, persist) {
+    LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+    document.documentElement.lang = HTML_LANG[LANG];
+    document.title = LANG === 'ko' ? origTitle : (tr('_title') || origTitle);
+    origs.forEach(function (o) {
+      var val = LANG === 'ko' ? null : tr(o.key);
+      if (o.kind === 'text') o.el.textContent = val !== null ? val : o.v;
+      else if (o.kind === 'html') o.el.innerHTML = val !== null ? val : o.v;
+      else if (o.kind === 'aria') o.el.setAttribute('aria-label', val !== null ? val : o.v);
+    });
+    document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === LANG;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.dataset.baseHref || a.getAttribute('href');
+      var hi = base.indexOf('#');
+      var hash = hi !== -1 ? base.slice(hi) : '';
+      var path = hi !== -1 ? base.slice(0, hi) : base;
+      var sep = path.indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', path + sep + 'lang=' + LANG + hash);
+    });
+    if (persist) {
+      try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+      try {
+        if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', LANG);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+  }
+  function detectLang() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem('cd_lang');
+      if (s && LANGS.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return 'ko';
+  }
+  snap();
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang'), true); });
+  });
+  (function bootLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  })();
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

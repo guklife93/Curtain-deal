@@ -858,7 +858,7 @@ footer {
 
   <footer>
     <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
-      <a href="https://ymhotdeal.com/guide/" data-i18n="footGuide">가이드</a>
+      <a href="https://ymhotdeal.com/guide/" id="footGuideLink" data-i18n="footGuide">가이드</a>
       <a href="https://ymhotdeal.com/about.html" data-i18n="footAbout">소개</a>
       <a href="https://ymhotdeal.com/privacy.html" data-i18n="footPrivacy">개인정보처리방침</a>
       <a href="https://ymhotdeal.com/contact.html" data-i18n="footContact">문의</a>
@@ -2901,6 +2901,8 @@ function applyLanguage(lang, persist) {
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  const fgl = document.getElementById('footGuideLink');
+  if (fgl) fgl.setAttribute('href', `https://ymhotdeal.com/guide/?lang=${LANG}`);
   document.querySelectorAll('#langSwitch .lang-btn').forEach(btn => {
     const on = btn.getAttribute('data-lang') === LANG;
     btn.classList.toggle('active', on);
@@ -3264,13 +3266,13 @@ function renderMain() {
 function renderGuideTab(container) {
   container.innerHTML = `<div class="guide-list">
     <div class="guide-note">${esc(t('guideNote'))}</div>
-    ${GUIDES.map(g => `<a class="guide-card" href="https://ymhotdeal.com/guide/${g.slug}">
+    ${GUIDES.map(g => `<a class="guide-card" href="https://ymhotdeal.com/guide/${g.slug}?lang=${LANG}">
       <div class="guide-tags">${g.tags.map(tag => `<span class="badge b-guide">#${esc(tag)}</span>`).join('')}</div>
       <h3>${esc(g.title)}</h3>
       <p>${esc(g.summary)}</p>
       <div class="guide-meta">${esc(g.date)} · ${esc(t('guideReadMin', { n: g.readMin }))}</div>
     </a>`).join('')}
-    <a class="guide-more" href="https://ymhotdeal.com/guide/">${esc(t('guideMore'))}</a>
+    <a class="guide-more" href="https://ymhotdeal.com/guide/?lang=${LANG}">${esc(t('guideMore'))}</a>
   </div>`;
 }
 

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재관람카드·적립 혜택 실전 계산 가이드 · 연뮤핫딜</title>
+<meta name="description" content="정가와 할인율로 계산하는 재관람카드·재관람 할인 실전 가이드. 할인권을 비싼 좌석에 쓸 때 남는 차이, 최근 공지에 적힌 작품별 재관람카드 혜택, 할인 중복 불가, 적립이 새는 지점과 관극 전 체크리스트를 정리했습니다.">
+<link rel="canonical" href="https://ymhotdeal.com/guide/repeat-viewing-card-math-guide.html">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F6;
+  --line: #E3E6EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8D94A0;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --red: #D9382E;
+  --red-bg: #FCECEB;
+  --amber: #A15C00;
+  --amber-bg: #FDF3E1;
+  --green: #147A4B;
+  --green-bg: #E7F5EE;
+  --blue: #1D5BD6;
+  --blue-bg: #EAF1FE;
+  --purple: #6A3DC7;
+  --purple-bg: #F2ECFC;
+  --radius-card: 18px;
+  --radius-sm: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0F1013;
+    --card: #191B20;
+    --fill: rgb(255 255 255 / .07);
+    --line: rgb(255 255 255 / .12);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #7A808D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF7B72;
+    --red-bg: rgb(255 123 114 / .16);
+    --amber: #F5B454;
+    --amber-bg: rgb(245 180 84 / .15);
+    --green: #58D092;
+    --green-bg: rgb(88 208 146 / .15);
+    --blue: #78A8FF;
+    --blue-bg: rgb(120 168 255 / .16);
+    --purple: #B695FF;
+    --purple-bg: rgb(182 149 255 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(44px + env(safe-area-inset-bottom)); }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.topnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+.topnav a:active { transform: scale(.97); }
+article { background: var(--card); border-radius: var(--radius-card); padding: 22px 18px 24px; }
+.kicker { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.tag { font-size: 11.5px; font-weight: 700; padding: 3.5px 8px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); }
+.tag.t2 { background: var(--purple-bg); color: var(--purple); }
+.tag.t3 { background: var(--green-bg); color: var(--green); }
+h1 { margin: 0 0 10px; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; }
+.lede { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: var(--quiet); }
+.byline { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--faint); }
+article h2 { margin: 30px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+article p { margin: 0 0 13px; font-size: 15.5px; line-height: 1.78; }
+article ul, article ol { margin: 0 0 14px; padding-left: 20px; }
+article li { margin-bottom: 6px; font-size: 15px; line-height: 1.7; }
+article strong { font-weight: 800; }
+.callout { margin: 16px 0; padding: 13px 14px; border-radius: var(--radius-sm); background: var(--fill); font-size: 14px; line-height: 1.68; }
+.callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+.callout b { font-weight: 800; }
+.table-wrap { margin: 14px -4px 16px; padding-bottom: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+caption { caption-side: top; padding: 0 4px 6px; text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--fill); font-weight: 700; white-space: nowrap; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.readnext { margin-top: 28px; }
+.readnext h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.next-list { display: grid; gap: 8px; }
+.next-card { display: block; padding: 14px 15px; border-radius: 16px; background: var(--card); text-decoration: none; }
+.next-card .n-label { font-size: 11.5px; font-weight: 700; color: var(--blue); }
+.next-card .n-title { margin: 4px 0 3px; font-size: 15px; font-weight: 750; line-height: 1.4; }
+.next-card .n-sub { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
+.foot-links a { text-decoration: none; }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-bar { margin: -2px 0 12px; }
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag { font-size: 13px; line-height: 1; }
+.lang-btn.active { background: var(--key); color: var(--on-key); }
+.lang-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상단 이동" data-i18n-aria="topnavAria">
+    <a href="../" data-i18n="backHome" data-keep-lang>← 연뮤핫딜</a>
+    <a href="./" data-i18n="backGuide" data-keep-lang>← 가이드 목록</a>
+  </nav>
+
+  <div class="lang-bar">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+    </div>
+  </div>
+
+  <article>
+    <div class="kicker">
+      <span class="tag" data-i18n="tag1">재관람</span>
+      <span class="tag t2" data-i18n="tag2">적립</span>
+      <span class="tag t3" data-i18n="tag3">계산</span>
+    </div>
+    <h1 data-i18n="h1">재관람카드·적립 혜택 실전 계산 가이드</h1>
+    <p class="lede" data-i18n="lede">재관람카드는 도장을 모아 다음 티켓 값을 깎아 주는 제도예요. 막상 손에 쥐면 언제 써야 남는지 망설여지죠. 정가와 할인율을 나란히 놓고 셈해 보면 답이 꽤 빨리 나와요.</p>
+    <p class="byline" data-i18n="byline">2026-12-31 · 약 9분 · 연뮤핫딜 가이드</p>
+
+    <p data-i18n="intro">같은 작품을 세 번, 네 번 보다 보면 재관람 할인과 카드, 예매처 포인트가 한꺼번에 얽혀 머리가 아파져요. 감으로 정하지 말고 계산 순서를 하나 정해 두면 편해요. 아래 숫자는 실제 공지에 적힌 값만 썼어요.</p>
+
+    <h2 data-i18n="h2a">재관람카드는 도장이 아니라 다음 티켓 값이에요</h2>
+    <p data-i18n="pA1">재관람카드는 유료 티켓을 볼 때마다 극장 MD 부스에서 도장을 받고, 정해진 횟수를 채우면 할인권이나 굿즈를 받는 방식이에요. 도장 자체가 돈은 아니죠. 받은 할인권을 어느 좌석에 쓰느냐에 따라 아끼는 금액이 달라져요. 그래서 모으기 전에 혜택 표부터 읽어 두는 게 좋아요. 공지에 “5회 관람 시 40% 할인권”이라고 적혀 있어도 쓸 수 있는 회차나 기간이 따로 정해진 경우가 많거든요.</p>
+    <div class="callout warn" data-i18n-html="cw1"><b>도장은 그날 공연 티켓으로만 찍혀요.</b> 지난 회차 티켓을 모아 나중에 몰아 적립하는 건 안 되고, 같은 회차 티켓으로 두 번 찍을 수도 없어요. 부스는 보통 공연 시작 1시간 전부터 10분 전까지, 공연 뒤 10분 남짓 열려요.</div>
+
+    <h2 data-i18n="h2b">계산은 ‘정가 × 할인율’에서 시작하면 돼요</h2>
+    <p data-i18n="pB1">아끼는 금액은 좌석 정가에 할인율을 곱한 값이에요. 66,000원짜리 R석에 25%가 붙으면 16,500원이 빠지고 49,500원에 사는 식이죠. 할인율이 5%포인트 오를 때마다 66,000원 좌석은 3,300원씩 차이가 나요. 커 보이지 않아도 여러 번 보면 제법 벌어져요.</p>
+    <div class="table-wrap">
+      <table>
+        <caption data-i18n="cap1">좌석 정가 66,000원·77,000원 기준 할인별 결제액 (예시)</caption>
+        <thead>
+          <tr><th data-i18n="th1">할인율</th><th data-i18n="th2">66,000원 좌석</th><th data-i18n="th3">77,000원 좌석</th><th data-i18n="th4">아끼는 금액 (77,000원 기준)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="r1a">10%</td><td data-i18n="r1b">59,400원</td><td data-i18n="r1c">69,300원</td><td data-i18n="r1d">7,700원</td></tr>
+          <tr><td data-i18n="r2a">20%</td><td data-i18n="r2b">52,800원</td><td data-i18n="r2c">61,600원</td><td data-i18n="r2d">15,400원</td></tr>
+          <tr><td data-i18n="r3a">25%</td><td data-i18n="r3b">49,500원</td><td data-i18n="r3c">57,750원</td><td data-i18n="r3d">19,250원</td></tr>
+          <tr><td data-i18n="r4a">30%</td><td data-i18n="r4b">46,200원</td><td data-i18n="r4c">53,900원</td><td data-i18n="r4d">23,100원</td></tr>
+          <tr><td data-i18n="r5a">40%</td><td data-i18n="r5b">39,600원</td><td data-i18n="r5c">46,200원</td><td data-i18n="r5d">30,800원</td></tr>
+          <tr><td data-i18n="r6a">50%</td><td data-i18n="r6b">33,000원</td><td data-i18n="r6c">38,500원</td><td data-i18n="r6d">38,500원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p data-i18n="pB2">표를 통째로 외울 필요는 없어요. 66,000원 좌석 기준 10%가 6,600원, 25%가 16,500원, 50%가 33,000원. 이 세 줄이면 대부분의 셈이 끝나요. 결제 금액이 뜨면 직접 계산한 값과 한 번만 맞춰 보세요.</p>
+
+    <h2 data-i18n="h2c">할인권은 비싼 좌석에 쓸 때 남아요</h2>
+    <p data-i18n="pC1">같은 40% 할인권도 66,000원석에 쓰면 26,400원, 77,000원석에 쓰면 30,800원이 빠져요. 할인권을 아껴 둘 이유가 여기 있어요. 다만 비싼 좌석은 먼저 팔리니, 쓰려는 회차의 남은 좌석을 본 다음에 정하는 게 순서예요. 할인권에 ‘온라인 예매 전용’이나 ‘대상 회차 한정’ 같은 조건이 붙기도 해서, 실물 할인권을 받았는데도 현장 창구에서는 못 쓰는 수가 있어요.</p>
+    <ul>
+      <li data-i18n="liC1">할인권에 적힌 사용 기한과 대상 회차를 먼저 확인</li>
+      <li data-i18n="liC2">온라인 전용인지, 현장에서도 쓸 수 있는지 보기</li>
+      <li data-i18n="liC3">1인 몇 매까지 쓰는지 (보통 1인 1매)</li>
+      <li data-i18n="liC4">남은 좌석 가격을 등급별로 비교해 비싼 등급에 쓰기</li>
+    </ul>
+
+    <h2 data-i18n="h2d">작품별 카드 혜택, 이렇게 계산해요</h2>
+    <p data-i18n="pD1">2026년 12월 말 공지 기준으로 최근 공연들의 재관람 혜택을 추려 봤어요. 시즌이나 작품마다 숫자가 달라지니 예매 전에 공지를 다시 보세요.</p>
+    <div class="table-wrap">
+      <table>
+        <caption data-i18n="cap2">최근 공지에 적힌 재관람 혜택 예시</caption>
+        <thead>
+          <tr><th data-i18n="th5">작품</th><th data-i18n="th6">공지에 적힌 혜택</th><th data-i18n="th7">계산 포인트</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="d1a">여신님이 보고 계셔</td><td data-i18n="d1b">재관람 할인 30% · 재관람카드 40%·50% 할인권</td><td data-i18n="d1c">77,000원 R석에 50%권을 쓰면 38,500원. 할인권은 온라인 예매 전용, 2027-02-21까지</td></tr>
+          <tr><td data-i18n="d2a">인간실격: 사양 편</td><td data-i18n="d2b">재관람 할인 25% · 5회차 사양일기 40%·50% 할인권</td><td data-i18n="d2c">66,000원 R석에 25%를 쓰면 49,500원. 할인권은 티켓 1매당 1매만 확인</td></tr>
+          <tr><td data-i18n="d3a">풍월주</td><td data-i18n="d3b">재관람 25%(R·S석) · 풍월주인 카드 50% 할인쿠폰</td><td data-i18n="d3c">70,000원 R석이 50%쿠폰으로 35,000원</td></tr>
+          <tr><td data-i18n="d4a">브라더스 까라마조프</td><td data-i18n="d4b">유료 2회차부터 카드 발급, 5회차에 실황 OST A·B 중 택1</td><td data-i18n="d4c">돈이 아니라 굿즈로 돌아오는 유형. 카드를 잃으면 재발급 불가</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p data-i18n="pD2">첫 관람에 66,000원을 낸 사람이 인간실격을 정가로 네 번 더 봤다고 해볼게요. 5회를 채우면 40% 할인권이 나오고, 66,000원석에 쓰면 26,400원이 빠져요. 다섯 번을 정가로 냈다면 330,000원, 6회차 39,600원까지 더해 369,600원, 회당 61,600원꼴이에요. 정가로만 여섯 번 봤다면 396,000원이니 26,400원을 아낀 셈이죠. 카드를 쫓아다닐 만한 금액은 아니죠. 카드의 진짜 값은 타임세일이나 조기예매가 끝난 뒤에도 40~50%를 받을 수 있다는 데 있어요.</p>
+
+    <h2 data-i18n="h2e">할인은 겹치지 않아요, 뭘 고를지가 문제죠</h2>
+    <p data-i18n="pE1">재관람 할인, 카드 할인권, 조기예매, 학생 할인은 대부분 중복 적용이 안 돼요. 그래서 예매 화면에서 권종을 하나만 고를 수 있죠. 조기예매 30%와 재관람 30%가 겹치면 금액은 똑같아요. 조기예매는 기간이 짧고 재관람은 시즌 내내 쓸 수 있으니, 조기예매 기간엔 카드 할인권을 굳이 꺼내지 않는 편이 나아요.</p>
+    <p data-i18n="pE2">순서를 정해 보면 이래요. 먼저 예매 화면의 할인 중 가장 높은 비율을 봐요. 40~50%면 바로 예매하고, 30% 이하면 가진 카드 할인권과 견줘 봐요. 50% 할인권이 있는데 조기예매가 20%라면 카드권을 쓰는 쪽이 30%포인트 이득이죠. 반대로 타임세일이 50%라면 할인권을 안 써도 돼요. 할인권은 기한이 지나면 사라지니 아끼기만 하다 놓치기도 해요.</p>
+    <div class="callout" data-i18n-html="c2"><b>고민될 땐 두 금액을 적어 보세요.</b> 지금 예매할 때 낼 금액과, 할인권을 나중에 쓸 때 낼 금액을 종이에 적으면 답이 눈에 들어와요. 시즌 끝이 얼마 안 남았다면 남겨 두지 말고 마음에 드는 회차에 써 버리는 편이 낫고요.</div>
+
+    <h2 data-i18n="h2f">적립은 어디서 새는지</h2>
+    <p data-i18n="pF1">예매처 포인트나 카드 적립은 결제 수단과 이벤트에 따라 달라요. 포인트를 많이 주는 카드로 긁다가 할인 권종을 놓치면 남는 게 없으니, 할인을 먼저 정하고 결제 수단을 고르세요. 예매 화면의 적립 예정 포인트는 결제 직전에 바뀌기도 하니 마지막 화면에서 한 번 더 확인하세요.</p>
+    <p data-i18n="pF2">재관람카드 적립은 현장에서만 돼요. 그날 종이 티켓을 들고 부스에 가야 하고, 예매내역이나 캡처는 안 받아요. 티켓 뒷면에 확인 도장을 찍어 사용 표시를 하기도 해서, 재관람 할인에 쓸 증빙 티켓은 따로 분리해 두는 게 안전해요. 카드를 잃으면 재발급이 안 된다고 적어 둔 공지도 많고, 도장을 다른 카드에 합쳐 주지도 않아요.</p>
+
+    <h2 data-i18n="h2g">관극 전에 챙길 것</h2>
+    <ol>
+      <li data-i18n="liG1">카드를 새로 받아야 한다면, 몇 회차부터 발급인지 공지에서 확인</li>
+      <li data-i18n="liG2">당일 티켓을 받으면 부스 위치와 운영 시간 확인</li>
+      <li data-i18n="liG3">적립은 그날 안에, 도장이 제대로 찍혔는지 그 자리에서 확인</li>
+      <li data-i18n="liG4">할인 권종을 고를 때 중복 적용 여부와 증빙 확인</li>
+      <li data-i18n="liG5">쓰려는 할인권의 사용 기한과 온라인 전용 여부 확인</li>
+      <li data-i18n="liG6">재관람 할인을 쓰는 날엔 실물 티켓과 카드를 같이 챙기기</li>
+    </ol>
+
+    <div class="callout warn" data-i18n-html="cw2"><b>카드 하나로 아끼는 돈은 회당 몇 천 원이에요.</b> 적립을 잊으면 그냥 사라지고, 할인권을 쓰려다 증빙을 못 대면 정가 차액을 내야 해요. 관람 직후 5분만 부스에 들르는 습관을 들이면 그만이에요.</div>
+  </article>
+
+  <section class="readnext" aria-label="이어 읽기" data-i18n-aria="nextAria">
+    <h2 data-i18n="nextHeading">이어 읽기</h2>
+    <div class="next-list">
+      <a class="next-card" href="discount-id-verification-guide.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc1Label">증빙·재관람</div>
+        <div class="n-title" data-i18n="nc1Title">할인 증빙 신분증·학생·복지·재관람 할인 주의사항</div>
+        <p class="n-sub" data-i18n="nc1Sub">인정되는 서류와 창구에서 놓치기 쉬운 절차를 정리했어요.</p>
+      </a>
+      <a class="next-card" href="lottery-rush-surprise-discount.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc2Label">할인 방식</div>
+        <div class="n-title" data-i18n="nc2Title">로터리·현장할인·깜짝할인·타임특가, 뭐가 다르고 어떻게 노릴까</div>
+        <p class="n-sub" data-i18n="nc2Sub">네 가지 방식을 표로 비교하고, 조건을 못 맞췄을 때 생기는 일을 정리했어요.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="../about.html" data-i18n="footAbout" data-keep-lang>소개</a>
+      <a href="../privacy.html" data-i18n="footPrivacy" data-keep-lang>개인정보처리방침</a>
+      <a href="../contact.html" data-i18n="footContact" data-keep-lang>문의</a>
+    </nav>
+    <div data-i18n="footInfo">연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2026-12-31</div>
+  </footer>
+</div>
+<script>
+(function () {
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+  var I18N = {
+  "en": {
+    "_title": "Repeat-viewing cards & points: a practical calculation guide · YM Hotdeal",
+    "langAria": "Language",
+    "topnavAria": "Top navigation",
+    "backHome": "← YM Hotdeal",
+    "backGuide": "← Guide list",
+    "tag1": "Repeat viewing",
+    "tag2": "Points",
+    "tag3": "The math",
+    "h1": "Repeat-viewing cards and loyalty perks: a practical calculation guide",
+    "lede": "A repeat-viewing card is a stamp book that turns your visits into discount vouchers. Once you hold one, the hard part is deciding when to spend it. Put the list price beside the discount rate, do the sum per visit, and the answer comes quickly.",
+    "byline": "2026-12-31 · 9 min read · YM Hotdeal Guide",
+    "intro": "See the same show three or four times and the repeat discount, the repeat-viewing card and ticket-site points all tangle together. Don't settle it on gut feeling — pick one order of calculation. Every number below comes from figures printed in official notices.",
+    "h2a": "A repeat-viewing card is not stamps — it's the price of your next ticket",
+    "pA1": "A repeat-viewing card works like this: show your paid ticket at the theatre's MD booth, get a stamp, and when the card is full you receive a discount voucher or a gift. The stamp itself is not money. How much you save depends on which seat you use the voucher for, so read the reward table before you start collecting. Even when a notice says “a 40% voucher at five visits”, the voucher often has its own eligible performances and deadline.",
+    "cw1": "<b>Stamps are given only for that day's ticket.</b> You can't bring old tickets later and have them stamped all at once, and the same performance can't be stamped twice. The booth usually opens from one hour before the show to ten minutes before it starts, and again for about ten minutes after the curtain.",
+    "h2b": "Start the math with list price × discount rate",
+    "pB1": "The amount saved is the seat's list price multiplied by the discount rate. A 66,000-won R seat at 25% off drops by 16,500 won and costs 49,500 won. Every extra 5 percentage points adds 3,300 won of difference on a 66,000-won seat. It looks small, but over several visits the money adds up.",
+    "cap1": "What you pay by discount rate, for 66,000-won and 77,000-won seats (example)",
+    "th1": "Discount",
+    "th2": "66,000-won seat",
+    "th3": "77,000-won seat",
+    "th4": "Saved (on 77,000 won)",
+    "r1a": "10%",
+    "r1b": "59,400 won",
+    "r1c": "69,300 won",
+    "r1d": "7,700 won",
+    "r2a": "20%",
+    "r2b": "52,800 won",
+    "r2c": "61,600 won",
+    "r2d": "15,400 won",
+    "r3a": "25%",
+    "r3b": "49,500 won",
+    "r3c": "57,750 won",
+    "r3d": "19,250 won",
+    "r4a": "30%",
+    "r4b": "46,200 won",
+    "r4c": "53,900 won",
+    "r4d": "23,100 won",
+    "r5a": "40%",
+    "r5b": "39,600 won",
+    "r5c": "46,200 won",
+    "r5d": "30,800 won",
+    "r6a": "50%",
+    "r6b": "33,000 won",
+    "r6c": "38,500 won",
+    "r6d": "38,500 won",
+    "pB2": "You don't have to memorise the whole table. For a 66,000-won seat, just remember three lines — 10% is 6,600 won, 25% is 16,500 won, 50% is 33,000 won — and most sums sort themselves out. When the booking screen shows the total, compare it once with your own figure.",
+    "h2c": "Vouchers stretch further on the pricier seat",
+    "pC1": "The same 40% voucher takes 26,400 won off a 66,000-won seat and 30,800 won off a 77,000-won seat. That is why it pays to hold on to it. But the pricier seats go first, so check what is left for the performance you want before you decide. Vouchers also carry conditions such as “online booking only” or “selected performances only”, and a paper voucher you hold may not work at the box office.",
+    "liC1": "Read the voucher's expiry date and eligible performances first",
+    "liC2": "See whether it's online-only or also usable at the venue",
+    "liC3": "Check how many tickets one person may buy (usually one)",
+    "liC4": "Compare remaining seats by grade and use it on the pricier one",
+    "h2d": "Per-show card perks, worked out",
+    "pD1": "Based on notices from late December 2026, recent shows list their repeat-viewing perks like this. Numbers change by season and production, so re-read the notice before booking.",
+    "cap2": "Repeat-viewing perks listed in recent official notices",
+    "th5": "Show",
+    "th6": "Perk in the notice",
+    "th7": "How to work it out",
+    "d1a": "The Goddess Is Watching",
+    "d1b": "30% repeat discount · 40% / 50% vouchers from the repeat-viewing card",
+    "d1c": "A 50% voucher on a 77,000-won R seat costs 38,500 won. Online booking only, until 2027-02-21",
+    "d2a": "No Longer Human · Disqualified",
+    "d2b": "25% repeat discount · 40% / 50% “Sayang Diary” vouchers at five visits",
+    "d2c": "25% off a 66,000-won R seat costs 49,500 won. One voucher is verified per ticket",
+    "d3a": "Pungwolju",
+    "d3b": "25% repeat discount (R, S seats) · 50% Pungwolju-in card coupon",
+    "d3c": "A 70,000-won R seat drops to 35,000 won with the 50% coupon",
+    "d4a": "The Brothers Karamazov",
+    "d4b": "Card issued from the second paid visit; at five visits choose the live OST A or B",
+    "d4c": "Pays back in goods rather than cash. No reissue if lost",
+    "pD2": "Say someone paid 66,000 won for their first No Longer Human ticket and then saw it four more times at full price. Five visits earns a 40% voucher, which takes 26,400 won off a 66,000-won seat. Five visits at full price is 330,000 won; add 39,600 won for the sixth and you have paid 369,600 won for six shows — about 61,600 won each. Six at full price would be 396,000 won, so you saved 26,400 won. That is not much of a reason to chase the card. Its real value is that you can still get 40–50% after the time sale and early-bird offer have ended.",
+    "h2e": "Discounts don't stack — the question is which one to pick",
+    "pE1": "Repeat discounts, card vouchers, early-bird and student discounts mostly cannot be combined, so the booking screen lets you pick one ticket type. When early-bird 30% and repeat 30% overlap, the price is identical. Early-bird closes quickly while the repeat discount lasts all season, so during early-bird you may as well leave the card voucher alone.",
+    "pE2": "Here is an order to follow. Look first at the highest discount currently on the booking screen. If it is 40–50%, book now; if it is 30% or less, compare it with the voucher you hold. If you have a 50% voucher and early-bird is 20%, the voucher wins by 30 percentage points. If a time sale is 50%, you don't need the voucher. Vouchers vanish once they expire, and people often save them and lose them.",
+    "c2": "<b>When in doubt, write both amounts down.</b> The price you pay now and the price you pay if you use the voucher later — put them side by side on paper and the answer is plain. If the season ends soon, don't hold on to it; spend it on a performance you want.",
+    "h2f": "Where points leak away",
+    "pF1": "Ticket-site points and card rewards vary with payment method and promotion. Maxing out points on a card while missing a discount ticket type leaves you with nothing, so pick the discount first and the payment method second. Points shown before payment can change at the last step — check them once more on the final screen.",
+    "pF2": "Card stamps are given on site only. Bring that day's paper ticket to the booth; mobile booking history and screenshots don't count. The back of the ticket is often stamped to mark it used, so keep the ticket you need as proof for a repeat discount apart. Many notices say a lost card is not reissued, and stamps cannot be merged onto another card.",
+    "h2g": "What to bring on the day",
+    "liG1": "For a first card, check in the notice from which visit it is issued",
+    "liG2": "After picking up your ticket, note the booth's location and hours",
+    "liG3": "Get the stamp the same day and check on the spot that it is marked",
+    "liG4": "When choosing a ticket type, check stacking rules and proof required",
+    "liG5": "Check the voucher's expiry and whether it is online only",
+    "liG6": "On a repeat-discount day, bring the paper ticket and the card together",
+    "cw2": "<b>A card saves a few thousand won a visit.</b> Leave the stamp uncollected and it vanishes; miss the proof for a discount and you pay the difference up to full price. Five minutes at the booth right after the show is all it takes.",
+    "nextAria": "Read next",
+    "nextHeading": "Read next",
+    "nc1Label": "Proof & repeats",
+    "nc1Title": "Discount proof: ID, student, welfare and repeat-viewing discounts — what to bring",
+    "nc1Sub": "Which documents are accepted, and the steps people miss at the counter.",
+    "nc2Label": "Discount types",
+    "nc2Title": "Lottery, on-site discount, surprise discount and time sale: how they differ and how to play them",
+    "nc2Sub": "The four compared in a table, and what happens when you miss the conditions.",
+    "footAria": "Site pages",
+    "footAbout": "About",
+    "footPrivacy": "Privacy Policy",
+    "footContact": "Contact",
+    "footInfo": "YM Hotdeal · Musical & theatre ticket opens and discounts · Info as of 2026-12-31"
+  },
+  "zh": {
+    "_title": "重看卡与积分优惠实战计算指南 · YM 演出特惠",
+    "langAria": "选择语言",
+    "topnavAria": "顶部导航",
+    "backHome": "← YM 演出特惠",
+    "backGuide": "← 指南列表",
+    "tag1": "重看",
+    "tag2": "积分",
+    "tag3": "算账",
+    "h1": "重看卡·积分优惠实战计算指南",
+    "lede": "重看卡是攒够印章换折扣券的玩法。拿到券以后，难的是判断什么时候用才划算。把原价和折扣率摆在一起，按场次算一算，答案很快出来。",
+    "byline": "2026-12-31 · 约 9 分钟 · YM 演出特惠指南",
+    "intro": "同一部作品看上三四遍，重看折扣、重看卡和票务平台积分就全搅在一起了。别凭感觉决定，定好一个计算顺序就轻松多了。下面的数字只用官方公告里写明的数值。",
+    "h2a": "重看卡不是印章，是下一张票的价格",
+    "pA1": "重看卡的用法是：拿着当天付费门票到剧场 MD 摊位盖一个章，集满规定次数后换折扣券或周边。印章本身不是钱，券用在哪个座位，省下的金额就不一样，所以攒之前先读优惠表。公告上写着“看满 5 次送 40% 折扣券”，这张券往往也限定适用场次和使用期限。",
+    "cw1": "<b>盖章只认当天的演出门票。</b>不能拿前几场的票事后一次补齐，同一场也不能盖两次。摊位通常在开场前 1 小时到前 10 分钟、演出结束后 10 分钟左右开放。",
+    "h2b": "从“原价 × 折扣率”开始算",
+    "pB1": "省下的钱就是座位原价乘以折扣率。66,000 韩元的 R 席打 25% 折，少付 16,500 韩元，实付 49,500 韩元。折扣每多 5 个百分点，66,000 韩元的座位就差 3,300 韩元。单看不多，多看几场差距就拉出来了。",
+    "cap1": "按 66,000 韩元·77,000 韩元座位计算的各折扣实付（示例）",
+    "th1": "折扣",
+    "th2": "66,000 韩元座位",
+    "th3": "77,000 韩元座位",
+    "th4": "省下（按 77,000 韩元）",
+    "r1a": "10%",
+    "r1b": "59,400 韩元",
+    "r1c": "69,300 韩元",
+    "r1d": "7,700 韩元",
+    "r2a": "20%",
+    "r2b": "52,800 韩元",
+    "r2c": "61,600 韩元",
+    "r2d": "15,400 韩元",
+    "r3a": "25%",
+    "r3b": "49,500 韩元",
+    "r3c": "57,750 韩元",
+    "r3d": "19,250 韩元",
+    "r4a": "30%",
+    "r4b": "46,200 韩元",
+    "r4c": "53,900 韩元",
+    "r4d": "23,100 韩元",
+    "r5a": "40%",
+    "r5b": "39,600 韩元",
+    "r5c": "46,200 韩元",
+    "r5d": "30,800 韩元",
+    "r6a": "50%",
+    "r6b": "33,000 韩元",
+    "r6c": "38,500 韩元",
+    "r6d": "38,500 韩元",
+    "pB2": "不用死记整张表。66,000 韩元座位记住三行——10% 是 6,600 韩元、25% 是 16,500 韩元、50% 是 33,000 韩元——大部分账就心算出来了。购票页跳出实付金额时，对一遍就行。",
+    "h2c": "折扣券用在高价座位更值",
+    "pC1": "同一张 40% 折扣券，用在 66,000 韩元座位省 26,400 韩元，用在 77,000 韩元座位省 30,800 韩元。这就是值得留着用的原因。不过高价座位卖得快，先看想看的那场还剩什么座位再决定。折扣券也常带“仅限线上购票”“限定场次”之类的条件，拿着实体券到窗口反而用不了的情况不少。",
+    "liC1": "先看折扣券上的使用期限和适用场次",
+    "liC2": "确认是仅限线上，还是现场也能用",
+    "liC3": "看每人最多用几张（通常 1 人 1 张）",
+    "liC4": "比较剩余座位的等级价格，用在贵的等级上",
+    "h2d": "各部作品的重看卡，这样算",
+    "pD1": "以 2026 年 12 月底的公告为准，把最近几部作品的重看优惠整理了出来。季次和作品不同数字会变，购票前再翻一遍公告更稳妥。",
+    "cap2": "近期官方公告里的重看优惠示例",
+    "th5": "作品",
+    "th6": "公告里的优惠",
+    "th7": "怎么算",
+    "d1a": "女神在看",
+    "d1b": "重看折扣 30% · 重看卡 40%·50% 折扣券",
+    "d1c": "77,000 韩元 R 席用 50% 券实付 38,500 韩元。折扣券限线上购票，至 2027-02-21",
+    "d2a": "人间失格 · 失格篇",
+    "d2b": "重看折扣 25% · 看满 5 次送“失格日记”40%·50% 折扣券",
+    "d2c": "66,000 韩元 R 席打 25% 折实付 49,500 韩元。每张票只核验 1 张折扣券",
+    "d3a": "风月主",
+    "d3b": "重看 25%（R·S 席）· 风月主卡 50% 折扣券",
+    "d3c": "70,000 韩元 R 席用 50% 券变 35,000 韩元",
+    "d4a": "卡拉马佐夫兄弟",
+    "d4b": "第 2 次付费观演起发卡，看满 5 次在实况 OST A·B 中选一",
+    "d4c": "以周边回馈而非现金的类型。卡片遗失不补发",
+    "pD2": "假设第一次看《人间失格》花 66,000 韩元，之后又按原价看了四场。看满 5 次拿到 40% 折扣券，用在 66,000 韩元座位上省 26,400 韩元。五场原价共 330,000 韩元，加上第六场 39,600 韩元，六场共 369,600 韩元，平均每场约 61,600 韩元。六场全按原价是 396,000 韩元，等于省下 26,400 韩元。这个数还不足以让人追着卡跑。卡真正的价值在于限时特价和早鸟结束后，依然能拿到 40~50%。",
+    "h2e": "折扣不能叠加，要挑哪一个",
+    "pE1": "重看折扣、重看卡折扣券、早鸟和学生优惠大多不能叠加，购票页只能选一种票种。早鸟 30% 和重看 30% 撞期时金额一样。早鸟时间短，重看折扣整季都能用，所以早鸟期间不必急着掏卡券。",
+    "pE2": "可以按这个顺序来。先看购票页现在挂着的最高折扣。如果是 40~50% 就直接买；如果是 30% 以下，再和手里的卡券比一比。有 50% 券而早鸟只有 20%，用券多省 30 个百分点。反过来限时特价有 50%，就不必动用卡券。券会过期，只攒不用最后作废的情况也不少。",
+    "c2": "<b>拿不定主意就把两个金额都写下来。</b>现在买的实付和以后用券的实付并排写在纸上，答案一眼就看出来。季末将近时别留，选一场喜欢的场次用掉更好。",
+    "h2f": "积分容易从哪里漏掉",
+    "pF1": "票务平台积分和银行卡回馈随支付方式和活动变化。为了多攒积分错过了折扣票种，到头来什么也没落下，所以先定折扣，再选支付方式。付款前显示的预计积分最后一步还会变，结账页面再看一眼。",
+    "pF2": "重看卡盖章只能现场办。要拿当天的纸质票到摊位，手机购票记录或截图不认。很多会把票背面盖章标记为已用，准备用于重看折扣的凭证票最好单独放。公告里常写卡片遗失不补发，不同卡片的印章也不能合并。",
+    "h2g": "观演当天要带好",
+    "liG1": "第一次要卡的话，先在公告里确认从第几次观演起发放",
+    "liG2": "取票后看一眼摊位位置和开放时间",
+    "liG3": "当天就盖，盖完当场确认",
+    "liG4": "选票种时看清能否叠加、要带什么凭证",
+    "liG5": "看清要用的折扣券使用期限和是否仅限线上",
+    "liG6": "用重看折扣那天，纸质票和卡一起带",
+    "cw2": "<b>一张卡省下的也就是每场几千韩元。</b>忘了盖就没了，想用折扣却拿不出凭证，就要现场补差价到原价。演出结束后花五分钟去一趟摊位，养成习惯就够了。",
+    "nextAria": "继续阅读",
+    "nextHeading": "继续阅读",
+    "nc1Label": "凭证·重看",
+    "nc1Title": "折扣票证件：身份证、学生·福利·重看优惠注意事项",
+    "nc1Sub": "哪些证件被认可，以及柜台容易漏掉的步骤。",
+    "nc2Label": "折扣方式",
+    "nc2Title": "抽签、现场优惠、惊喜折扣、限时特价：有什么区别，该怎么抢",
+    "nc2Sub": "用表格对比四种方式，以及没满足条件时会怎样。",
+    "footAria": "站内页面",
+    "footAbout": "关于",
+    "footPrivacy": "隐私政策",
+    "footContact": "联系我们",
+    "footInfo": "YM 演出特惠 · 音乐剧·话剧开票与优惠汇总 · 信息基准 2026-12-31"
+  },
+  "ja": {
+    "_title": "再鑑賞カード・特典の実践計算ガイド · YM ホットディール",
+    "langAria": "言語選択",
+    "topnavAria": "ページ上部へ",
+    "backHome": "← YM ホットディール",
+    "backGuide": "← ガイド一覧",
+    "tag1": "再鑑賞",
+    "tag2": "特典",
+    "tag3": "計算",
+    "h1": "再鑑賞カード・積立特典の実践計算ガイド",
+    "lede": "再鑑賞カードは、スタンプを集めて割引券やグッズをもらう仕組みです。いざ手にすると、いつ使えば得なのか迷いますよね。定価と割引率を並べて回ごとに計算すれば、答えは案外すぐ出ます。",
+    "byline": "2026-12-31 · 約9分 · YM ホットディール ガイド",
+    "intro": "同じ作品を3回、4回と観ると、再鑑賞割引・再鑑賞カード・予約サイトのポイントが一気に絡み合って頭が痛くなります。勘で決めず、計算の順番を一つ決めておくと楽です。下の数字は公式告知に載っている値だけを使いました。",
+    "h2a": "再鑑賞カードはスタンプではなく、次のチケット代",
+    "pA1": "再鑑賞カードは、有料チケットを持って劇場のMDブースでスタンプを押してもらい、決まった回数を集めると割引券やグッズがもらえる仕組みです。スタンプそのものはお金ではありません。もらった割引券をどの席に使うかで得する額が変わるので、集め始める前に特典表を読みましょう。「5回観覧で40%割引券」と書いてあっても、券ごとに使える回や期限が決まっていることが多いです。",
+    "cw1": "<b>スタンプはその日の観覧チケットでしか押してもらえません。</b>過去の回のチケットをためて後からまとめて押すことはできず、同じ回のチケットで2回押すこともできません。ブースは通常、開演1時間前から10分前までと、終演後10分ほどの間だけ開いています。",
+    "h2b": "計算は「定価 × 割引率」から始めれば十分",
+    "pB1": "お得な額は、席の定価に割引率を掛けたものです。66,000ウォンのR席が25%引きなら16,500ウォン安くなり、49,500ウォンになります。割引率が5ポイント上がるごとに、66,000ウォンの席では3,300ウォンずつ差が出ます。大きくは見えなくても、何回も通うと差はしっかり開きます。",
+    "cap1": "66,000ウォン・77,000ウォンの席での割引別支払額（例）",
+    "th1": "割引率",
+    "th2": "66,000ウォンの席",
+    "th3": "77,000ウォンの席",
+    "th4": "お得額（77,000ウォン基準）",
+    "r1a": "10%",
+    "r1b": "59,400ウォン",
+    "r1c": "69,300ウォン",
+    "r1d": "7,700ウォン",
+    "r2a": "20%",
+    "r2b": "52,800ウォン",
+    "r2c": "61,600ウォン",
+    "r2d": "15,400ウォン",
+    "r3a": "25%",
+    "r3b": "49,500ウォン",
+    "r3c": "57,750ウォン",
+    "r3d": "19,250ウォン",
+    "r4a": "30%",
+    "r4b": "46,200ウォン",
+    "r4c": "53,900ウォン",
+    "r4d": "23,100ウォン",
+    "r5a": "40%",
+    "r5b": "39,600ウォン",
+    "r5c": "46,200ウォン",
+    "r5d": "30,800ウォン",
+    "r6a": "50%",
+    "r6b": "33,000ウォン",
+    "r6c": "38,500ウォン",
+    "r6d": "38,500ウォン",
+    "pB2": "表を丸暗記する必要はありません。66,000ウォンの席は10%で6,600ウォン、25%で16,500ウォン、50%で33,000ウォンの3行だけ覚えておけば、たいていの計算は済みます。予約画面に支払額が出たら、一度照らし合わせてみましょう。",
+    "h2c": "割引券は高い席に使うと残る",
+    "pC1": "同じ40%の割引券でも、66,000ウォンの席なら26,400ウォン、77,000ウォンの席なら30,800ウォン安くなります。だから取っておく価値があるのです。ただし高い席は埋まりやすいので、使いたい回の残席を先に見てから決めましょう。券には「オンライン予約専用」「対象回限定」といった条件が付くことも多く、紙の券を持っていても窓口では使えない場合があります。",
+    "liC1": "まず券に書かれた使用期限と対象回を確認",
+    "liC2": "オンライン専用か、窓口でも使えるかを見る",
+    "liC3": "1人何枚まで使えるか（たいてい1人1枚）",
+    "liC4": "残っている席の等級別の価格を比べ、高い等級に使う",
+    "h2d": "作品ごとのカード特典はこう計算する",
+    "pD1": "2026年12月末の告知をもとに、最近の作品の再鑑賞特典を拾ってみました。シーズンや作品で数字は変わるので、予約前に告知をもう一度見るのが安心です。",
+    "cap2": "最近の公式告知に載った再鑑賞特典の例",
+    "th5": "作品",
+    "th6": "告知の特典",
+    "th7": "計算のポイント",
+    "d1a": "女神様が見ている",
+    "d1b": "再鑑賞割引30%・再鑑賞カード40%・50%割引券",
+    "d1c": "77,000ウォンのR席に50%券を使うと38,500ウォン。割引券はオンライン予約専用、2027-02-21まで",
+    "d2a": "人間失格・失格編",
+    "d2b": "再鑑賞割引25%・5回目で「失格日記」40%・50%割引券",
+    "d2c": "66,000ウォンのR席が25%引きで49,500ウォン。割引券はチケット1枚につき1枚を確認",
+    "d3a": "風月主",
+    "d3b": "再鑑賞25%（R・S席）・風月主カード50%割引クーポン",
+    "d3c": "70,000ウォンのR席が50%クーポンで35,000ウォン",
+    "d4a": "ブラザーズ・カラマーゾフ",
+    "d4b": "有料2回目からカード発行、5回目で実況OST A・Bから選択",
+    "d4c": "現金ではなくグッズで返ってくるタイプ。紛失時は再発行不可",
+    "pD2": "初回に66,000ウォンを払った人が、人間失格を正価でさらに4回観たとします。5回を満たすと40%割引券が出て、66,000ウォンの席なら26,400ウォン安くなります。5回とも正価なら330,000ウォン、6回目に39,600ウォンを足して6回で369,600ウォン、1回あたり約61,600ウォンになります。6回とも正価なら396,000ウォンなので、26,400ウォンの得です。この程度ならカードを追いかける理由は薄いですね。カードの本当の値打ちは、タイムセールや早期予約が終わった後でも40〜50%を受けられる点にあります。",
+    "h2e": "割引は重ねられない、何を選ぶかが問題",
+    "pE1": "再鑑賞割引、カード割引券、早期予約、学生割引はたいてい重ねて使えず、予約画面では券種を一つだけ選びます。早期予約30%と再鑑賞30%が重なる時期なら金額は同じ。早期予約は期間が短く、再鑑賞はシーズン中ずっと使えるので、早期予約の間は無理にカード券を出さなくて大丈夫です。",
+    "pE2": "順番を決めるならこうです。まず予約画面に今出ている一番高い割引を見る。40〜50%ならそのまま予約し、30%以下なら手持ちの券と比べます。50%券があって早期予約が20%なら、券を使うほうが30ポイント得です。逆にタイムセールが50%なら、券を使わなくてもいい。券は期限が切れれば消えるので、大事に取っておいて使い損ねることもあります。",
+    "c2": "<b>迷ったら、二つの金額を紙に書いてみましょう。</b>今払う額と、券を後で使ったときに払う額を並べれば答えが見えます。シーズンの終わりが近いなら、取っておかずに観たい回で使ってしまったほうがいいですよ。",
+    "h2f": "特典はどこから漏れるか",
+    "pF1": "予約サイトのポイントやカードの特典は、支払い方法やキャンペーンで変わります。ポイントを多く付けるカードで払って割引券種を逃せば何も残らないので、割引を先に決めてから支払い方法を選びましょう。支払い前に表示された予定ポイントは最後の画面で変わることもあるので、確定画面でもう一度確認を。",
+    "pF2": "再鑑賞カードのスタンプは現地でしか押せません。その日の紙チケットを持ってブースに行く必要があり、モバイルの予約履歴やスクリーンショットは認められません。チケットの裏に確認のスタンプを押して使用済みにする場合が多いので、再鑑賞割引に使う証明用のチケットは分けておくと安心です。カードをなくすと再発行できないと書いた告知も多く、別のカードのスタンプを合算してもらうこともできません。",
+    "h2g": "観劇の日に用意するもの",
+    "liG1": "初めてカードをもらうなら、何回目から発行かを告知で確認",
+    "liG2": "チケットを受け取ったら、ブースの場所と時間を確認",
+    "liG3": "スタンプはその日のうちに、押されたかもその場で確認",
+    "liG4": "券種を選ぶときは重複可否と証明を見る",
+    "liG5": "使う券の期限とオンライン専用かを確認",
+    "liG6": "再鑑賞割引を使う日は紙チケットとカードを一緒に持つ",
+    "cw2": "<b>カード1枚で浮くのは1回あたり数千ウォンです。</b>押し忘れれば消え、証明を出せなければ定価との差額を払うことになります。終演後にブースへ5分だけ寄る習慣にすれば十分です。",
+    "nextAria": "続けて読む",
+    "nextHeading": "続けて読む",
+    "nc1Label": "証明・再鑑賞",
+    "nc1Title": "割引チケットの証明：身分証・学生／福祉・再鑑賞割引の注意点",
+    "nc1Sub": "認められる書類と、窓口で見落としやすい手順をまとめました。",
+    "nc2Label": "割引方式",
+    "nc2Title": "抽選・当日会場割引・サプライズ割引・タイムセール、何が違ってどう狙うか",
+    "nc2Sub": "4つの方式を表で比べ、条件を満たせなかったときに何が起きるかをまとめました。",
+    "footAria": "案内ページ",
+    "footAbout": "紹介",
+    "footPrivacy": "プライバシーポリシー",
+    "footContact": "お問い合わせ",
+    "footInfo": "YM ホットディール · ミュージカル・演劇のチケット発売・割引まとめ · 情報基準 2026-12-31"
+  }
+};
+  var LANG = 'ko';
+  var origTitle = document.title;
+  var origs = [];
+  function snap() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { origs.push({ el: el, kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { origs.push({ el: el, kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { origs.push({ el: el, kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') }); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) { a.dataset.baseHref = a.getAttribute('href'); });
+  }
+  function tr(key) {
+    var d = I18N[LANG];
+    return (d && d[key] !== undefined) ? d[key] : null;
+  }
+  function applyLanguage(lang, persist) {
+    LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+    document.documentElement.lang = HTML_LANG[LANG];
+    document.title = LANG === 'ko' ? origTitle : (tr('_title') || origTitle);
+    origs.forEach(function (o) {
+      var val = LANG === 'ko' ? null : tr(o.key);
+      if (o.kind === 'text') o.el.textContent = val !== null ? val : o.v;
+      else if (o.kind === 'html') o.el.innerHTML = val !== null ? val : o.v;
+      else if (o.kind === 'aria') o.el.setAttribute('aria-label', val !== null ? val : o.v);
+    });
+    document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === LANG;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.dataset.baseHref || a.getAttribute('href');
+      var hi = base.indexOf('#');
+      var hash = hi !== -1 ? base.slice(hi) : '';
+      var path = hi !== -1 ? base.slice(0, hi) : base;
+      var sep = path.indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', path + sep + 'lang=' + LANG + hash);
+    });
+    if (persist) {
+      try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+      try {
+        if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', LANG);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+  }
+  function detectLang() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem('cd_lang');
+      if (s && LANGS.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return 'ko';
+  }
+  snap();
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang'), true); });
+  });
+  (function bootLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  })();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -943,6 +943,110 @@ footer {
   line-height: 1.4;
   color: var(--quiet);
 }
+
+/* Floating promo card (뮤생뮤사) — navy + gold, non-blocking */
+.promo {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  width: min(356px, calc(100vw - 24px));
+  z-index: 70;
+  padding: 13px 14px 10px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #16263F 0%, #0E1A2D 100%);
+  color: #F3F5F9;
+  box-shadow: 0 14px 36px rgb(0 0 0 / .32), inset 0 0 0 1px rgb(212 175 55 / .38);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease-out, transform 260ms ease-out, visibility 0s linear 260ms;
+  text-align: left;
+}
+.promo.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 260ms ease-out, transform 260ms ease-out, visibility 0s;
+}
+.promo-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255 / .07);
+  color: #CBD3E1;
+  font-size: 15px;
+  font-weight: 700;
+}
+.promo-close:active { transform: scale(.94); }
+.promo-main {
+  display: block;
+  padding-right: 38px;
+  text-decoration: none;
+  color: inherit;
+}
+.promo-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(212 175 55 / .16);
+  color: #E8C15A;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.promo-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+.promo-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #B8C3D6;
+}
+.promo-chans { display: flex; gap: 6px; margin-top: 10px; }
+.promo-chan {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: rgb(255 255 255 / .09);
+  color: #EAF0FA;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.promo-chan.ig { background: #E8C15A; color: #1A1403; }
+.promo-chan:active { transform: scale(.97); }
+.promo-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
+.promo-hide {
+  min-height: 38px;
+  padding: 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #97A4BC;
+  text-decoration: underline;
+}
 </style>
 </head>
 <body>
@@ -1017,6 +1121,7 @@ footer {
   <div class="sheet" id="sheet"></div>
 </div>
 <div class="cal-pop" id="calPop" role="dialog" aria-label="Calendar"></div>
+<div class="promo" id="promo" role="complementary"></div>
 
 <script>
 const TODAY = '2026-12-30';
@@ -2607,7 +2712,14 @@ const I18N = {
     streamToday: '오늘 {time}',
     streamDay: '{md} {time}',
     streamEnds: '{md} {time}까지',
-    streamAlways: '상시 무료'
+    streamAlways: '상시 무료',
+    promoAria: '뮤생뮤사 채널 안내',
+    promoBadge: '뮤생뮤사',
+    promoTitle: '무대 밖 이야기도 뮤생뮤사에서',
+    promoSub: '티켓팅 팁 · 핫딜 소식 · 뮤지컬 일상을 인스타·스레드·유튜브에 올려요.',
+    promoCta: '인스타그램 보기',
+    promoHideToday: '오늘 하루 보지 않기',
+    promoCloseAria: '홍보 배너 닫기'
   },
   en: {
     pageTitle: 'YM Hotdeal · Ticket Open · Lottery · Time Sale',
@@ -2721,7 +2833,14 @@ const I18N = {
     streamToday: 'Today {time}',
     streamDay: '{md} {time}',
     streamEnds: 'Until {md} {time}',
-    streamAlways: 'Free anytime'
+    streamAlways: 'Free anytime',
+    promoAria: 'Musaengmusa channels',
+    promoBadge: 'Musaengmusa',
+    promoTitle: 'More backstage stories on Musaengmusa',
+    promoSub: 'Ticketing tips, hot deals and musical daily life on Instagram, Threads and YouTube.',
+    promoCta: 'Open Instagram',
+    promoHideToday: "Don't show today",
+    promoCloseAria: 'Close promo banner'
   },
   zh: {
     pageTitle: 'YM 演出特惠 · 开票 · 抽签 · 限时特价',
@@ -2833,7 +2952,14 @@ const I18N = {
     streamToday: '今天 {time}',
     streamDay: '{md} {time}',
     streamEnds: '截至 {md} {time}',
-    streamAlways: '随时免费'
+    streamAlways: '随时免费',
+    promoAria: 'Musaengmusa 频道',
+    promoBadge: 'Musaengmusa',
+    promoTitle: '台前幕后的故事都在 Musaengmusa',
+    promoSub: '抢票技巧、特惠消息和音乐剧日常，都在 Instagram、Threads、YouTube。',
+    promoCta: '打开 Instagram',
+    promoHideToday: '今天不再显示',
+    promoCloseAria: '关闭推广横幅'
   },
   ja: {
     pageTitle: 'YM ホットディール · チケット発売 · 抽選 · タイムセール',
@@ -2945,7 +3071,14 @@ const I18N = {
     streamToday: '本日 {time}',
     streamDay: '{md} {time}',
     streamEnds: '{md} {time}まで',
-    streamAlways: '常時無料'
+    streamAlways: '常時無料',
+    promoAria: 'ムセン・ムサ チャンネル',
+    promoBadge: 'ムセン・ムサ',
+    promoTitle: '舞台裏の話もムセン・ムサで',
+    promoSub: 'チケットのコツ・お得情報・ミュージカルの日常をInstagram・Threads・YouTubeで。',
+    promoCta: 'Instagramを見る',
+    promoHideToday: '今日は表示しない',
+    promoCloseAria: 'プロモーションバナーを閉じる'
   }
 };
 
@@ -3180,6 +3313,7 @@ function applyLanguage(lang, persist) {
     } catch (e) {}
   }
   renderAll();
+  renderPromo();
   if (currentSheetId) openDetail(currentSheetId);
 }
 
@@ -3475,6 +3609,65 @@ function bindCalButtons(container) {
   });
 }
 
+/* ===== 하단 플로팅 홍보 카드 (뮤생뮤사) — × (세션) / 오늘 하루 보지 않기 (localStorage 날짜) ===== */
+let promoTimer = null;
+
+function promoHidden() {
+  try { if (sessionStorage.getItem('cd_promo_hide_session') === '1') return true; } catch (e) {}
+  try { if (localStorage.getItem('cd_promo_hide_date') === TODAY) return true; } catch (e) {}
+  return false;
+}
+
+function hidePromo() {
+  const p = document.getElementById('promo');
+  if (p) p.classList.remove('show');
+}
+
+function renderPromo() {
+  const p = document.getElementById('promo');
+  if (!p) return;
+  p.setAttribute('aria-label', t('promoAria'));
+  p.innerHTML = `
+    <button class="promo-close" type="button" id="promoClose" aria-label="${esc(t('promoCloseAria'))}">✕</button>
+    <a class="promo-main" href="https://www.instagram.com/musaengmusa/" target="_blank" rel="noopener noreferrer">
+      <div class="promo-head"><span class="promo-badge">✦ ${esc(t('promoBadge'))}</span></div>
+      <p class="promo-title">${esc(t('promoTitle'))}</p>
+      <p class="promo-sub">${esc(t('promoSub'))}</p>
+    </a>
+    <div class="promo-chans">
+      <a class="promo-chan ig" href="https://www.instagram.com/musaengmusa/" target="_blank" rel="noopener noreferrer">${esc(t('promoCta'))} ↗</a>
+      <a class="promo-chan" href="https://www.threads.com/@musaengmusa" target="_blank" rel="noopener noreferrer">${esc(t('socialThreads'))}</a>
+      <a class="promo-chan" href="https://www.youtube.com/channel/UCfukvvxZE4cV00T3TZzdQZw" target="_blank" rel="noopener noreferrer">${esc(t('socialYoutube'))}</a>
+    </div>
+    <div class="promo-foot">
+      <button class="promo-hide" type="button" id="promoHideToday">${esc(t('promoHideToday'))}</button>
+    </div>`;
+  const closeBtn = document.getElementById('promoClose');
+  if (closeBtn) closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    try { sessionStorage.setItem('cd_promo_hide_session', '1'); } catch (err) {}
+    hidePromo();
+  });
+  const hideBtn = document.getElementById('promoHideToday');
+  if (hideBtn) hideBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    try { localStorage.setItem('cd_promo_hide_date', TODAY); } catch (err) {}
+    hidePromo();
+  });
+}
+
+function schedulePromo() {
+  if (promoHidden()) return;
+  if (promoTimer) clearTimeout(promoTimer);
+  promoTimer = setTimeout(() => {
+    if (promoHidden()) return;
+    const bd = document.getElementById('backdrop');
+    if (bd && bd.classList.contains('open')) return;
+    const p = document.getElementById('promo');
+    if (p) p.classList.add('show');
+  }, 1200);
+}
+
 function matchSearch(d) {
   if (!searchText) return true;
   const q = searchText.toLowerCase();
@@ -3722,6 +3915,7 @@ function openDetail(id) {
   const d = DEALS.find(x => x.id === id);
   if (!d) return;
   currentSheetId = d.id;
+  hidePromo();
   const saved = isSaved(d.id);
   const sheet = document.getElementById('sheet');
   const exclNote = (d.saleType === 'presale' ? t('exclPresale') : t('exclOnly'));
@@ -3866,6 +4060,7 @@ document.querySelectorAll('#langSwitch .lang-btn').forEach(btn => {
   let q = null;
   try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
   applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  schedulePromo();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->

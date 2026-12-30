@@ -161,7 +161,7 @@ a { color: inherit; }
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   width: 100%;
 }
@@ -798,6 +798,151 @@ footer {
   line-height: 1.45;
   color: var(--quiet);
 }
+
+/* Free stream tab (무료중계) */
+.b-stream { background: var(--green-bg); color: var(--green); }
+.b-platform { background: var(--fill); color: var(--quiet); }
+.b-live { background: var(--red-bg); color: var(--red); }
+.b-vod { background: var(--blue-bg); color: var(--blue); }
+.stream-note {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.stream-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.stream-go {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.stream-go:active { transform: scale(.97); }
+
+/* Add-to-calendar button & popover */
+.cal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cal-btn:active { transform: scale(.97); }
+.open-cal-row { margin-top: 7px; }
+.deal-cal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cal-pop {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 80;
+  width: min(264px, calc(100vw - 16px));
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-float);
+  display: none;
+  text-align: left;
+}
+.cal-pop.open { display: block; }
+.cal-pop-title {
+  margin: 0 0 3px;
+  font-size: 12.5px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.cal-pop-when {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.cal-pop-opt {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+}
+.cal-pop-opt:active { transform: scale(.98); }
+.cal-opt-ics { background: var(--key); color: var(--on-key); }
+.cal-opt-g { background: var(--fill); color: var(--text); }
+.cal-pop-hint {
+  margin: 8px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--quiet);
+}
+.cal-sheet {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--fill);
+}
+.cal-sheet-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.cal-sheet-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cal-sheet-btns .btn-primary,
+.cal-sheet-btns .btn-secondary {
+  flex: 1 1 130px;
+  min-height: 44px;
+  font-size: 13px;
+  background: var(--card);
+  color: var(--text);
+}
+.cal-sheet-btns .btn-primary {
+  background: var(--key);
+  color: var(--on-key);
+}
+.cal-hint {
+  margin: 8px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--quiet);
+}
 </style>
 </head>
 <body>
@@ -807,7 +952,7 @@ footer {
       <div class="title-row">
         <h1 data-i18n="brand">연뮤핫딜</h1>
         <div class="header-actions">
-          <div class="meta-pill">2026.12.29</div>
+          <div class="meta-pill">2026.12.30</div>
         </div>
       </div>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
@@ -871,6 +1016,7 @@ footer {
 <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet" id="sheet"></div>
 </div>
+<div class="cal-pop" id="calPop" role="dialog" aria-label="Calendar"></div>
 
 <script>
 const TODAY = '2026-12-30';
@@ -2064,6 +2210,232 @@ const DEALS = [
     sourceLabel: '제작사 공지 원문',
     sourceUrl: 'https://www.instagram.com/p/DhSR-KsoHsp/',
     verifyNeeded: false
+  },
+
+  /* ===== 무료중계 (공식 채널이 무료로 공개하는 실황·다시보기만 등록) ===== */
+  {
+    id: 'stream-hxh-stage3',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'live',
+    streamKindLabel: '예정 라이브',
+    streamPlatform: 'YouTube',
+    status: 'upcoming',
+    statusLabel: '예정 라이브',
+    genre: '연극',
+    title: '무대 〈HUNTER×HUNTER〉 THE STAGE 3 (무료 프리미어)',
+    eventName: '주간소년점프 공식 유튜브 무료 프리미어',
+    venue: '온라인 · YouTube 점프 채널',
+    benefit: '오늘 21:00 무료 프리미어',
+    discountNum: 0,
+    salePeriod: '2026-12-30(수) 21:00 프리미어 ~ 2027-01-01(금) 12:00 무료 아카이브',
+    targetDates: 'YouTube에서 무료 시청 (가입·결제 없음)',
+    sortDate: '2026-12-30T21:00',
+    streamStart: '2026-12-30T21:00:00+09:00',
+    streamEnd: '2027-01-01T12:00:00+09:00',
+    streamDurationMin: 120,
+    platform: 'YouTube · 점프 채널(주간소년점프 공식)',
+    rules: '『HUNTER×HUNTER』 THE STAGE 4 前편 개막 기념으로 과거 3작품 본편을 점프 채널에서 무료 공개. 3작품은 2026-12-30(수) 21:00 프리미어 공개 후 2027-01-01(금) 12:00까지 아카이브 무료 시청. 1·2작품도 각각 12/30 12:00, 12/31 12:00까지 무료.',
+    caution: '일본 공연(일본어 음성) · 한국어 자막 여부는 확인되지 않음. 아카이브는 12:00 정각에 끝나니 시간 여유를 두고 시청하세요.',
+    noticedAt: '2026-12-30',
+    bookingLabel: '유튜브에서 보기',
+    bookingUrl: 'https://www.youtube.com/watch?v=w27iJgCou_Y',
+    bookingLinks: [
+      { label: 'YouTube 점프 채널', url: 'https://www.youtube.com/watch?v=w27iJgCou_Y' },
+      { label: '공식 안내', url: 'https://hunter-stage.jp/news/1218a/' }
+    ],
+    sourceLabel: '공식 안내 보기',
+    sourceUrl: 'https://hunter-stage.jp/news/1218a/',
+    verifyNeeded: false
+  },
+  {
+    id: 'stream-hxh-stage2',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '무료 다시보기',
+    streamPlatform: 'YouTube',
+    status: 'active',
+    statusLabel: '무료 다시보기',
+    genre: '연극',
+    title: '무대 〈HUNTER×HUNTER〉 THE STAGE 2 (무료 다시보기)',
+    eventName: '주간소년점프 공식 유튜브 무료 아카이브',
+    venue: '온라인 · YouTube 점프 채널',
+    benefit: '무료 다시보기 · 12/31 12:00까지',
+    discountNum: 0,
+    salePeriod: '2026-12-29(화) 21:00 프리미어 ~ 2026-12-31(목) 12:00 무료 아카이브',
+    targetDates: 'YouTube에서 무료 시청 (가입·결제 없음)',
+    sortDate: '2026-12-31T12:00',
+    streamStart: '2026-12-29T21:00:00+09:00',
+    streamEnd: '2026-12-31T12:00:00+09:00',
+    streamDurationMin: 209,
+    platform: 'YouTube · 점프 채널(주간소년점프 공식)',
+    rules: '『HUNTER×HUNTER』 THE STAGE 4 前편 개막 기념으로 과거 3작품 본편을 점프 채널에서 무료 공개. 2작품은 2026-12-29(화) 21:00 프리미어 공개, 2026-12-31(목) 12:00까지 아카이브 무료 시청. 재생시간 3시간 28분 51초.',
+    caution: '일본 공연(일본어 음성) · 한국어 자막 여부는 확인되지 않음. 아카이브는 12:00 정각에 끝납니다.',
+    noticedAt: '2026-12-30',
+    bookingLabel: '유튜브에서 보기',
+    bookingUrl: 'https://www.youtube.com/watch?v=0APuEWeyiuU',
+    bookingLinks: [
+      { label: 'YouTube 점프 채널', url: 'https://www.youtube.com/watch?v=0APuEWeyiuU' },
+      { label: '공식 안내', url: 'https://hunter-stage.jp/news/1218a/' }
+    ],
+    sourceLabel: '공식 안내 보기',
+    sourceUrl: 'https://hunter-stage.jp/news/1218a/',
+    verifyNeeded: false
+  },
+  {
+    id: 'stream-hxh-stage1',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '무료 다시보기',
+    streamPlatform: 'YouTube',
+    status: 'active',
+    statusLabel: '무료 다시보기',
+    genre: '연극',
+    title: '무대 〈HUNTER×HUNTER〉 THE STAGE (무료 다시보기)',
+    eventName: '주간소년점프 공식 유튜브 무료 아카이브',
+    venue: '온라인 · YouTube 점프 채널',
+    benefit: '무료 다시보기 · 오늘 12:00 종료',
+    discountNum: 0,
+    salePeriod: '2026-12-28(월) 21:00 프리미어 ~ 2026-12-30(수) 12:00 무료 아카이브',
+    targetDates: 'YouTube에서 무료 시청 (가입·결제 없음)',
+    sortDate: '2026-12-30T12:00',
+    streamStart: '2026-12-28T21:00:00+09:00',
+    streamEnd: '2026-12-30T12:00:00+09:00',
+    streamDurationMin: 172,
+    platform: 'YouTube · 점프 채널(주간소년점프 공식)',
+    rules: '『HUNTER×HUNTER』 THE STAGE 4 前편 개막 기념으로 과거 3작품 본편을 점프 채널에서 무료 공개. 1작품은 2026-12-28(월) 21:00 프리미어 공개, 2026-12-30(수) 12:00까지 아카이브 무료 시청. 재생시간 2시간 52분 06초.',
+    caution: '오늘 12:00 정각에 무료 공개가 끝납니다. 일본 공연(일본어 음성) · 한국어 자막 여부는 확인되지 않음.',
+    noticedAt: '2026-12-30',
+    bookingLabel: '유튜브에서 보기',
+    bookingUrl: 'https://www.youtube.com/watch?v=XigNHRwRLlc',
+    bookingLinks: [
+      { label: 'YouTube 점프 채널', url: 'https://www.youtube.com/watch?v=XigNHRwRLlc' },
+      { label: '공식 안내', url: 'https://hunter-stage.jp/news/1218a/' }
+    ],
+    sourceLabel: '공식 안내 보기',
+    sourceUrl: 'https://hunter-stage.jp/news/1218a/',
+    verifyNeeded: false
+  },
+  {
+    id: 'stream-bballae-7000',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '무료 다시보기',
+    streamPlatform: 'YouTube',
+    status: 'active',
+    statusLabel: '무료 다시보기',
+    genre: '뮤지컬',
+    title: "뮤지컬 〈빨래〉 7,000회 기념 '슬플 땐 빨래를 해' 공연 실황",
+    eventName: '누적공연 7,000회 기념 공연 실황 클립',
+    venue: '온라인 · YouTube 〈뮤지컬 빨래〉 공식 채널',
+    benefit: '공식 공연 실황 클립 무료 공개',
+    discountNum: 0,
+    salePeriod: '2026-12-02 공개 · 상시 무료 (재생 6분 03초)',
+    targetDates: 'YouTube에서 무료 시청 (가입·결제 없음)',
+    sortDate: '2027-01-05',
+    platform: 'YouTube · 뮤지컬 빨래 공식 채널',
+    rules: "뮤지컬 〈빨래〉 누적공연 7,000회 기념으로 제작사 공식 유튜브에 공개한 '슬플 땐 빨래를 해' 공연 실황 클립(6분 03초). 2026 시즌은 2026-06-11 ~ 2027-02-21 NOL 유니플렉스 2관.",
+    caution: '전막 실황이 아닌 약 6분 분량의 주요 장면 공연 실황 클립입니다.',
+    noticedAt: '2026-12-30',
+    bookingLabel: '유튜브에서 보기',
+    bookingUrl: 'https://www.youtube.com/watch?v=zNehpJJEvkk',
+    bookingLinks: [
+      { label: 'YouTube 〈뮤지컬 빨래〉', url: 'https://www.youtube.com/watch?v=zNehpJJEvkk' }
+    ],
+    verifyNeeded: false
+  },
+  {
+    id: 'stream-chicago-presscall',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '무료 다시보기',
+    streamPlatform: 'YouTube',
+    status: 'active',
+    statusLabel: '무료 다시보기',
+    genre: '뮤지컬',
+    title: '뮤지컬 〈시카고〉 프레스콜 풀영상',
+    eventName: '한국 초연 26주년 프레스콜 무대 시연 풀영상',
+    venue: '온라인 · YouTube 티브이데일리 공식 채널',
+    benefit: '프레스콜 무대 시연 풀영상 무료 공개',
+    discountNum: 0,
+    salePeriod: '2026-12-10 공개 · 상시 무료 (재생 28분 14초)',
+    targetDates: 'YouTube에서 무료 시청 (가입·결제 없음)',
+    sortDate: '2027-01-05',
+    platform: 'YouTube · 티브이데일리 공식 채널',
+    rules: '한국 초연 26주년 〈시카고〉 프레스콜 무대 시연 풀영상. All That Jazz, When You Are Good to Mama, Roxie, Nowadays~Hot Honey Rag 등 7개 장면(28분 14초). 언론사 공식 유튜브 공개 영상.',
+    caution: '현장 프레스콜 영상(공연 전막 아님). 캐스트는 영상 공개 시점 기준.',
+    noticedAt: '2026-12-30',
+    bookingLabel: '유튜브에서 보기',
+    bookingUrl: 'https://www.youtube.com/watch?v=0S7_OXTXrCY',
+    bookingLinks: [
+      { label: 'YouTube 티브이데일리', url: 'https://www.youtube.com/watch?v=0S7_OXTXrCY' }
+    ],
+    verifyNeeded: false
+  },
+  {
+    id: 'stream-undermoonbow-presscall',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '무료 다시보기',
+    streamPlatform: 'YouTube',
+    status: 'active',
+    statusLabel: '무료 다시보기',
+    genre: '뮤지컬',
+    title: '뮤지컬 〈언더 문보우〉 프레스콜 기자간담회 풀영상',
+    eventName: '창작 뮤지컬 프레스콜 기자간담회 풀영상',
+    venue: '온라인 · YouTube iMBC연예 공식 채널',
+    benefit: '프레스콜·기자간담회 풀영상 무료 공개',
+    discountNum: 0,
+    salePeriod: '2026-12-15 공개 · 상시 무료 (재생 34분 38초)',
+    targetDates: 'YouTube에서 무료 시청 (가입·결제 없음)',
+    sortDate: '2027-01-05',
+    platform: 'YouTube · iMBC연예 공식 채널',
+    rules: '창작 뮤지컬 〈언더 문보우〉 프레스콜 기자간담회 풀영상(34분 38초). 2026-12-15 대학로 NOL 서경스퀘어에서 진행. 언론사 공식 유튜브 공개 영상.',
+    caution: '현장 프레스콜 영상(공연 전막 아님).',
+    noticedAt: '2026-12-30',
+    bookingLabel: '유튜브에서 보기',
+    bookingUrl: 'https://www.youtube.com/watch?v=3ptvqLM6u6M',
+    bookingLinks: [
+      { label: 'YouTube iMBC연예', url: 'https://www.youtube.com/watch?v=3ptvqLM6u6M' }
+    ],
+    verifyNeeded: false
+  },
+  {
+    id: 'stream-mobydick-onassis',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '무료 다시보기',
+    streamPlatform: 'YouTube',
+    status: 'active',
+    statusLabel: '무료 다시보기',
+    genre: '뮤지컬',
+    title: '뮤지컬 〈Moby Dick〉 (Onassis Foundation 무료 전막 공개)',
+    eventName: '그리스 뮤지컬 전막 공식 무료 공개',
+    venue: '온라인 · YouTube Onassis Foundation 공식 채널',
+    benefit: '전막 공연 영상 무료 공개 (190분)',
+    discountNum: 0,
+    salePeriod: '2026-12-23 공개 · 기간 제한 없이 무료 (재생 3시간 14분)',
+    targetDates: 'YouTube에서 무료 시청 (가입·결제 없음)',
+    sortDate: '2027-01-05',
+    platform: 'YouTube · Onassis Foundation 공식 채널',
+    rules: '그리스 아테네에서 공연된 뮤지컬 〈Moby Dick〉(음악·대본 디미트리스 파파디미트리우, 연출 야니스 카클레아스)을 Onassis Foundation이 공식 유튜브에 전막 공개. 2026-12-23 19:00(그리스 시간) 프리미어, 기간 제한 없이 무료.',
+    caution: '그리스어 공연 · 한국어 자막 없음. 영어 자막 여부는 확인되지 않음.',
+    noticedAt: '2026-12-30',
+    bookingLabel: '유튜브에서 보기',
+    bookingUrl: 'https://www.youtube.com/watch?v=itxIWd_dNxY',
+    bookingLinks: [
+      { label: 'YouTube Onassis Foundation', url: 'https://www.youtube.com/watch?v=itxIWd_dNxY' },
+      { label: '공식 안내', url: 'https://www.onassis.org/news/moby-dick-the-musical-comes-to-the-onassis-channel-on-youtube' }
+    ],
+    sourceLabel: '공식 안내 보기',
+    sourceUrl: 'https://www.onassis.org/news/moby-dick-the-musical-comes-to-the-onassis-channel-on-youtube',
+    verifyNeeded: false
   }
 ];
 
@@ -2073,6 +2445,7 @@ const CATS = [
   { id: 'timesale', label: '타임특가' },
   { id: 'onsite', label: '현장할인' },
   { id: 'surprise', label: '깜짝할인' },
+  { id: 'stream', label: '무료중계' },
   { id: 'saved', label: '찜' },
   { id: 'all', label: '전체' },
   { id: 'guide', label: '가이드' }
@@ -2127,7 +2500,7 @@ const I18N = {
   ko: {
     pageTitle: '연뮤핫딜 · 티켓오픈 · 로터리 · 타임특가',
     brand: '연뮤핫딜',
-    subtitle: '티켓오픈(선예매·일반예매) 시간대별 · 로터리 · 타임특가 · 현장할인',
+    subtitle: '티켓오픈(선예매·일반예매) 시간대별 · 로터리 · 타임특가 · 현장할인 · 무료중계',
     socialAria: '뮤생뮤사 채널',
     socialIg: '인스타 ↗',
     socialThreads: '스레드 ↗',
@@ -2139,6 +2512,7 @@ const I18N = {
     cat_timesale: '타임특가',
     cat_onsite: '현장할인',
     cat_surprise: '깜짝할인',
+    cat_stream: '무료중계',
     cat_saved: '찜',
     cat_all: '전체',
     cat_guide: '가이드',
@@ -2211,12 +2585,32 @@ const I18N = {
     sheetNotice: '',
     guideNote: '티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 가이드 4편이에요. 카드를 누르면 ymhotdeal.com의 가이드 페이지로 열려요.',
     guideMore: '전체 가이드 보기 ↗',
-    guideReadMin: '약 {n}분'
+    guideReadMin: '약 {n}분',
+    calBtn: '캘린더',
+    calTitle: '캘린더에 추가',
+    calApple: 'Apple · 기기 캘린더 (.ics)',
+    calGoogle: 'Google 캘린더',
+    calHint: '30분 전 · 10분 전 알림이 함께 등록돼요.',
+    calOpen: '티켓 오픈',
+    calLottery: '로터리 마감',
+    calSale: '할인 마감',
+    calStream: '무료 중계',
+    onlineLoc: '온라인',
+    streamWatch: '시청하기',
+    streamNote: '공식 제작사·극장·유튜브·네이버TV 채널이 직접 무료로 공개하는 실황·다시보기만 모아요. 3시간마다 구글·네이버·유튜브·인스타·X에서 공식 무료중계를 자동 점검해요.',
+    emptyStream: '지금 열려 있는 무료 중계가 없어요. 3시간마다 공식 채널을 다시 확인해요.',
+    rowStreamWhen: '방송 · 공개 일정',
+    sheetStreamWhen: '방송 · 공개 일정',
+    sheetWatchHow: '시청 방법',
+    streamToday: '오늘 {time}',
+    streamDay: '{md} {time}',
+    streamEnds: '{md} {time}까지',
+    streamAlways: '상시 무료'
   },
   en: {
     pageTitle: 'YM Hotdeal · Ticket Open · Lottery · Time Sale',
     brand: 'YM Hotdeal',
-    subtitle: 'Ticket opens (presale · general) by time · Lotteries · Time sales · On-site discounts',
+    subtitle: 'Ticket opens (presale · general) by time · Lotteries · Time sales · On-site discounts · Free streams',
     socialAria: 'Musaengmusa channels',
     socialIg: 'Instagram ↗',
     socialThreads: 'Threads ↗',
@@ -2228,6 +2622,7 @@ const I18N = {
     cat_timesale: 'Time Sale',
     cat_onsite: 'On-site',
     cat_surprise: 'Surprise',
+    cat_stream: 'Free Streams',
     cat_saved: 'Saved',
     cat_all: 'All',
     cat_guide: 'Guide',
@@ -2302,12 +2697,32 @@ const I18N = {
     sheetNotice: 'Official notice text (benefit, terms, venue) is shown in Korean as-is to keep ticketing terms exact.',
     guideNote: 'Short guides worth a read before ticketing. Tap a card to open the full guide on ymhotdeal.com.',
     guideMore: 'See all guides ↗',
-    guideReadMin: '{n} min read'
+    guideReadMin: '{n} min read',
+    calBtn: 'Calendar',
+    calTitle: 'Add to calendar',
+    calApple: 'Apple · Device calendar (.ics)',
+    calGoogle: 'Google Calendar',
+    calHint: 'Adds two reminders: 30 min and 10 min before.',
+    calOpen: 'Ticket Open',
+    calLottery: 'Lottery Deadline',
+    calSale: 'Discount Deadline',
+    calStream: 'Free Stream',
+    onlineLoc: 'Online',
+    streamWatch: 'Watch',
+    streamNote: 'Only free official streams and replays published by producers, theatres, YouTube or Naver TV channels. Every 3 hours we auto-check Google, Naver, YouTube, Instagram and X for official free streams.',
+    emptyStream: 'No free streams are open right now. We re-check official channels every 3 hours.',
+    rowStreamWhen: 'Broadcast / release',
+    sheetStreamWhen: 'Broadcast / release schedule',
+    sheetWatchHow: 'How to watch',
+    streamToday: 'Today {time}',
+    streamDay: '{md} {time}',
+    streamEnds: 'Until {md} {time}',
+    streamAlways: 'Free anytime'
   },
   zh: {
     pageTitle: 'YM 演出特惠 · 开票 · 抽签 · 限时特价',
     brand: 'YM 演出特惠',
-    subtitle: '开票（预购·普通购票）按时段 · 抽签 · 限时特价 · 现场折扣',
+    subtitle: '开票（预购·普通购票）按时段 · 抽签 · 限时特价 · 现场折扣 · 免费直播',
     socialAria: 'Musaengmusa 频道',
     socialIg: 'Instagram ↗',
     socialThreads: 'Threads ↗',
@@ -2319,6 +2734,7 @@ const I18N = {
     cat_timesale: '限时特价',
     cat_onsite: '现场折扣',
     cat_surprise: '惊喜折扣',
+    cat_stream: '免费直播',
     cat_saved: '收藏',
     cat_all: '全部',
     cat_guide: '指南',
@@ -2391,12 +2807,32 @@ const I18N = {
     sheetNotice: '官方公告原文（优惠、条件、场馆等）为韩文，原样显示以确保购票条款准确。',
     guideNote: '购票前读一遍会有帮助的简短短指南。点击卡片即可打开 ymhotdeal.com 的指南页面。',
     guideMore: '查看全部指南 ↗',
-    guideReadMin: '约 {n} 分钟'
+    guideReadMin: '约 {n} 分钟',
+    calBtn: '日历',
+    calTitle: '添加到日历',
+    calApple: 'Apple · 设备日历 (.ics)',
+    calGoogle: 'Google 日历',
+    calHint: '同时添加提前 30 分钟和提前 10 分钟两个提醒。',
+    calOpen: '开票',
+    calLottery: '抽签截止',
+    calSale: '折扣截止',
+    calStream: '免费直播',
+    onlineLoc: '线上',
+    streamWatch: '观看',
+    streamNote: '只收录制作方、剧场、YouTube、Naver TV 官方频道直接免费公开的直播与回放。每 3 小时自动检查 Google、Naver、YouTube、Instagram、X 上的官方免费直播。',
+    emptyStream: '目前没有正在进行的免费直播。我们每 3 小时会重新检查官方频道。',
+    rowStreamWhen: '播出 · 公开日程',
+    sheetStreamWhen: '播出 · 公开日程',
+    sheetWatchHow: '观看方式',
+    streamToday: '今天 {time}',
+    streamDay: '{md} {time}',
+    streamEnds: '截至 {md} {time}',
+    streamAlways: '随时免费'
   },
   ja: {
     pageTitle: 'YM ホットディール · チケット発売 · 抽選 · タイムセール',
     brand: 'YM ホットディール',
-    subtitle: 'チケット発売（先行・一般）時間帯別 · 抽選 · タイムセール · 当日割引',
+    subtitle: 'チケット発売（先行・一般）時間帯別 · 抽選 · タイムセール · 当日割引 · 無料配信',
     socialAria: 'ムセン・ムサ チャンネル',
     socialIg: 'インスタ ↗',
     socialThreads: 'Threads ↗',
@@ -2408,6 +2844,7 @@ const I18N = {
     cat_timesale: 'タイムセール',
     cat_onsite: '当日割引',
     cat_surprise: 'サプライズ',
+    cat_stream: '無料配信',
     cat_saved: '保存',
     cat_all: 'すべて',
     cat_guide: 'ガイド',
@@ -2480,7 +2917,27 @@ const I18N = {
     sheetNotice: '公式告知の原文（特典・条件・会場など）は、チケット条件を正確に保つため韓国語のまま表示しています。',
     guideNote: 'チケットの前に一度読んでおくとわかりやすい短いガイドです。カードを押すと ymhotdeal.com のガイドページが開きます。',
     guideMore: 'ガイドをすべて見る ↗',
-    guideReadMin: '約{n}分'
+    guideReadMin: '約{n}分',
+    calBtn: 'カレンダー',
+    calTitle: 'カレンダーに追加',
+    calApple: 'Apple · 端末カレンダー (.ics)',
+    calGoogle: 'Google カレンダー',
+    calHint: '30分前・10分前のリマインダーが2つ登録されます。',
+    calOpen: 'チケット発売',
+    calLottery: '抽選締切',
+    calSale: '割引締切',
+    calStream: '無料配信',
+    onlineLoc: 'オンライン',
+    streamWatch: '視聴する',
+    streamNote: '制作会社・劇場・YouTube・Naver TVの公式チャンネルが無料公開している配信・アーカイブのみ掲載しています。3時間ごとにGoogle・Naver・YouTube・Instagram・Xで公式の無料配信を自動チェックします。',
+    emptyStream: '現在公開中の無料配信はありません。3時間ごとに公式チャンネルを再確認します。',
+    rowStreamWhen: '配信・公開予定',
+    sheetStreamWhen: '配信・公開予定',
+    sheetWatchHow: '視聴方法',
+    streamToday: '本日 {time}',
+    streamDay: '{md} {time}',
+    streamEnds: '{md} {time}まで',
+    streamAlways: '常時無料'
   }
 };
 
@@ -2518,7 +2975,10 @@ const LABEL_TRANS = {
   '충무아트센터 회원 선예매': { en: 'Chungmu Art Center Members Presale', zh: '忠武艺术中心会员预购', ja: '忠武アートセンター会員先行' },
   '예술의전당 유료회원 단독': { en: 'Seoul Arts Center Paid Members Only', zh: '艺术殿堂付费会员独家', ja: '芸術の殿堂有料会員限定' },
   'NOL 단독 · 연우패밀리 선예매': { en: 'NOL Exclusive · Yeonwoo Family Presale', zh: 'NOL 独家 · 延宇Family预购', ja: 'NOL独占・ヨヌファミリー先行' },
-  'NOL 단독 · 토핑 선예매': { en: 'NOL Exclusive · Topping Presale', zh: 'NOL 独家 · Topping预购', ja: 'NOL独占・トッピング先行' }
+  'NOL 단독 · 토핑 선예매': { en: 'NOL Exclusive · Topping Presale', zh: 'NOL 独家 · Topping预购', ja: 'NOL独占・トッピング先行' },
+  '무료중계': { en: 'Free Streams', zh: '免费直播', ja: '無料配信' },
+  '예정 라이브': { en: 'Live · Upcoming', zh: '即将直播', ja: '配信予定' },
+  '무료 다시보기': { en: 'Free Replay', zh: '免费回看', ja: '無料アーカイブ' }
 };
 
 /* 작품명(작품 키워드) 번역 — 새 시즌·회차가 붙어도 작품명으로 찾을 수 있게 둔 보조 사전 */
@@ -2609,7 +3069,14 @@ const TITLE_FULL_TRANS = {
   '리플리': { en: 'Ripley', zh: '瑞普利', ja: 'リプリー' },
   '밤에 먹는 무화과': { en: 'Figs Eaten at Night', zh: '夜晚吃的无花果', ja: '夜に食べるイチジク' },
   '미안해 아빠 (3차)': { en: 'Sorry, Dad · 3rd Round', zh: '对不起，爸爸 · 第3轮', ja: 'ごめんねパパ · 3回' },
-  '와일드 와일드 (2~3월)': { en: 'WILD WILD · Feb–Mar', zh: 'WILD WILD · 2~3月', ja: 'ワイルド・ワイルド · 2~3月' }
+  '와일드 와일드 (2~3월)': { en: 'WILD WILD · Feb–Mar', zh: 'WILD WILD · 2~3月', ja: 'ワイルド・ワイルド · 2~3月' },
+  '무대 〈HUNTER×HUNTER〉 THE STAGE 3 (무료 프리미어)': { en: 'Stage: HUNTER×HUNTER THE STAGE 3 · Free Premiere', zh: '舞台《HUNTER×HUNTER》THE STAGE 3 · 免费首映', ja: '舞台『HUNTER×HUNTER』THE STAGE 3 · 無料プレミア公開' },
+  '무대 〈HUNTER×HUNTER〉 THE STAGE 2 (무료 다시보기)': { en: 'Stage: HUNTER×HUNTER THE STAGE 2 · Free Replay', zh: '舞台《HUNTER×HUNTER》THE STAGE 2 · 免费回看', ja: '舞台『HUNTER×HUNTER』THE STAGE 2 · 無料アーカイブ' },
+  '무대 〈HUNTER×HUNTER〉 THE STAGE (무료 다시보기)': { en: 'Stage: HUNTER×HUNTER THE STAGE · Free Replay', zh: '舞台《HUNTER×HUNTER》THE STAGE · 免费回看', ja: '舞台『HUNTER×HUNTER』THE STAGE · 無料アーカイブ' },
+  "뮤지컬 〈빨래〉 7,000회 기념 '슬플 땐 빨래를 해' 공연 실황": { en: "Musical Bballae · 7,000th Show Clip 'Sing When You're Sad'", zh: "音乐剧《Bballae》7,000场纪念「难过时就洗衣服」演出实况", ja: "ミュージカル『パルレ（빨래）』7000回記念「슬플 땐 빨래를 해」公演映像" },
+  '뮤지컬 〈시카고〉 프레스콜 풀영상': { en: 'Musical Chicago · Full Press Call Video', zh: '音乐剧《芝加哥》· 媒体试演全场视频', ja: 'ミュージカル『シカゴ』· プレスコール完全版' },
+  '뮤지컬 〈언더 문보우〉 프레스콜 기자간담회 풀영상': { en: 'Musical Under Moonbow · Full Press Call & Press Conference', zh: '音乐剧《Under Moonbow》· 媒体试演记者会全场视频', ja: 'ミュージカル『アンダー・ムーンボウ』· プレスコール記者会見完全版' },
+  '뮤지컬 〈Moby Dick〉 (Onassis Foundation 무료 전막 공개)': { en: 'Musical Moby Dick · Free Full Show (Onassis Foundation)', zh: '音乐剧《Moby Dick》· 免费全场（Onassis Foundation）', ja: 'ミュージカル『Moby Dick』· 無料本編公開（Onassis Foundation）' }
 };
 
 function t(key, vars) {
@@ -2766,6 +3233,240 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
 
+/* ===== 캘린더 추가 (.ics · Google 캘린더, 30분/10분 전 알림) ===== */
+const KST_OFFSET_MS = 9 * 3600000;
+let calPopId = null;
+
+function kstToMs(dateStr, timeStr) {
+  const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+  const tm = /^(\d{1,2}):(\d{2})$/.exec(timeStr || '');
+  if (!dm || !tm) return null;
+  return Date.UTC(+dm[1], +dm[2] - 1, +dm[3], +tm[1], +tm[2]) - KST_OFFSET_MS;
+}
+
+function parseKstDateTime(str) {
+  const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})/.exec(str || '');
+  if (!m) return null;
+  return kstToMs(m[1], m[2] + ':' + m[3]);
+}
+
+/* salePeriod 안에서 특정 날짜 바로 뒤(또는 문장 마지막)의 HH:MM 추출 */
+function timeNearDate(text, dateStr) {
+  if (!text || !dateStr) return null;
+  const re = new RegExp(dateStr.replace(/-/g, '\\-') + '[^0-9]{0,12}(\\d{1,2}:\\d{2})');
+  const m = re.exec(text);
+  if (m) return m[1].length === 4 ? '0' + m[1] : m[1];
+  const all = text.match(/\d{1,2}:\d{2}/g);
+  if (!all || !all.length) return null;
+  const last = all[all.length - 1];
+  return last.length === 4 ? '0' + last : last;
+}
+
+function calEventFor(d) {
+  if (!d || d.status === 'closed') return null;
+  let startMs = null, suffixKey = null, mins = 30;
+  if (d.cat === 'stream') {
+    if (d.streamKind !== 'live' || !d.streamStart) return null;
+    startMs = parseKstDateTime(d.streamStart);
+    if (startMs == null) return null;
+    mins = d.streamDurationMin || 120;
+    suffixKey = 'calStream';
+  } else if (d.cat === 'open') {
+    startMs = parseKstDateTime(d.sortDate);
+    if (startMs == null) return null;
+    suffixKey = 'calOpen';
+  } else if (d.cat === 'lottery' || d.cat === 'timesale' || d.cat === 'onsite' || d.cat === 'surprise') {
+    const dateStr = (d.sortDate || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const tm = timeNearDate(d.salePeriod, dateStr) || '23:59';
+    startMs = kstToMs(dateStr, tm);
+    if (startMs == null) return null;
+    suffixKey = d.cat === 'lottery' ? 'calLottery' : 'calSale';
+  } else {
+    return null;
+  }
+  return { startMs, endMs: startMs + mins * 60000, suffixKey };
+}
+
+function calShowTitle(d) {
+  if (LANG === 'ko') return d.title;
+  return titleTrans(d.title, LANG) || d.title;
+}
+
+function calUrl(d) {
+  if (d.bookingLinks && d.bookingLinks.length && d.bookingLinks[0].url) return d.bookingLinks[0].url;
+  return d.bookingUrl || d.sourceUrl || '';
+}
+
+function buildCalData(d) {
+  const ev = calEventFor(d);
+  if (!ev) return null;
+  const show = calShowTitle(d);
+  const summary = show + ' — ' + t(ev.suffixKey);
+  const url = calUrl(d);
+  const loc = d.cat === 'stream' ? (t('onlineLoc') + ' · ' + (d.platform || 'YouTube')) : (d.venue || '');
+  const desc = [show, d.eventName || '', d.benefit || '', d.salePeriod || '', d.platform || '', url].filter(Boolean).join('\n');
+  return { startMs: ev.startMs, endMs: ev.endMs, summary, desc, loc, url };
+}
+
+function icsUTC(ms) {
+  return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
+
+function icsEsc(s) {
+  return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+}
+
+/* RFC 5545: 75옥텟 초과 줄은 CRLF + 공백으로 접기 */
+function foldICS(line) {
+  if (typeof TextEncoder === 'undefined') return line;
+  const enc = new TextEncoder();
+  if (enc.encode(line).length <= 75) return line;
+  const out = [];
+  let cur = '', bytes = 0;
+  for (const ch of line) {
+    const n = enc.encode(ch).length;
+    if (bytes + n > 75) { out.push(cur); cur = ' ' + ch; bytes = 1 + n; }
+    else { cur += ch; bytes += n; }
+  }
+  if (cur) out.push(cur);
+  return out.join('\r\n');
+}
+
+function buildICS(cal, d) {
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//YM Hotdeal//yeonmu-hotdeal calendar//KO',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:' + (d && d.id ? d.id : 'event') + '-ymhotdeal@ymhotdeal.com',
+    'DTSTAMP:' + icsUTC(Date.now()),
+    'DTSTART:' + icsUTC(cal.startMs),
+    'DTEND:' + icsUTC(cal.endMs),
+    'SUMMARY:' + icsEsc(cal.summary),
+    cal.loc ? 'LOCATION:' + icsEsc(cal.loc) : null,
+    'DESCRIPTION:' + icsEsc(cal.desc),
+    cal.url ? 'URL:' + cal.url : null,
+    'BEGIN:VALARM',
+    'TRIGGER:-PT30M',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + icsEsc(cal.summary),
+    'END:VALARM',
+    'BEGIN:VALARM',
+    'TRIGGER:-PT10M',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + icsEsc(cal.summary),
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].filter(l => l !== null);
+  return lines.map(foldICS).join('\r\n') + '\r\n';
+}
+
+function downloadICS(cal, d) {
+  const blob = new Blob([buildICS(cal, d)], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (d && d.id ? d.id : 'event') + '.ics';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+}
+
+function googleCalUrl(cal) {
+  const p = new URLSearchParams();
+  p.set('action', 'TEMPLATE');
+  p.set('text', cal.summary);
+  p.set('dates', icsUTC(cal.startMs) + '/' + icsUTC(cal.endMs));
+  p.set('details', cal.desc);
+  if (cal.loc) p.set('location', cal.loc);
+  return 'https://calendar.google.com/calendar/render?' + p.toString();
+}
+
+function fmtKst(ms) {
+  const dt = new Date(ms + KST_OFFSET_MS);
+  const dict = I18N[LANG] || I18N.ko;
+  const m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), w = dict.weekdays[dt.getUTCDay()];
+  const mon = dict.months ? dict.months[m - 1] : m;
+  const hh = String(dt.getUTCHours()).padStart(2, '0');
+  const mi = String(dt.getUTCMinutes()).padStart(2, '0');
+  return dict.dayFmt.replace('{m}', mon).replace('{d}', d).replace('{w}', w) + ' ' + hh + ':' + mi;
+}
+
+function streamWhenShort(d) {
+  const startMs = parseKstDateTime(d.streamStart || '');
+  const endMs = parseKstDateTime(d.streamEnd || '');
+  if (d.streamKind === 'live' && startMs != null) {
+    const sd = new Date(startMs + KST_OFFSET_MS);
+    const sDate = sd.toISOString().slice(0, 10);
+    const time = String(sd.getUTCHours()).padStart(2, '0') + ':' + String(sd.getUTCMinutes()).padStart(2, '0');
+    const md = (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate();
+    if (sDate === TODAY) return t('streamToday', { time });
+    return t('streamDay', { md, time });
+  }
+  if (endMs != null) {
+    const ed = new Date(endMs + KST_OFFSET_MS);
+    const md = (ed.getUTCMonth() + 1) + '/' + ed.getUTCDate();
+    const time = String(ed.getUTCHours()).padStart(2, '0') + ':' + String(ed.getUTCMinutes()).padStart(2, '0');
+    return t('streamEnds', { md, time });
+  }
+  return t('streamAlways');
+}
+
+function closeCalPop() {
+  const pop = document.getElementById('calPop');
+  if (pop) pop.classList.remove('open');
+  calPopId = null;
+}
+
+function openCalPop(d, anchor) {
+  const cal = buildCalData(d);
+  if (!cal) return;
+  const pop = document.getElementById('calPop');
+  pop.innerHTML = `
+    <p class="cal-pop-title">📅 ${esc(cal.summary)}</p>
+    <p class="cal-pop-when">${esc(fmtKst(cal.startMs))}</p>
+    <button class="cal-pop-opt cal-opt-ics" type="button" data-cal-ics="${esc(d.id)}">${esc(t('calApple'))}</button>
+    <a class="cal-pop-opt cal-opt-g" href="${esc(googleCalUrl(cal))}" target="_blank" rel="noopener noreferrer" data-cal-g="${esc(d.id)}">${esc(t('calGoogle'))}</a>
+    <p class="cal-pop-hint">${esc(t('calHint'))}</p>`;
+  pop.classList.add('open');
+  calPopId = d.id;
+  const r = anchor.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = r.left;
+  if (left + pw > window.innerWidth - 8) left = window.innerWidth - pw - 8;
+  if (left < 8) left = 8;
+  let top = r.bottom + 6;
+  if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 6);
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+  const icsBtn = pop.querySelector('[data-cal-ics]');
+  if (icsBtn) icsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    downloadICS(cal, d);
+    closeCalPop();
+  });
+  const gLink = pop.querySelector('[data-cal-g]');
+  if (gLink) gLink.addEventListener('click', () => closeCalPop());
+}
+
+function bindCalButtons(container) {
+  container.querySelectorAll('[data-cal]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute('data-cal');
+      if (calPopId === id) { closeCalPop(); return; }
+      const d = DEALS.find(x => x.id === id);
+      if (d) openCalPop(d, btn);
+    });
+  });
+}
+
 function matchSearch(d) {
   if (!searchText) return true;
   const q = searchText.toLowerCase();
@@ -2835,10 +3536,11 @@ function renderSubfilter() {
 function bindCardEvents(container) {
   container.querySelectorAll('[data-id]').forEach(card => {
     card.addEventListener('click', (e) => {
-      if (e.target.closest('[data-save]')) return;
+      if (e.target.closest('[data-save], [data-cal], a')) return;
       openDetail(card.dataset.id);
     });
     card.addEventListener('keydown', (e) => {
+      if (e.target.closest('[data-cal], a')) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openDetail(card.dataset.id);
@@ -2852,6 +3554,7 @@ function bindCardEvents(container) {
       renderAll();
     });
   });
+  bindCalButtons(container);
 }
 
 function renderOpenTimeline(container) {
@@ -2887,6 +3590,7 @@ function renderOpenTimeline(container) {
           const typeClass = d.saleType === 'presale' ? 'b-presale' : 'b-general';
           const platCount = d.platform.split('·').length;
           const platShort = platCount > 1 ? t('nSites', { n: platCount }) : d.platform.trim();
+          const cal = buildCalData(d);
           return `<article class="open-row" data-id="${d.id}" role="button" tabindex="0">
             <div class="open-time">${esc(d.openTime)}<small>${esc(platShort)}</small></div>
             <div class="open-body">
@@ -2898,6 +3602,7 @@ function renderOpenTimeline(container) {
               <h3 class="open-title">${titleHtml(d.title)}</h3>
               <p class="open-meta">${esc(d.venue)} · ${t('targetInline', { v: esc(d.targetDates) })}</p>
               <p class="open-platform">${esc(t('rowPlatform'))} ${esc(d.platform)}${d.exclusiveLabel ? ` · <strong>${esc(tl(d.exclusiveLabel))}</strong>` : ''}</p>
+              ${cal ? `<div class="open-cal-row"><button class="cal-btn" type="button" data-cal="${d.id}">📅 ${esc(t('calBtn'))}</button></div>` : ''}
             </div>
             <button class="bookmark-btn ${saved ? 'saved' : ''}" type="button" data-save="${d.id}" aria-label="${saved ? esc(t('saveOn')) : esc(t('saveOff'))}">${saved ? '♥' : '♡'}</button>
           </article>`;
@@ -2927,14 +3632,17 @@ function renderDealGrid(container) {
   if (!list.length) {
     const emptyMsg = (activeCat === 'lottery' && !showClosed)
       ? t('emptyLottery')
-      : (activeCat === 'saved' ? t('emptySaved') : t('emptyDefault'));
-    container.innerHTML = `<div class="list"><div class="empty">${emptyMsg}</div></div>`;
+      : (activeCat === 'stream' ? t('emptyStream') : (activeCat === 'saved' ? t('emptySaved') : t('emptyDefault')));
+    const noteHtml = activeCat === 'stream' ? `<div class="stream-note">${esc(t('streamNote'))}</div>` : '';
+    container.innerHTML = `<div class="list">${noteHtml}<div class="empty">${esc(emptyMsg)}</div></div>`;
     return;
   }
 
-  container.innerHTML = `<div class="list">${list.map(d => {
+  container.innerHTML = `<div class="list">${activeCat === 'stream' ? `<div class="stream-note">${esc(t('streamNote'))}</div>` : ''}${list.map(d => {
+    if (d.cat === 'stream') return renderStreamCard(d);
     const saved = isSaved(d.id);
     const dd = ddayLabel(d);
+    const cal = buildCalData(d);
     return `<article class="deal ${d.status === 'closed' ? 'closed' : ''}" data-id="${d.id}" role="button" tabindex="0">
       <div class="deal-head">
         <div class="badges">
@@ -2959,10 +3667,47 @@ function renderDealGrid(container) {
         <div class="row"><span class="k">${esc(t('rowTarget'))}</span><span class="v">${esc(d.targetDates)}</span></div>
         ${d.cat === 'open' ? `<div class="row"><span class="k">${esc(t('rowPlatform'))}</span><span class="v">${esc(d.platform)}${d.exclusiveLabel ? ` · ${esc(tl(d.exclusiveLabel))}` : ''}</span></div>` : ''}
       </div>
+      ${cal ? `<div class="deal-cal-row"><button class="cal-btn" type="button" data-cal="${d.id}">📅 ${esc(t('calBtn'))}</button></div>` : ''}
       ${d.verifyNeeded ? `<div class="deal-warn-line">${esc(t('warnDetailLine'))}</div>` : ''}
     </article>`;
   }).join('')}</div>`;
   bindCardEvents(container);
+}
+
+function renderStreamCard(d) {
+  const saved = isSaved(d.id);
+  const cal = buildCalData(d);
+  const closed = d.status === 'closed';
+  const kindCls = d.streamKind === 'live' ? 'b-live' : 'b-vod';
+  const watchUrl = d.bookingUrl || (d.bookingLinks && d.bookingLinks[0] && d.bookingLinks[0].url) || d.sourceUrl || '#';
+  return `<article class="deal stream ${closed ? 'closed' : ''}" data-id="${d.id}" role="button" tabindex="0">
+    <div class="deal-head">
+      <div class="badges">
+        <span class="badge b-stream">${esc(tl(d.catLabel))}</span>
+        <span class="badge ${kindCls}">${esc(tl(d.streamKindLabel))}</span>
+        <span class="badge b-platform">${esc(d.streamPlatform || 'YouTube')}</span>
+        <span class="badge b-closed">${esc(tl(d.genre))}</span>
+        ${closed ? `<span class="badge b-closed">${esc(t('badgeClosed'))}</span>` : ''}
+      </div>
+      <button class="bookmark-btn ${saved ? 'saved' : ''}" type="button" data-save="${d.id}" aria-label="${saved ? esc(t('saveOn')) : esc(t('saveOff'))}">${saved ? '♥' : '♡'}</button>
+    </div>
+    <div>
+      <h2 class="deal-title">${titleHtml(d.title)}</h2>
+      <p class="deal-venue">${esc(d.venue)}</p>
+    </div>
+    <div class="deal-benefit">
+      <strong>${esc(d.benefit)}</strong>
+      <span>${esc(streamWhenShort(d))}</span>
+    </div>
+    <div class="deal-rows">
+      <div class="row"><span class="k">${esc(t('rowStreamWhen'))}</span><span class="v">${esc(d.salePeriod)}</span></div>
+      <div class="row"><span class="k">${esc(t('rowPlatform'))}</span><span class="v">${esc(d.platform)}</span></div>
+    </div>
+    <div class="stream-actions">
+      <a class="stream-go" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('streamWatch'))} ↗</a>
+      ${cal ? `<button class="cal-btn" type="button" data-cal="${d.id}">📅 ${esc(t('calBtn'))}</button>` : ''}
+    </div>
+  </article>`;
 }
 
 function openDetail(id) {
@@ -2972,14 +3717,46 @@ function openDetail(id) {
   const saved = isSaved(d.id);
   const sheet = document.getElementById('sheet');
   const exclNote = (d.saleType === 'presale' ? t('exclPresale') : t('exclOnly'));
+  const isStream = d.cat === 'stream';
+  const cal = buildCalData(d);
+  const sheetBadges = isStream
+    ? `<span class="badge b-stream">${esc(tl(d.catLabel))}</span>
+       <span class="badge ${d.streamKind === 'live' ? 'b-live' : 'b-vod'}">${esc(tl(d.streamKindLabel))}</span>
+       <span class="badge b-platform">${esc(d.streamPlatform || 'YouTube')}</span>
+       <span class="badge b-closed">${esc(tl(d.genre))}</span>
+       ${d.status === 'closed' ? `<span class="badge b-closed">${esc(t('badgeClosed'))}</span>` : ''}`
+    : `<span class="badge ${catBadgeClass(d.cat)}">${esc(tl(d.catLabel))}</span>
+       ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}">${esc(tl(d.saleTypeLabel))}</span>` : ''}
+       <span class="badge ${d.status === 'closed' ? 'b-closed' : (d.verifyNeeded ? 'b-warn' : 'b-onsite')}">${esc(tl(d.statusLabel))}</span>
+       ${d.exclusiveLabel ? `<span class="badge b-exclusive">${esc(tl(d.exclusiveLabel))}</span>` : ''}`;
+  const detailList = isStream
+    ? `<div class="detail-item"><div class="dk">${esc(t('sheetStreamWhen'))}</div><div class="dv"><strong>${esc(d.salePeriod)}</strong></div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetPlatform'))}</div><div class="dv">${esc(d.platform)}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetBenefit'))}</div><div class="dv">${esc(d.benefit)}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetWatchHow'))}</div><div class="dv">${esc(d.targetDates)}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetRules'))}</div><div class="dv">${esc(d.rules)}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetNoticed'))}</div><div class="dv">${esc(t('sheetNoticedVal', { date: d.noticedAt, today: TODAY }))}</div></div>`
+    : `<div class="detail-item"><div class="dk">${d.cat === 'open' ? esc(t('sheetTimeOpen')) : esc(t('sheetBenefit'))}</div><div class="dv"><strong>${esc(d.benefit)}</strong></div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetVenue'))}</div><div class="dv">${esc(d.venue)}</div></div>
+       <div class="detail-item"><div class="dk">${d.cat === 'open' ? esc(t('sheetSaleOpen')) : esc(t('sheetSalePeriod'))}</div><div class="dv">${esc(d.salePeriod)}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetTarget'))}</div><div class="dv">${esc(d.targetDates)}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetPlatform'))}</div><div class="dv">${esc(d.platform)}${d.exclusiveLabel ? `<span class="badge b-exclusive" style="margin-left:6px">${esc(tl(d.exclusiveLabel))}</span>` : ''}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetRules'))}</div><div class="dv">${esc(d.rules)}</div></div>
+       <div class="detail-item"><div class="dk">${esc(t('sheetNoticed'))}</div><div class="dv">${esc(t('sheetNoticedVal', { date: d.noticedAt, today: TODAY }))}</div></div>`;
+  const actionBtns = isStream
+    ? `${d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('streamWatch'))} ↗</a>` : ''}
+       ${d.sourceUrl
+         ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(tl(d.sourceLabel))} ↗</a>`
+         : ((d.bookingLinks && d.bookingLinks.length > 1) ? d.bookingLinks.slice(1).map(b => `<a class="btn-secondary" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.label)} ↗</a>`).join('') : '')}`
+    : `${(d.bookingLinks && d.bookingLinks.length)
+        ? d.bookingLinks.map((b, i) => `<a class="${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.label)}${b.exclusive ? `\u00A0(${esc(exclNote)})` : `\u00A0${esc(t('bookSuffix'))}`}\u00A0↗</a>`).join('')
+        : (d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(bookingLabelText(d))} ↗</a>` : '')}
+       ${d.sourceUrl ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(tl(d.sourceLabel))} ↗</a>` : ""}`;
   sheet.innerHTML = `
     <div class="sheet-head">
       <div>
         <div class="badges">
-          <span class="badge ${catBadgeClass(d.cat)}">${esc(tl(d.catLabel))}</span>
-          ${d.saleTypeLabel ? `<span class="badge ${d.saleType === 'presale' ? 'b-presale' : 'b-general'}">${esc(tl(d.saleTypeLabel))}</span>` : ''}
-          <span class="badge ${d.status === 'closed' ? 'b-closed' : (d.verifyNeeded ? 'b-warn' : 'b-onsite')}">${esc(tl(d.statusLabel))}</span>
-          ${d.exclusiveLabel ? `<span class="badge b-exclusive">${esc(tl(d.exclusiveLabel))}</span>` : ''}
+          ${sheetBadges}
         </div>
         <h2 class="sheet-title" id="sheetTitle">${titleHtml(d.title)}</h2>
         <p class="deal-venue">${esc(d.eventName)}</p>
@@ -2988,24 +3765,23 @@ function openDetail(id) {
     </div>
 
     <div class="detail-list">
-      <div class="detail-item"><div class="dk">${d.cat === 'open' ? esc(t('sheetTimeOpen')) : esc(t('sheetBenefit'))}</div><div class="dv"><strong>${esc(d.benefit)}</strong></div></div>
-      <div class="detail-item"><div class="dk">${esc(t('sheetVenue'))}</div><div class="dv">${esc(d.venue)}</div></div>
-      <div class="detail-item"><div class="dk">${d.cat === 'open' ? esc(t('sheetSaleOpen')) : esc(t('sheetSalePeriod'))}</div><div class="dv">${esc(d.salePeriod)}</div></div>
-      <div class="detail-item"><div class="dk">${esc(t('sheetTarget'))}</div><div class="dv">${esc(d.targetDates)}</div></div>
-      <div class="detail-item"><div class="dk">${esc(t('sheetPlatform'))}</div><div class="dv">${esc(d.platform)}${d.exclusiveLabel ? `<span class="badge b-exclusive" style="margin-left:6px">${esc(tl(d.exclusiveLabel))}</span>` : ''}</div></div>
-      <div class="detail-item"><div class="dk">${esc(t('sheetRules'))}</div><div class="dv">${esc(d.rules)}</div></div>
-      <div class="detail-item"><div class="dk">${esc(t('sheetNoticed'))}</div><div class="dv">${esc(t('sheetNoticedVal', { date: d.noticedAt, today: TODAY }))}</div></div>
+      ${detailList}
     </div>
 
     ${d.caution ? `<div class="detail-caution">${esc(t('cautionLabel'))}${esc(d.caution)}</div>` : ''}
 
     <div class="sheet-actions">
       <button class="btn-secondary" type="button" id="sheetSave">${saved ? esc(t('sheetSaveOn')) : esc(t('sheetSaveOff'))}</button>
-      ${(d.bookingLinks && d.bookingLinks.length)
-        ? d.bookingLinks.map((b, i) => `<a class="${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.label)}${b.exclusive ? `\u00A0(${esc(exclNote)})` : `\u00A0${esc(t('bookSuffix'))}`}\u00A0↗</a>`).join('')
-        : (d.bookingUrl ? `<a class="btn-primary" href="${esc(d.bookingUrl)}" target="_blank" rel="noopener noreferrer">${esc(bookingLabelText(d))} ↗</a>` : '')}
-      ${d.sourceUrl ? `<a class="btn-secondary" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(tl(d.sourceLabel))} ↗</a>` : ""}
+      ${actionBtns}
     </div>
+    ${cal ? `<div class="cal-sheet">
+      <div class="cal-sheet-title">📅 ${esc(t('calTitle'))} · ${esc(fmtKst(cal.startMs))}</div>
+      <div class="cal-sheet-btns">
+        <button class="btn-primary" type="button" id="sheetCalIcs">${esc(t('calApple'))}</button>
+        <a class="btn-secondary" href="${esc(googleCalUrl(cal))}" target="_blank" rel="noopener noreferrer">${esc(t('calGoogle'))}</a>
+      </div>
+      <p class="cal-hint">${esc(t('calHint'))}</p>
+    </div>` : ''}
     ${LANG !== 'ko' ? `<p class="sheet-note-tr" lang="${HTML_LANG[LANG]}">${esc(t('sheetNotice'))}</p>` : ''}
   `;
   document.getElementById('backdrop').classList.add('open');
@@ -3015,6 +3791,8 @@ function openDetail(id) {
     renderAll();
     openDetail(d.id);
   });
+  const sheetCalIcs = document.getElementById('sheetCalIcs');
+  if (sheetCalIcs && cal) sheetCalIcs.addEventListener('click', () => downloadICS(cal, d));
 }
 
 function closeDetail() {
@@ -3026,8 +3804,13 @@ document.getElementById('backdrop').addEventListener('click', (e) => {
   if (e.target.id === 'backdrop') closeDetail();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeDetail();
+  if (e.key === 'Escape') { closeCalPop(); closeDetail(); }
 });
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#calPop') && !e.target.closest('[data-cal]')) closeCalPop();
+});
+window.addEventListener('scroll', () => { if (calPopId) closeCalPop(); }, true);
+window.addEventListener('resize', () => { if (calPopId) closeCalPop(); });
 document.getElementById('search').addEventListener('input', (e) => {
   searchText = e.target.value.trim();
   renderMain();

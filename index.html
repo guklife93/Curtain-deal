@@ -985,6 +985,146 @@ footer {
   color: var(--quiet);
 }
 
+/* ===== 🎂 배우 생일 축하 오버레이 (투명 · 클릭 방해 없음) =====
+   - 전체 화면 고정 레이어지만 pointer-events:none 이라 클릭·스크롤을 막지 않는다.
+   - 카드는 프로스티드 글래스(반투명 화이트 + backdrop blur), 최대 318px, 둥근 모서리 26px.
+   - confetti 캔버스는 카드 뒤(z 순서)에 그려져 글자 위를 가리지 않는다. */
+.ym-bday-root {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ym-bday-root.ym-show { opacity: 1; }
+.ym-bday-root.ym-out { opacity: 0; transition: opacity 520ms ease; }
+.ym-bday-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.ym-bday-card {
+  position: absolute;
+  left: 50%;
+  top: clamp(150px, 26vh, 236px);
+  width: min(318px, calc(100vw - 44px));
+  padding: 76px 18px 22px;
+  transform: translateX(-50%) scale(.92) translateY(10px);
+  transition: transform 320ms cubic-bezier(.2, .9, .3, 1.12);
+  border-radius: 26px;
+  text-align: center;
+  color: #2B1934;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .93), rgba(255, 243, 249, .86));
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  border: 1.5px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 18px 44px rgba(70, 20, 55, .22), 0 1px 0 rgba(255, 255, 255, .85) inset, 0 0 0 1px rgba(255, 200, 220, .42);
+  pointer-events: none;
+}
+.ym-bday-root.ym-show .ym-bday-card {
+  transform: translateX(-50%) scale(1) translateY(0);
+}
+.ym-bday-badge {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFF4F9, #FFDCEA);
+  border: 2.6px solid #fff;
+  box-shadow: 0 6px 16px rgba(120, 40, 80, .28), 0 0 0 1px rgba(255, 200, 220, .7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ym-bday-badge svg { width: 58px; height: 58px; display: block; }
+.ym-bday-pill {
+  display: inline-block;
+  margin: 0 auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF4882, #FF8A4C);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(255, 72, 130, .25);
+}
+.ym-bday-names {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.ym-bday-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #FFE9F2;
+  border: 1.2px solid #FFBED7;
+  color: #BE1E5F;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ym-bday-single {
+  font-size: 22.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  color: #2B1934;
+}
+.ym-bday-title {
+  margin-top: 12px;
+  font-size: 20.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  background: linear-gradient(90deg, #FF387A, #FF7A3C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.ym-bday-card.ym-single .ym-bday-title {
+  margin-top: 6px;
+  font-size: 17.5px;
+  font-weight: 700;
+}
+.ym-bday-sub {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #7B6C86;
+  letter-spacing: .01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ym-bday-sub svg { width: 8px; height: 8px; flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ym-bday-root { transition: none; }
+  .ym-bday-card { transition: none; transform: translateX(-50%); }
+  .ym-bday-root.ym-show .ym-bday-card { transform: translateX(-50%); }
+  .ym-bday-root.ym-out { transition: opacity 300ms linear; }
+}
+
 </style>
 </head>
 <body>
@@ -4085,6 +4225,387 @@ document.querySelectorAll('#langSwitch .lang-btn').forEach(btn => {
   let q = null;
   try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
   applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+})();
+</script>
+<!-- ============================================================
+     🎂 배우 생일 폭죽 축하 오버레이 (매일 밤 23:50 자동 갱신 대상)
+     - 갱신 방법: 아래 ACTOR_BIRTHDAYS 객체만 날짜별로 교체하면 됩니다.
+       형식: 'MM-DD': [ { name: '배우이름', note: '출처 메모' }, ... ]
+     - KST(Asia/Seoul) 기준 오늘 'MM-DD' 에 항목이 있을 때만
+       투명 오버레이(pointer-events:none, 클릭·스크롤 방해 없음)로 약 2.5초 표시.
+     - 같은 탭에서 하루 1회(sessionStorage 'ym_bday_seen_YYYY-MM-DD').
+     - 4개 언어(ko/en/zh/ja) 자동 전환, prefers-reduced-motion 존중.
+     ============================================================ -->
+<script>
+/* ===== [생일 오버레이 데이터] BDAY_DATA_START ===== */
+const ACTOR_BIRTHDAYS = {
+  '12-29': [
+    { name: '황순종', note: '1995.12.29 · 위키백과·나무위키·HanCinema / 현재 뮤지컬 스위니토드 토비아스' },
+    { name: '최정인', note: '1978.12.29 · 위키백과·HanCinema / 뮤지컬 빨래·연극 배우' }
+  ],
+  '12-30': [
+    { name: '전성우', note: '1987.12.30 · themusical.co.kr/People/Detail?num=2783' },
+    { name: '이석준', note: '1999.12.30 · themusical.co.kr/People/Detail?num=5463' }
+  ],
+  '12-31': [
+    { name: '김성철', note: '1991.12.31 · themusical.co.kr/People/Detail?num=3921' },
+    { name: '이경수', note: '1979.12.31 · themusical.co.kr/People/Detail?num=1934' },
+    { name: '한지연', note: '1971.12.31 · themusical.co.kr/People/Detail?num=243' }
+  ]
+};
+/* ===== [생일 오버레이 데이터] BDAY_DATA_END ===== */
+
+/* ===== [생일 오버레이 동작] 보통 수정 불필요 ===== */
+(function () {
+  'use strict';
+  var SHOW_MS = 2500;
+  var FADE_MS = 540;
+  var DATA = (typeof ACTOR_BIRTHDAYS !== 'undefined' && ACTOR_BIRTHDAYS) ? ACTOR_BIRTHDAYS : {};
+  var EN_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  var TXT = {
+    ko: {
+      pill: function (m, d) { return m + '월 ' + d + '일 · HAPPY BIRTHDAY'; },
+      title: '생일 축하드려요!',
+      sub: '오늘도 무대 위에서 반짝이길',
+      name: function (n) { return n + ' 배우님'; }
+    },
+    en: {
+      pill: function (m, d) { return EN_MONTHS[m - 1] + ' ' + d + ' · HAPPY BIRTHDAY'; },
+      title: 'Happy Birthday!',
+      sub: 'Shine on stage today, too',
+      name: function (n) { return n; }
+    },
+    zh: {
+      pill: function (m, d) { return m + '月' + d + '日 · HAPPY BIRTHDAY'; },
+      title: '生日快乐！',
+      sub: '愿今天也在舞台上闪闪发光',
+      name: function (n) { return n + ' 演员'; }
+    },
+    ja: {
+      pill: function (m, d) { return m + '月' + d + '日 · HAPPY BIRTHDAY'; },
+      title: 'お誕生日おめでとう！',
+      sub: '今日も舞台の上で輝きますように',
+      name: function (n) { return n + ' 俳優'; }
+    }
+  };
+
+  // KST(Asia/Seoul) 기준 오늘 날짜
+  function kstParts() {
+    try {
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+      var out = {};
+      fmt.formatToParts(new Date()).forEach(function (p) { out[p.type] = p.value; });
+      if (out.year && out.month && out.day) {
+        return { y: out.year, m: parseInt(out.month, 10), d: parseInt(out.day, 10) };
+      }
+    } catch (e) {}
+    var t = new Date(Date.now() + 9 * 3600000);
+    return { y: String(t.getUTCFullYear()), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+
+  var now = kstParts();
+  var mm = (now.m < 10 ? '0' : '') + now.m;
+  var dd = (now.d < 10 ? '0' : '') + now.d;
+  var mmdd = mm + '-' + dd;
+  var list = DATA[mmdd];
+  if (!list || !list.length) return;
+
+  var seenKey = 'ym_bday_seen_' + now.y + '-' + mmdd;
+  try {
+    if (window.sessionStorage && window.sessionStorage.getItem(seenKey) === '1') return;
+  } catch (e) {}
+
+  var lang = 'ko';
+  try {
+    if (typeof LANG === 'string' && TXT[LANG]) lang = LANG;
+    else {
+      var hl = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+      if (hl.indexOf('en') === 0) lang = 'en';
+      else if (hl.indexOf('zh') === 0) lang = 'zh';
+      else if (hl.indexOf('ja') === 0) lang = 'ja';
+    }
+  } catch (e) {}
+  var tx = TXT[lang] || TXT.ko;
+
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+  var CAKE_SVG = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+    + '<defs><radialGradient id="ymbGlow" cx="50%" cy="54%" r="52%"><stop offset="0%" stop-color="#FFE7AE" stop-opacity=".85"/><stop offset="100%" stop-color="#FFE7AE" stop-opacity="0"/></radialGradient></defs>'
+    + '<circle cx="32" cy="36" r="28" fill="url(#ymbGlow)"/>'
+    + '<ellipse cx="32" cy="58.5" rx="28" ry="3" fill="#FFD6E4"/>'
+    + '<ellipse cx="32" cy="57.5" rx="24" ry="2.2" fill="#FFF0F6"/>'
+    + '<rect x="10" y="38" width="44" height="18" rx="4.5" fill="#FF96BA"/>'
+    + '<rect x="12" y="40" width="40" height="14" rx="3.5" fill="#FFB0CB"/>'
+    + '<rect x="8" y="32.5" width="48" height="9" rx="4.5" fill="#FFFAFC"/>'
+    + '<circle cx="14" cy="41.5" r="3.1" fill="#FFFAFC"/><circle cx="21.5" cy="41.5" r="3.1" fill="#FFFAFC"/><circle cx="29" cy="41.5" r="3.1" fill="#FFFAFC"/><circle cx="35.5" cy="41.5" r="3.1" fill="#FFFAFC"/><circle cx="43" cy="41.5" r="3.1" fill="#FFFAFC"/><circle cx="50" cy="41.5" r="3.1" fill="#FFFAFC"/>'
+    + '<g stroke-width="1.5" stroke-linecap="round"><path d="M15 46.4 L17.2 47.6" stroke="#FFD23C"/><path d="M23 48.2 L25.2 47" stroke="#56C3FA"/><path d="M30 46 L32.2 47.4" stroke="#966EFF"/><path d="M38 47.6 L40.2 46.2" stroke="#FF6996"/><path d="M45 46.4 L47.2 47.8" stroke="#50D796"/><path d="M20 52 L22.2 53" stroke="#FF6996"/><path d="M33 52.4 L35.2 51.4" stroke="#FFD23C"/><path d="M45 52.6 L47.2 51.6" stroke="#56C3FA"/></g>'
+    + '<rect x="19" y="21" width="26" height="12.5" rx="3.5" fill="#FFF0E0"/>'
+    + '<rect x="21" y="22.5" width="22" height="9.5" rx="3" fill="#FFF8EE"/>'
+    // candles (left, center, right)
+    + '<rect x="23.2" y="11.5" width="3.6" height="9" rx="1.6" fill="#fff"/>'
+    + '<path d="M23.4 13.4 L26.6 12.1 M23.4 16.6 L26.6 15.3" stroke="#FF5C8C" stroke-width="1.3" stroke-linecap="round"/>'
+    + '<line x1="25" y1="8.8" x2="25" y2="11.7" stroke="#5A4632" stroke-width="1.1" stroke-linecap="round"/>'
+    + '<path d="M25 4.4 C27.5 6.8 27.6 9.1 25 10.6 C22.4 9.1 22.5 6.8 25 4.4 Z" fill="#FF9624"/>'
+    + '<path d="M25 6.4 C26.3 7.8 26.3 9.2 25 10.1 C23.7 9.2 23.7 7.8 25 6.4 Z" fill="#FFE35C"/>'
+    + '<circle cx="25" cy="8.9" r="0.8" fill="#FFFCE2"/>'
+    + '<rect x="30.2" y="8.8" width="3.6" height="12" rx="1.6" fill="#fff"/>'
+    + '<path d="M30.4 10.6 L33.6 9.2 M30.4 14 L33.6 12.6 M30.4 17.4 L33.6 16" stroke="#FF5C8C" stroke-width="1.3" stroke-linecap="round"/>'
+    + '<line x1="32" y1="6.2" x2="32" y2="9" stroke="#5A4632" stroke-width="1.1" stroke-linecap="round"/>'
+    + '<path d="M32 1 C34.8 3.6 34.9 6 32 7.4 C29.1 6 29.2 3.6 32 1 Z" fill="#FF9624"/>'
+    + '<path d="M32 3.2 C33.5 4.9 33.5 6.2 32 7.2 C30.5 6.2 30.5 4.9 32 3.2 Z" fill="#FFE35C"/>'
+    + '<circle cx="32" cy="6.3" r="0.95" fill="#FFFCE2"/>'
+    + '<rect x="37.2" y="11.5" width="3.6" height="9" rx="1.6" fill="#fff"/>'
+    + '<path d="M37.4 13.4 L40.6 12.1 M37.4 16.6 L40.6 15.3" stroke="#FF5C8C" stroke-width="1.3" stroke-linecap="round"/>'
+    + '<line x1="39" y1="8.8" x2="39" y2="11.7" stroke="#5A4632" stroke-width="1.1" stroke-linecap="round"/>'
+    + '<path d="M39 4.4 C41.5 6.8 41.6 9.1 39 10.6 C36.4 9.1 36.5 6.8 39 4.4 Z" fill="#FF9624"/>'
+    + '<path d="M39 6.4 C40.3 7.8 40.3 9.2 39 10.1 C37.7 9.2 37.7 7.8 39 6.4 Z" fill="#FFE35C"/>'
+    + '<circle cx="39" cy="8.9" r="0.8" fill="#FFFCE2"/>'
+    // top drip over candle bottoms + dots
+    + '<rect x="17" y="18" width="30" height="6.4" rx="3.2" fill="#FF96BA"/>'
+    + '<circle cx="24" cy="24" r="2.6" fill="#FF96BA"/><circle cx="32" cy="24" r="2.6" fill="#FF96BA"/><circle cx="40" cy="24" r="2.6" fill="#FF96BA"/>'
+    + '<rect x="19.5" y="18.8" width="25" height="2.4" rx="1.2" fill="#FFACC8"/>'
+    + '<circle cx="25.5" cy="29" r="2" fill="#FF5678"/><circle cx="32" cy="29" r="2" fill="#FFBE3C"/><circle cx="38.5" cy="29" r="2" fill="#87C8FF"/>'
+    // sparkles
+    + '<path d="M11 20 Q11.7 23.3 15 24 Q11.7 24.7 11 28 Q10.3 24.7 7 24 Q10.3 23.3 11 20 Z" fill="#FFCD50"/>'
+    + '<path d="M55 14 Q55.8 17.7 59.5 18.5 Q55.8 19.3 55 23 Q54.2 19.3 50.5 18.5 Q54.2 17.7 55 14 Z" fill="#FFCD50"/>'
+    + '<path d="M57 36 Q57.5 38.2 59.7 38.7 Q57.5 39.2 57 41.4 Q56.5 39.2 54.3 38.7 Q56.5 38.2 57 36 Z" fill="#FFCD50" opacity=".8"/>'
+    + '</svg>';
+
+  var SPARK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0 Q8.9 7.1 16 8 Q8.9 8.9 8 16 Q7.1 8.9 0 8 Q7.1 7.1 8 0 Z" fill="#FF96BE" opacity=".85"/></svg>';
+
+  var root = document.createElement('div');
+  root.className = 'ym-bday-root';
+  root.setAttribute('role', 'status');
+  root.setAttribute('aria-live', 'polite');
+
+  var card = document.createElement('div');
+  card.className = 'ym-bday-card';
+
+  var badge = document.createElement('div');
+  badge.className = 'ym-bday-badge';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.innerHTML = CAKE_SVG;
+
+  var pill = document.createElement('span');
+  pill.className = 'ym-bday-pill';
+  pill.textContent = tx.pill(now.m, now.d);
+
+  var namesBox = document.createElement('div');
+  namesBox.className = 'ym-bday-names';
+  if (list.length === 1) {
+    card.className = 'ym-bday-card ym-single';
+    var one = document.createElement('div');
+    one.className = 'ym-bday-single';
+    one.textContent = tx.name(typeof list[0] === 'string' ? list[0] : (list[0].name || ''));
+    namesBox.appendChild(one);
+  } else {
+    list.forEach(function (item) {
+      var nm = typeof item === 'string' ? item : (item && item.name ? item.name : '');
+      if (!nm) return;
+      var chip = document.createElement('span');
+      chip.className = 'ym-bday-chip';
+      chip.textContent = tx.name(nm);
+      namesBox.appendChild(chip);
+    });
+  }
+
+  var title = document.createElement('div');
+  title.className = 'ym-bday-title';
+  title.textContent = tx.title;
+
+  var sub = document.createElement('p');
+  sub.className = 'ym-bday-sub';
+  sub.innerHTML = SPARK_SVG + '<span></span>' + SPARK_SVG;
+  sub.querySelector('span').textContent = tx.sub;
+
+  card.appendChild(badge);
+  card.appendChild(pill);
+  card.appendChild(namesBox);
+  card.appendChild(title);
+  card.appendChild(sub);
+
+  /* ---------- 가벼운 좌우 confetti (Canvas, 카드 뒤 레이어) ---------- */
+  var stopConfetti = function () {};
+  function startConfetti() {
+    var canvas = document.createElement('canvas');
+    canvas.className = 'ym-bday-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    root.insertBefore(canvas, card);
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = root.clientWidth || window.innerWidth || 375;
+    var H = root.clientHeight || window.innerHeight || 812;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.scale(dpr, dpr);
+
+    var COLORS = ['#FF4D8D', '#FF3B78', '#FF7A59', '#FF963C', '#FFC107', '#FFD666', '#4FC3F7', '#38BDF8', '#8C5CFF', '#A78BFA', '#34D399', '#6EE7B7', '#FFAAC8'];
+    // offsetTop/offsetHeight: 화면에 붙기 전의 등장 트랜스폼(scale)과 무관한 카드 위치
+    var rect = { top: card.offsetTop || Math.min(236, Math.max(150, H * 0.26)), height: card.offsetHeight || 250 };
+    var cy = rect.top + rect.height / 2;
+    var pieces = [];
+    var rand = function (a, b) { return a + Math.random() * (b - a); };
+    var pickColor = function () { return COLORS[(Math.random() * COLORS.length) | 0]; };
+
+    function makePiece(x, y, vx, vy, size) {
+      var roll = Math.random();
+      var kind = roll < 0.58 ? 'rect' : (roll < 0.80 ? 'circle' : 'ribbon');
+      pieces.push({
+        kind: kind, x: x, y: y, vx: vx, vy: vy,
+        size: size,
+        rot: rand(0, Math.PI * 2),
+        vr: rand(-7, 7),
+        color: pickColor(),
+        striped: Math.random() < 0.38,
+        phase: rand(0, Math.PI * 2),
+        wob: rand(5, 11),
+        alpha: 1
+      });
+    }
+
+    function burst(ox, oy, baseAng, spread, count, vMin, vMax, sMin, sMax) {
+      for (var i = 0; i < count; i++) {
+        var ang = baseAng + rand(-spread / 2, spread / 2);
+        var v = rand(vMin, vMax);
+        makePiece(ox, oy, Math.cos(ang) * v, Math.sin(ang) * v, rand(sMin, sMax));
+      }
+    }
+
+    // 첫 타: 카드 좌우 옆에서 위·안쪽으로 톡
+    burst(-4, cy + 6, -1.12, 1.15, 36, 190, 560, 5, 10);
+    burst(W + 4, cy + 6, Math.PI + 1.12, 1.15, 36, 190, 560, 5, 10);
+    burst(-4, cy + 40, -0.55, 1.0, 16, 150, 420, 4.5, 8.5);
+    burst(W + 4, cy + 40, Math.PI + 0.55, 1.0, 16, 150, 420, 4.5, 8.5);
+
+    // 두 번째 톡 (살짝 늦게, 카드 아래쪽 옆에서)
+    var timer2 = setTimeout(function () {
+      var y2 = rect.top + rect.height * 0.82;
+      burst(0, y2, -0.95, 1.0, 18, 170, 440, 4.5, 8.5);
+      burst(W, y2, Math.PI + 0.95, 1.0, 18, 170, 440, 4.5, 8.5);
+    }, 170);
+
+    // 옆 여백으로 천천히 떨어지는 잔조각(가볍게)
+    var scatterAcc = 0;
+    function scatter() {
+      var leftSide = Math.random() < 0.5;
+      var x = leftSide ? rand(2, 30) : W - rand(2, 30);
+      var y = rand(rect.top - 120, rect.top - 10);
+      if (y < -20) y = rand(0, 30);
+      makePiece(x, y, leftSide ? rand(-10, 34) : rand(-34, 10), rand(45, 135), rand(3.6, 7.5));
+    }
+
+    function drawPiece(p) {
+      var s = p.size;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      if (p.kind === 'rect') {
+        var squash = 0.32 + 0.68 * Math.abs(Math.cos(p.phase));
+        ctx.scale(1, squash);
+        var w = s * 1.36, h = s * 0.62, r = h * 0.3;
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(-w / 2, -h / 2, w, h, r);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-w / 2, -h / 2, w, h);
+        }
+        if (p.striped) {
+          ctx.fillStyle = 'rgba(255,255,255,.55)';
+          ctx.fillRect(-w * 0.09, -h / 2, w * 0.16, h);
+        }
+      } else if (p.kind === 'circle') {
+        var ry = s * 0.42 * (0.45 + 0.55 * Math.abs(Math.cos(p.phase)));
+        ctx.beginPath();
+        ctx.ellipse(0, 0, s * 0.42, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.45)';
+        ctx.beginPath();
+        ctx.arc(-s * 0.1, -s * 0.1, s * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        var wob = Math.sin(p.phase) * s * 0.6;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = Math.max(1.8, s * 0.42);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-s * 1.15, wob * 0.35);
+        ctx.quadraticCurveTo(-s * 0.5, -wob, 0, 0);
+        ctx.quadraticCurveTo(s * 0.5, wob, s * 1.15, -wob * 0.35);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.42)';
+        ctx.lineWidth = Math.max(0.8, s * 0.13);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    var startTs = 0, lastTs = 0, stopped = false, rafId = 0;
+    var TOTAL = SHOW_MS + FADE_MS + 40;
+    function frame(ts) {
+      if (stopped) return;
+      if (!startTs) { startTs = ts; lastTs = ts; }
+      var elapsed = ts - startTs;
+      var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+      lastTs = ts;
+      ctx.clearRect(0, 0, W, H);
+
+      if (elapsed < SHOW_MS - 120) {
+        scatterAcc += dt * 17;
+        while (scatterAcc >= 1) { scatterAcc -= 1; scatter(); }
+      }
+
+      for (var i = pieces.length - 1; i >= 0; i--) {
+        var p = pieces[i];
+        p.vy += 740 * dt;
+        p.vx *= Math.exp(-1.15 * dt);
+        p.vy *= Math.exp(-0.28 * dt);
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        p.phase += p.wob * dt;
+        var remain = TOTAL - elapsed;
+        p.alpha = Math.max(0, Math.min(1, remain / 420));
+        if (p.y > H + 24 || p.x < -30 || p.x > W + 30) { pieces.splice(i, 1); continue; }
+        if (p.alpha > 0.02) drawPiece(p);
+      }
+
+      if (elapsed < TOTAL) rafId = requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, W, H);
+    }
+    rafId = requestAnimationFrame(frame);
+
+    stopConfetti = function () {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(timer2);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }
+
+  root.appendChild(card);
+  document.body.appendChild(root);
+  if (!reduce) startConfetti();
+
+  try { if (window.sessionStorage) window.sessionStorage.setItem(seenKey, '1'); } catch (e) {}
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { root.classList.add('ym-show'); });
+  });
+
+  setTimeout(function () {
+    root.classList.remove('ym-show');
+    root.classList.add('ym-out');
+    stopConfetti();
+  }, SHOW_MS);
+
+  setTimeout(function () {
+    if (root.parentNode) root.parentNode.removeChild(root);
+  }, SHOW_MS + FADE_MS + 80);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->

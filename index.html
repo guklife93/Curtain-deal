@@ -243,8 +243,16 @@ a { color: inherit; }
   gap: 8px;
   margin-bottom: 12px;
 }
-.search-box {
+.search-field {
   grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.search-box {
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   background: var(--card);
@@ -253,6 +261,24 @@ a { color: inherit; }
   font-size: 14px;
 }
 .search-box::placeholder { color: var(--faint); }
+.search-count {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px var(--fill);
+}
 .search-box:focus, .select-box:focus {
   outline: 2px solid var(--key);
   outline-offset: -2px;
@@ -1097,7 +1123,10 @@ footer {
   <div class="subfilter" id="subfilter" style="display:none"></div>
 
   <div class="controls" id="controls">
-    <input class="search-box" id="search" type="search" placeholder="공연명, 공연장, 예매처 검색" data-i18n-placeholder="searchPlaceholder">
+    <div class="search-field">
+      <input class="search-box" id="search" type="search" placeholder="공연명, 공연장, 예매처 검색" data-i18n-placeholder="searchPlaceholder">
+      <span class="search-count" id="searchCount" role="status" aria-live="polite" style="display:none"></span>
+    </div>
     <select class="select-box" id="sort" aria-label="정렬" data-i18n-aria="sortAria">
       <option value="urgent" data-i18n="sortUrgent">마감·오픈 임박순</option>
       <option value="discount" data-i18n="sortDiscount">할인율 높은순</option>
@@ -2816,6 +2845,7 @@ const I18N = {
     dLook: 'D-{n}',
     dCheckDate: '날짜 확인',
     dayCount: '{n}건',
+    searchCount: '{n}건',
     nSites: '{n}곳',
     targetInline: '대상 {v}',
     badgeExclusive: '단독',
@@ -2936,6 +2966,8 @@ const I18N = {
     dCheckDate: 'Check date',
     dayCount: '{n} deals',
     dayCountOne: '1 deal',
+    searchCount: '{n} results',
+    searchCountOne: '{n} result',
     nSites: '{n} sites',
     nSitesOne: '1 site',
     targetInline: 'Dates: {v}',
@@ -3056,6 +3088,7 @@ const I18N = {
     dLook: 'D-{n}',
     dCheckDate: '日期待确认',
     dayCount: '{n} 条',
+    searchCount: '{n}条',
     nSites: '{n} 个平台',
     targetInline: '场次：{v}',
     badgeExclusive: '独家',
@@ -3175,6 +3208,7 @@ const I18N = {
     dLook: 'D-{n}',
     dCheckDate: '日付要確認',
     dayCount: '{n}件',
+    searchCount: '{n}件',
     nSites: '{n}サイト',
     targetInline: '対象回：{v}',
     badgeExclusive: '独占',
@@ -3926,12 +3960,26 @@ function bindCardEvents(container) {
   bindCalButtons(container);
 }
 
+function updateSearchCount(count) {
+  const badge = document.getElementById('searchCount');
+  if (!badge) return;
+  if (!searchText) {
+    badge.style.display = 'none';
+    badge.textContent = '';
+    return;
+  }
+  badge.textContent = t('searchCount', { n: count });
+  badge.style.display = '';
+}
+
 function renderOpenTimeline(container) {
   const items = DEALS.filter(d => {
     if (d.cat !== 'open') return false;
     if (openTypeFilter !== 'all' && d.saleType !== openTypeFilter) return false;
     return matchSearch(d);
   }).sort((a, b) => a.sortDate.localeCompare(b.sortDate));
+
+  updateSearchCount(items.length);
 
   if (!items.length) {
     container.innerHTML = `<div class="empty">${esc(t('emptyOpen'))}</div>`;
@@ -3997,6 +4045,8 @@ function renderDealGrid(container) {
     if (b.status === 'closed' && a.status !== 'closed') return -1;
     return a.sortDate.localeCompare(b.sortDate);
   });
+
+  updateSearchCount(list.length);
 
   if (!list.length) {
     const emptyMsg = (activeCat === 'lottery' && !showClosed)

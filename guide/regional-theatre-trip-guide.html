@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지방 원정 관극 실전 가이드: 당일치기·1박 동선과 예매 함정 · 연뮤핫딜</title>
+<meta name="description" content="지방 원정 관극 실전 가이드. 당일치기와 1박을 가르는 기준, 막차·숙소를 극장 기준으로 계산하는 법, 지방 공연의 회차 시간표와 휴연일, 같은 작품의 다른 지역 공연을 구분하는 예매 요령, 현장 수령과 할인 증빙까지 정리했습니다.">
+<link rel="canonical" href="https://ymhotdeal.com/guide/regional-theatre-trip-guide.html">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F6;
+  --line: #E3E6EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8D94A0;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --red: #D9382E;
+  --red-bg: #FCECEB;
+  --amber: #A15C00;
+  --amber-bg: #FDF3E1;
+  --green: #147A4B;
+  --green-bg: #E7F5EE;
+  --blue: #1D5BD6;
+  --blue-bg: #EAF1FE;
+  --purple: #6A3DC7;
+  --purple-bg: #F2ECFC;
+  --radius-card: 18px;
+  --radius-sm: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0F1013;
+    --card: #191B20;
+    --fill: rgb(255 255 255 / .07);
+    --line: rgb(255 255 255 / .12);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #7A808D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF7B72;
+    --red-bg: rgb(255 123 114 / .16);
+    --amber: #F5B454;
+    --amber-bg: rgb(245 180 84 / .15);
+    --green: #58D092;
+    --green-bg: rgb(88 208 146 / .15);
+    --blue: #78A8FF;
+    --blue-bg: rgb(120 168 255 / .16);
+    --purple: #B695FF;
+    --purple-bg: rgb(182 149 255 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(44px + env(safe-area-inset-bottom)); }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.topnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+.topnav a:active { transform: scale(.97); }
+article { background: var(--card); border-radius: var(--radius-card); padding: 22px 18px 24px; }
+.kicker { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.tag { font-size: 11.5px; font-weight: 700; padding: 3.5px 8px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); }
+.tag.t2 { background: var(--purple-bg); color: var(--purple); }
+.tag.t3 { background: var(--green-bg); color: var(--green); }
+h1 { margin: 0 0 10px; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; }
+.lede { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: var(--quiet); }
+.byline { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--faint); }
+article h2 { margin: 30px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+article p { margin: 0 0 13px; font-size: 15.5px; line-height: 1.78; }
+article ul, article ol { margin: 0 0 14px; padding-left: 20px; }
+article li { margin-bottom: 6px; font-size: 15px; line-height: 1.7; }
+article strong { font-weight: 800; }
+.callout { margin: 16px 0; padding: 13px 14px; border-radius: var(--radius-sm); background: var(--fill); font-size: 14px; line-height: 1.68; }
+.callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+.callout b { font-weight: 800; }
+.table-wrap { margin: 14px -4px 16px; padding-bottom: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+caption { caption-side: top; padding: 0 4px 6px; text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--fill); font-weight: 700; white-space: nowrap; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.readnext { margin-top: 28px; }
+.readnext h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.next-list { display: grid; gap: 8px; }
+.next-card { display: block; padding: 14px 15px; border-radius: 16px; background: var(--card); text-decoration: none; }
+.next-card .n-label { font-size: 11.5px; font-weight: 700; color: var(--blue); }
+.next-card .n-title { margin: 4px 0 3px; font-size: 15px; font-weight: 750; line-height: 1.4; }
+.next-card .n-sub { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
+.foot-links a { text-decoration: none; }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-bar { margin: -2px 0 12px; }
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag { font-size: 13px; line-height: 1; }
+.lang-btn.active { background: var(--key); color: var(--on-key); }
+.lang-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상단 이동" data-i18n-aria="topnavAria">
+    <a href="../" data-i18n="backHome" data-keep-lang>← 연뮤핫딜</a>
+    <a href="./" data-i18n="backGuide" data-keep-lang>← 가이드 목록</a>
+  </nav>
+
+  <div class="lang-bar">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+    </div>
+  </div>
+
+  <article>
+    <div class="kicker">
+      <span class="tag" data-i18n="tag1">원정관극</span>
+      <span class="tag t2" data-i18n="tag2">동선</span>
+      <span class="tag t3" data-i18n="tag3">숙소</span>
+    </div>
+    <h1 data-i18n="h1">지방 원정 관극 실전 가이드: 당일치기·1박 동선과 예매 함정</h1>
+    <p class="lede" data-i18n="lede">지방 공연 보러 가는 날, 계획이 틀어지는 곳은 대개 무대가 아니라 이동 시간이에요. 공연 시간은 공지에 정확히 적혀 있는데 막차와 숙소는 직접 찾아봐야 하죠. 서울 밖에서 열리는 오픈이 늘어난 만큼, 전날에 시간표를 어떻게 짜 둘지 정리했어요.</p>
+    <p class="byline" data-i18n="byline">2027-01-01 · 약 9분 · 연뮤핫딜 가이드</p>
+
+    <p data-i18n="intro">부산·성남·평택·구미처럼 지방에서 열리는 뮤지컬·연극 오픈이 요즘 눈에 띄게 늘었어요. 문제는 표를 구하고 나서부터예요. 몇 시 기차를 타야 하는지, 공연이 끝나고 돌아올 수 있는지는 아무도 알려 주지 않죠. 지방 원정에서 자주 걸려 넘어지는 지점을 순서대로 짚어 봤어요.</p>
+
+    <h2 data-i18n="h2a">먼저 정할 건 당일치기냐 1박이냐예요</h2>
+    <p data-i18n="pA1">서울에서 부산까지 KTX로 두 시간 반, 공연이 두 시간 남짓이면 이동에만 다섯 시간이 넘게 들어요. 19시 공연이 21시가 넘어 끝나면 막차와 겹쳐서 1박이 편해지죠. 반대로 대전·천안·춘천처럼 한 시간 안팎이면 저녁 공연도 당일치기가 돼요. 왕복 이동이 공연 길이의 두 배를 넘는다고 느껴지면 1박 쪽으로 기울여 보세요. 돌아오는 길에 지쳐서 다음 날 일정이 무너지는 것도 비용이니까요.</p>
+    <div class="callout warn" data-i18n-html="cw1"><b>막차 시간부터 확인하세요.</b> KTX·SRT 막차는 노선마다 21~22시대에 끊기는 경우가 많아요. 공연이 20:30에 끝난다면 객석에서 나와 지하철을 타고 역까지 가는 시간을 더해 봐야 해요. 촉박하면 마지막 회차 대신 낮 회차를 고르거나, 하루 자고 오는 편이 마음이 놓여요.</div>
+
+    <h2 data-i18n="h2b">막차는 공연장이 아니라 극장 문에서부터 계산해요</h2>
+    <p data-i18n="pB1">많이들 공연 끝나는 시각에 10분만 더하면 된다고 생각하는데, 객석에서 나오는 데도 시간이 걸리고 대극장은 출구까지 멀어요. 커튼콜이 길어지는 날은 10분쯤 더 잡는 게 안전해요. 현장에서 자주 쓰는 순서는 이래요.</p>
+    <ul>
+      <li data-i18n="liB1">커튼콜까지 보고 나오는 시각을 공연 시간에 15분을 더해 적기</li>
+      <li data-i18n="liB2">극장에서 역까지 걸어가거나 버스 타는 시간을 지도 앱으로 확인하기</li>
+      <li data-i18n="liB3">역 도착 목표 시각에서 15분을 빼고 막차 시간 보기</li>
+      <li data-i18n="liB4">여유가 10분도 안 나오면 숙소를 잡거나 회차를 옮기기</li>
+    </ul>
+
+    <h2 data-i18n="h2c">숙소는 극장을 기준으로 고르면 돼요</h2>
+    <p data-i18n="pC1">지방 공연장은 대부분 도심 한가운데가 아니라 문화지구나 역 근처에 따로 있어요. 숙소를 무조건 터미널 근처로 잡으면 공연이 끝난 뒤 택시비가 더 나올 수 있죠. 아래 네 가지만 보고 정해도 크게 틀리지 않아요.</p>
+    <ul>
+      <li data-i18n="liC1">극장에서 걸어서 10분 안쪽인지 · 공연 끝나고 바로 들어갈 수 있어요</li>
+      <li data-i18n="liC2">공연장에서 역까지 택시로 10분 이내인지 · 다음 날 아침 이동용</li>
+      <li data-i18n="liC3">체크인 마감 시각이 공연 종료보다 늦는지 · 프런트 없는 숙소는 주의</li>
+      <li data-i18n="liC4">환불 규정 · 당일 취소가 안 되는 숙소가 많으니 일정 확정 뒤에 예약하기</li>
+    </ul>
+
+    <h2 data-i18n="h2d">지방 공연은 회차 시간표가 서울과 달라요</h2>
+    <p data-i18n="pD1">서울 무대는 월요일을 빼고 매일 공연하는 곳이 많은데, 지방은 주말에 회차를 몰아 넣는 편이에요. 〈미안해 아빠〉 구미·성남 공연은 토·일 14시, 18시 하루 두 회차뿐이고, 〈캣츠〉 부산은 월요일 공연이 없어요. 〈미세스 다웃파이어〉 평택은 토·일 14시·19시예요. 평일 저녁 공연을 기대했다가 헛걸음하는 일이 흔하죠.</p>
+    <p data-i18n="pD2">설 연휴처럼 시즌 일정이 바뀌는 주간도 조심해야 해요. 서울 공연도 2월 초 설 연휴에는 쉬는 날이 있고, 특별 회차를 따로 여는 곳도 있어요. 지방 원정을 잡을 땐 공연 일정표와 휴연일을 한 번에 캡처해 두면 예매 실수를 줄일 수 있어요.</p>
+
+    <h2 data-i18n="h2e">예매에서 가장 자주 나는 실수는 지역을 바꿔 누르는 거예요</h2>
+    <p data-i18n="pE1">같은 작품이 서울과 부산, 성남, 구미에서 동시에 공연하는 경우가 있어요. 검색 결과 맨 위에 뜬 링크를 누르면 서울 공연이 열리는 일이 흔하죠. 제목에 도시 이름이 붙은 항목을 골랐는지, 상세 화면의 장소가 내가 갈 극장인지 꼭 확인해 보세요.</p>
+    <p data-i18n="pE2">지방 공연은 할인 폭이 서울보다 작은 경우가 많아요. 대신 조기예매 10%, 재관람 20%, 학생·복지 할인처럼 조건이 단순한 권종이 자주 보여요. 지난번 공연 실물 티켓을 챙겨 가면 재관람 할인을 받을 수 있는 곳도 있으니, 공지의 할인 표를 먼저 읽어 두세요.</p>
+
+    <h2 data-i18n="h2f">티켓은 현장 수령이 기본이에요</h2>
+    <p data-i18n="pF1">지방 공연은 우편 배송을 하지 않고 공연 당일 매표소에서만 주는 경우가 많아요. 예매 문자만 들고 가면 티켓을 못 받을 수 있으니 실물 신분증을 챙기세요. 할인 권종을 골랐다면 증빙도 같이 넣어야 해요.</p>
+    <p data-i18n="pF2">매표소는 보통 공연 시작 1시간 전부터 열어요. 원정 온 김에 저녁을 미리 먹어 두려면 도착 시간과 겹치니, 티켓을 먼저 받고 식사하는 순서가 편해요. 공연 시작 10분이 넘으면 입장이 제한되는 곳도 있으니 늦지 않게 움직이세요.</p>
+
+    <h2 data-i18n="h2g">동선은 이 순서로 적어 두면 편해요</h2>
+    <p data-i18n="pG1">휴대폰 메모에 다섯 줄만 적어 두면 당일에 헤매지 않아요.</p>
+    <ol>
+      <li data-i18n="olG1">출발 시각 · 열차 출발 시각과 역 도착 목표(출발 20분 전)</li>
+      <li data-i18n="olG2">극장 도착 · 공연 시작 40분 전 (티켓 수령 + 화장실)</li>
+      <li data-i18n="olG3">공연 종료 예정 · 시작 시각에 러닝타임을 더한 시각</li>
+      <li data-i18n="olG4">숙소 또는 막차 · 종료 시각에서 20분을 더한 시각</li>
+      <li data-i18n="olG5">다음 날 일정 · 조식·체크아웃·첫 열차 시각</li>
+    </ol>
+
+    <h2 data-i18n="h2h">원정 가방에 챙길 것</h2>
+    <ul>
+      <li data-i18n="liH1">실물 신분증과 할인 증빙 티켓·카드</li>
+      <li data-i18n="liH2">보조배터리 · 지도와 티켓 확인을 계속 하게 돼요</li>
+      <li data-i18n="liH3">얇은 겉옷 · 대극장은 냉방이 셀 수 있어요</li>
+      <li data-i18n="liH4">숙소 예약 확인 문자와 체크인 가능 시각</li>
+      <li data-i18n="liH5">다음 날 아침 열차 시각 메모</li>
+    </ul>
+
+    <div class="callout warn" data-i18n-html="cw2"><b>원정은 다음 날 일정까지가 한 세트예요.</b> 돌아오는 길에 지치면 다음 날 하루가 그대로 날아가니, 아침을 너무 일찍 잡지 말고 여유 있게 돌아오는 편이 나아요. 표를 아끼려고 무리한 동선을 짜기보다, 한 번 편하게 다녀오는 쪽이 오래 남습니다.</div>
+  </article>
+
+  <section class="readnext" aria-label="이어 읽기" data-i18n-aria="nextAria">
+    <h2 data-i18n="nextHeading">이어 읽기</h2>
+    <div class="next-list">
+      <a class="next-card" href="discount-id-verification-guide.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc1Label">할인 증빙</div>
+        <div class="n-title" data-i18n="nc1Title">할인 증빙 신분증·학생·복지·재관람 할인 주의사항</div>
+        <p class="n-sub" data-i18n="nc1Sub">인정되는 서류와 창구에서 놓치기 쉬운 절차를 정리했어요.</p>
+      </a>
+      <a class="next-card" href="ticketing-cancel-tickets.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc2Label">티켓팅</div>
+        <div class="n-title" data-i18n="nc2Title">예매처별 티켓팅·취소표 잡는 현실 루틴</div>
+        <p class="n-sub" data-i18n="nc2Sub">취소수수료 구간과 마감 시각, 취소표가 풀리는 자리를 정리했어요.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="../about.html" data-i18n="footAbout" data-keep-lang>소개</a>
+      <a href="../privacy.html" data-i18n="footPrivacy" data-keep-lang>개인정보처리방침</a>
+      <a href="../contact.html" data-i18n="footContact" data-keep-lang>문의</a>
+    </nav>
+    <div data-i18n="footInfo">연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2027-01-01</div>
+  </footer>
+</div>
+<script>
+(function () {
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+  var I18N = {
+  "en": {
+    "_title": "Theatre trips outside Seoul: a practical guide to day trips, overnight stays and booking traps · YM Hotdeal",
+    "langAria": "Language",
+    "topnavAria": "Top navigation",
+    "backHome": "← YM Hotdeal",
+    "backGuide": "← Guide list",
+    "tag1": "Theatre travel",
+    "tag2": "Route",
+    "tag3": "Stay",
+    "h1": "Theatre trips outside Seoul: day trips, overnight stays and booking traps",
+    "lede": "On the day of a trip to see a show out of town, what goes wrong is rarely the stage — it's the travel time. The show time is printed on the notice, but the last train and the hotel are on you. With more openings outside Seoul, here is how to lay out the timetable the night before.",
+    "byline": "2027-01-01 · 9 min read · YM Hotdeal Guide",
+    "intro": "More and more musicals and plays are opening in cities like Busan, Seongnam, Pyeongtaek and Gumi. The trouble starts after you get the ticket. Nobody tells you which train to take or whether you can still get home after the curtain. Here are the spots where a trip out of town most often trips people up, in order.",
+    "h2a": "First decide: day trip or overnight",
+    "pA1": "Seoul to Busan is about two and a half hours by KTX, and a show runs a little over two hours — that's more than five hours of travel alone. If a 7 p.m. show ends past nine, it collides with the last train and an overnight stay is easier. For Daejeon, Cheonan or Chuncheon, about an hour away, even an evening show works as a day trip. When the round trip feels longer than twice the show, lean toward staying the night. Coming home exhausted and losing the next day is a cost too.",
+    "cw1": "<b>Check the last train first.</b> The last KTX or SRT often leaves around 9 to 10 p.m., depending on the line. If the show ends at 8:30, add the time to leave your seat, ride the subway and reach the station. If it is tight, take a matinee instead of the final performance, or stay a night and go back the next morning.",
+    "h2b": "Count the last train from the theatre door, not the venue address",
+    "pB1": "Many people just add ten minutes to the end of the show. But getting out of the seats takes time, and a large theatre is far from the exit. On nights with a long curtain call, add another ten minutes to be safe. This is the order that works on site.",
+    "liB1": "Write the exit time as show time plus 15 minutes, curtain call included",
+    "liB2": "Check walking or bus time from the theatre to the station in a map app",
+    "liB3": "Subtract 15 minutes from your target station arrival and look at the last train",
+    "liB4": "If you have less than 10 minutes to spare, book a room or change the performance",
+    "h2c": "Pick a hotel by the theatre, not the city centre",
+    "pC1": "Most theatres outside Seoul sit in a culture district or near a station rather than downtown. Book a room near the bus terminal by default and you may pay more for a taxi after the show. Checking just these four things is usually enough.",
+    "liC1": "Within a 10-minute walk of the theatre — you can go straight in after the show",
+    "liC2": "Within a 10-minute taxi ride from the venue to the station — for next morning",
+    "liC3": "Check-in closes after the show ends — watch out for guesthouses with no front desk",
+    "liC4": "Refund policy — many places are non-refundable on the day, so book once plans are fixed",
+    "h2d": "Out-of-town schedules are not the same as Seoul",
+    "pD1": "Seoul stages often run every day except Monday, while regional runs pack performances into the weekend. <Sorry, Dad> in Gumi and Seongnam has only 2 p.m. and 6 p.m. on Saturday and Sunday, and <CATS> Busan does not play on Mondays. <Mrs. Doubtfire> Pyeongtaek runs 2 p.m. and 7 p.m. on weekends. Expecting a weekday evening show and finding nothing is common.",
+    "pD2": "Watch weeks when the timetable shifts, such as the Lunar New Year holiday. Seoul shows also have dark days in early February, and some add special performances. When planning a trip, screenshot the schedule and dark days together to cut down on booking mistakes.",
+    "h2e": "The most common booking mistake is picking the wrong city",
+    "pE1": "The same title can play Seoul, Busan, Seongnam and Gumi at once. Clicking the first search result often opens the Seoul show. Check that the listing has the city in its title and that the venue on the detail page is the theatre you are going to.",
+    "pE2": "Regional discounts are often smaller than in Seoul. Instead you see simpler tiers: 10% early booking, 20% repeat viewing, student and welfare discounts. Some houses still accept an old physical ticket for a repeat discount, so read the discount table on the notice first.",
+    "h2f": "Tickets are usually picked up at the box office",
+    "pF1": "Regional shows often do not mail tickets and only hand them over at the venue on the day. A booking text alone may not get you in, so bring photo ID. If you chose a discount tier, bring the proof with it.",
+    "pF2": "The box office usually opens an hour before the show. If you want dinner before the curtain, that overlaps with arrival, so pick up the ticket first and eat after. Some venues limit entry after the show has started more than ten minutes, so don't cut it close.",
+    "h2g": "Write your route down in this order",
+    "pG1": "Five lines in your phone notes are enough to stop you wandering on the day.",
+    "olG1": "Departure — train time and target station arrival (20 minutes before)",
+    "olG2": "Theatre arrival — 40 minutes before curtain (ticket pickup + restroom)",
+    "olG3": "Expected end — start time plus running time",
+    "olG4": "Hotel or last train — end time plus 20 minutes",
+    "olG5": "Next day — breakfast, check-out and first train times",
+    "h2h": "What to pack for the trip",
+    "liH1": "Photo ID and any proof ticket or card for a discount tier",
+    "liH2": "Power bank — you will keep checking maps and tickets",
+    "liH3": "A light jacket — large theatres can run cold",
+    "liH4": "Hotel confirmation message and check-in time",
+    "liH5": "Next morning's train time written down",
+    "cw2": "<b>A trip is a set that includes the next day.</b> Come home worn out and the whole next day is gone, so don't book an early morning return — leave it roomy. A comfortable trip you repeat beats a tight route that saves a little on the ticket.",
+    "nextAria": "Read next",
+    "nextHeading": "Read next",
+    "nc1Label": "Discount proof",
+    "nc1Title": "Discount proof: ID, student, welfare and repeat-viewing discounts — what to bring",
+    "nc1Sub": "Accepted documents and the steps people miss at the counter.",
+    "nc2Label": "Ticketing",
+    "nc2Title": "A practical ticketing & canceled-seat routine for each ticket site",
+    "nc2Sub": "Cancellation-fee brackets, cut-off times and where canceled seats come back.",
+    "footAria": "Site pages",
+    "footAbout": "About",
+    "footPrivacy": "Privacy Policy",
+    "footContact": "Contact",
+    "footInfo": "YM Hotdeal · Musical & theatre ticket opens and discounts · Info as of 2027-01-01"
+  },
+  "zh": {
+    "_title": "外地观剧实战指南：当天往返·住一晚动线与购票陷阱 · YM 演出特惠",
+    "langAria": "选择语言",
+    "topnavAria": "顶部导航",
+    "backHome": "← YM 演出特惠",
+    "backGuide": "← 指南列表",
+    "tag1": "外地观剧",
+    "tag2": "动线",
+    "tag3": "住宿",
+    "h1": "外地观剧实战指南：当天往返、住一晚的动线与购票陷阱",
+    "lede": "去外地看演出的那天，把计划打乱的往往不是舞台，而是路上的时间。演出时间写在公告里，末班车和住宿却得自己查。首尔之外开票的演出变多了，前一天该怎么排时间表，这里整理了一遍。",
+    "byline": "2027-01-01 · 约 9 分钟 · YM 演出特惠指南",
+    "intro": "釜山、城南、平泽、龟尾这些地方的音乐剧、话剧开票最近明显变多。麻烦从买到票之后才开始：该坐几点的车、散场后还能不能回去，没人会告诉你。下面按顺序说说外地观剧最常踩的坑。",
+    "h2a": "先定下来：当天往返还是住一晚",
+    "pA1": "首尔到釜山坐 KTX 要两个半小时，演出两个多小时，光路上就五个多小时。晚上 7 点的场次演到 9 点以后，和末班车撞上，住一晚反而省心。大田、天安、春川这类一个小时上下的地方，晚上场也能当天来回。往返时间感觉超过演出时长两倍，就往住一晚的方向想。回程累垮、第二天安排全乱，那也是成本。",
+    "cw1": "<b>先查末班车。</b>KTX、SRT 的末班车按线路大多在 21~22 点左右就没有了。演出 20:30 结束的话，要把走出观众席、坐地铁到车站的时间加上。时间紧就改选白天场，或者住一晚第二天再回。",
+    "h2b": "末班车从剧场门口算起，不是从剧场地址算起",
+    "pB1": "很多人只在演出结束时间上加十分钟，可走出观众席也要时间，大剧场离出口又远。谢幕偏长的那天，多留十分钟更稳妥。现场常用的顺序是这样。",
+    "liB1": "把谢幕也算进去，出场时间写成演出时间加 15 分钟",
+    "liB2": "用地图 App 查从剧场走到车站或坐公交要多久",
+    "liB3": "目标到站时间再减 15 分钟，对着末班车时间看",
+    "liB4": "余量不到 10 分钟，就订住宿或者换场次",
+    "h2c": "住宿按剧场来选就行",
+    "pC1": "外地的剧场大多不在市中心，而在文化街区或车站旁边。只要习惯订在客运站附近，散场后的打车费可能反而更高。下面四条看一遍，基本不会选错。",
+    "liC1": "离剧场步行 10 分钟以内——散场后直接就能回去",
+    "liC2": "从剧场打车到车站 10 分钟以内——方便第二天早上",
+    "liC3": "入住截止时间晚于演出结束——没有前台的民宿要留意",
+    "liC4": "退款规则——不少住宿当天不能退，行程定了再订",
+    "h2d": "外地演出的场次表和首尔不一样",
+    "pD1": "首尔舞台大多除了周一每天都有演出，外地则把场次集中在周末。〈对不起，爸爸〉龟尾、城南场只有周六周日 14 点、18 点两场，〈猫〉釜山场周一没有演出。〈窈窕奶爸〉平泽场是周六周日 14 点、19 点。想着平日晚上有演出结果扑空，很常见。",
+    "pD2": "春节连休这种档期会变的周也要注意。首尔演出在 2 月初也有休息日，有的还会单开特别场次。安排外地行程时，把演出时间表和休演日一起截图，能少犯一次购票失误。",
+    "h2e": "购票最常犯的错，是点错了城市",
+    "pE1": "同一部作品可能同时在首尔、釜山、城南、龟尾上演。点开搜索第一条，往往开出来的是首尔场。看标题里有没有城市名、详情页的地点是你要去的剧场，都确认一遍。",
+    "pE2": "外地的折扣幅度常常比首尔小。常见的反而是条件简单的票种：早鸟 10%、重看 20%、学生、福利折扣。有的地方带上以前的实体票还能拿重看折扣，先读公告里的折扣表。",
+    "h2f": "票一般要现场取",
+    "pF1": "外地演出常常不邮寄票，只在场馆当天售票处发。只带购票短信可能进不去，记得带实体身份证。选了折扣票种的话，证明也要一起带上。",
+    "pF2": "售票处一般开演前 1 小时开门。想在演出前先吃饭，到站时间和取票会撞上，先去取票再吃饭比较顺。有的场馆开演超过 10 分钟就限制入场，别卡点。",
+    "h2g": "动线按这个顺序写下来",
+    "pG1": "在手机备忘录里写五行，当天就不会迷路。",
+    "olG1": "出发时间——列车时刻与到站目标（发车前 20 分钟）",
+    "olG2": "到剧场——开演前 40 分钟（取票＋洗手间）",
+    "olG3": "预计结束——开演时间加演出时长",
+    "olG4": "住宿或末班车——结束时间加 20 分钟",
+    "olG5": "第二天安排——早餐、退房、首班车时间",
+    "h2h": "外地行李里要带的",
+    "liH1": "实体身份证和折扣用的证明票、卡",
+    "liH2": "充电宝——一路上要不停看地图和票",
+    "liH3": "薄外套——大剧场冷气可能很足",
+    "liH4": "住宿确认短信和可入住时间",
+    "liH5": "第二天早上列车时间备忘",
+    "cw2": "<b>外地行程要连第二天一起算。</b>回程太累，第二天一整天就泡汤了，返程别订太早，留点余量。比起为了省票钱排很紧的动线，舒舒服服去一趟、还想再去一次的走法更值。",
+    "nextAria": "继续阅读",
+    "nextHeading": "继续阅读",
+    "nc1Label": "折扣证明",
+    "nc1Title": "折扣票证件：身份证、学生·福利·重看优惠注意事项",
+    "nc1Sub": "被认可的证件和窗口容易漏掉的流程。",
+    "nc2Label": "抢票",
+    "nc2Title": "各票务平台抢票与捡漏退票的实用流程",
+    "nc2Sub": "退票手续费区间、截止时间和退票放出的时机。",
+    "footAria": "站内页面",
+    "footAbout": "关于",
+    "footPrivacy": "隐私政策",
+    "footContact": "联系我们",
+    "footInfo": "YM 演出特惠 · 音乐剧·话剧开票与优惠汇总 · 信息基准 2027-01-01"
+  },
+  "ja": {
+    "_title": "地方遠征観劇の実践ガイド：日帰り・一泊の動線と予約の落とし穴 · YM ホットディール",
+    "langAria": "言語選択",
+    "topnavAria": "ページ上部へ",
+    "backHome": "← YM ホットディール",
+    "backGuide": "← ガイド一覧",
+    "tag1": "遠征観劇",
+    "tag2": "動線",
+    "tag3": "宿泊",
+    "h1": "地方遠征観劇の実践ガイド：日帰り・一泊の動線と予約の落とし穴",
+    "lede": "地方へ観劇に出かける日、計画が崩れるのはたいてい舞台ではなく移動時間です。公演時間は告知に書いてありますが、終電と宿は自分で調べるしかありません。ソウルの外で開かれる発売が増えたので、前日にどう時間割を組むかをまとめました。",
+    "byline": "2027-01-01 · 約9分 · YM ホットディール ガイド",
+    "intro": "釜山・城南・平沢・亀尾のように地方で開かれるミュージカル・演劇の発売が、最近は目に見えて増えました。困るのはチケットを取ったあとからです。何時の列車に乗ればいいのか、終わってから帰れるのかは誰も教えてくれません。地方遠征でつまずきやすい点を順に挙げます。",
+    "h2a": "まず決めるのは日帰りか一泊か",
+    "pA1": "ソウルから釜山まで KTX で2時間半、公演が2時間ちょっとだと移動だけで5時間を超えます。19時の公演が21時を回って終わると終電と重なり、一泊のほうが楽です。大田・天安・春川のように1時間前後の場所なら、夜の公演も日帰りできます。往復の移動が公演時間の2倍を超えると感じたら、一泊に寄せてみてください。帰りに疲れて翌日の予定が崩れるのもコストです。",
+    "cw1": "<b>まず終電の時刻を確認しましょう。</b>KTX・SRT の終電は路線ごとに21〜22時台で切れることが多いです。公演が20:30に終わるなら、客席を出て地下鉄に乗り駅へ着く時間を足す必要があります。きついなら最後の回ではなく昼の回を選ぶか、一泊して帰るほうが安心です。",
+    "h2b": "終電は会場ではなく劇場の出口から数えます",
+    "pB1": "公演が終わる時刻に10分足せばいいと思いがちですが、客席を出るのにも時間がかかり、大劇場は出口まで遠いです。カーテンコールが長い日はあと10分見ておくのが安全です。現場でよく使う順番はこうです。",
+    "liB1": "カーテンコール込みの退出時刻を、公演時間＋15分で書く",
+    "liB2": "劇場から駅まで歩く・バスに乗る時間を地図アプリで確認する",
+    "liB3": "駅に着きたい時刻から15分を引き、終電と見比べる",
+    "liB4": "余裕が10分もなければ宿を取るか回を変える",
+    "h2c": "宿は劇場を基準に選べば十分です",
+    "pC1": "地方の劇場は市街の真ん中ではなく、文化地区や駅の近くにあることが多いです。何となくバスターミナル近くで泊まると、終演後のタクシー代が余計にかかることがあります。次の4点だけ見て決めれば大きく外しません。",
+    "liC1": "劇場から徒歩10分以内か — 終わってすぐ戻れます",
+    "liC2": "会場から駅までタクシーで10分以内か — 翌朝の移動用",
+    "liC3": "チェックイン締切が終演より遅いか — フロントのない宿に注意",
+    "liC4": "返金規定 — 当日キャンセル不可の宿が多いので日程確定後に予約",
+    "h2d": "地方公演は回の時間割がソウルと違います",
+    "pD1": "ソウルの舞台は月曜を除いて毎日あるのが普通ですが、地方は週末に回をまとめる傾向があります。〈ごめんねパパ〉亀尾・城南は土日14時・18時の1日2回だけで、〈キャッツ〉釜山は月曜が休演です。〈ミセス・ダウトファイア〉平沢は土日14時・19時です。平日夜の公演を当てにして出かけて空振り、はよくあります。",
+    "pD2": "旧正月のように日程が変わる週も注意です。ソウル公演も2月初めに休演日があり、特別回を別に立てる所もあります。地方遠征を組むときは、公演日程表と休演日を一緒にスクショしておくと予約ミスを減らせます。",
+    "h2e": "予約でいちばん多いミスは都市を押し間違えること",
+    "pE1": "同じ作品がソウルと釜山、城南、亀尾で同時に上演されることがあります。検索の一番上のリンクを押すとソウル公演が開くのはよくある話です。タイトルに都市名が付いた項目を選んだか、詳細画面の会場が自分が行く劇場かを確かめてください。",
+    "pE2": "地方公演はソウルより割引幅が小さいことが多いです。代わりに早割10%、再鑑賞20%、学生・福祉割引など条件の簡単な券種がよく並びます。前回の実物チケットを持っていくと再鑑賞割引が使える所もあるので、告知の割引表を先に読んでおきましょう。",
+    "h2f": "チケットは当日会場受取が基本です",
+    "pF1": "地方公演は郵送をせず、当日の劇場チケット窓口でしか渡さないことが多いです。予約のメールや短信だけでは受け取れないことがあるので、実物の身分証を持って行きましょう。割引券種を選んだなら証明も一緒に必要です。",
+    "pF2": "チケット窓口はふつう開演1時間前から開きます。遠征ついでに先に夕食を済ませたいなら到着時刻と重なるので、先に受け取ってから食事の順が楽です。開演から10分を過ぎると入場が制限される所もあるので、余裕を持って動きましょう。",
+    "h2g": "動線はこの順に書き出しておくと楽です",
+    "pG1": "スマホのメモに5行書いておくだけで、当日迷いません。",
+    "olG1": "出発時刻 — 列車の時刻と駅に着く目標（出発20分前）",
+    "olG2": "劇場到着 — 開演40分前（受取＋トイレ）",
+    "olG3": "終演予定 — 開演時刻＋上演時間",
+    "olG4": "宿または終電 — 終演時刻＋20分",
+    "olG5": "翌日の予定 — 朝食・チェックアウト・始発時刻",
+    "h2h": "遠征のかばんに入れるもの",
+    "liH1": "実物の身分証と割引用の証明チケット・カード",
+    "liH2": "モバイルバッテリー — 地図とチケット確認が続きます",
+    "liH3": "薄手の上着 — 大劇場は冷房が強いことがあります",
+    "liH4": "宿の予約確認メッセージとチェックイン可能時刻",
+    "liH5": "翌朝の列車時刻のメモ",
+    "cw2": "<b>遠征は翌日の予定までが一組です。</b>帰りに疲れると翌日がまるごと飛ぶので、朝を早くしすぎず余裕を持って帰るほうがいいです。チケット代を惜しんで詰め込むより、気楽に行ってまた行きたくなる組み方のほうが長く残ります。",
+    "nextAria": "続けて読む",
+    "nextHeading": "続けて読む",
+    "nc1Label": "割引の証明",
+    "nc1Title": "割引チケットの証明：身分証・学生／福祉・再鑑賞割引の注意点",
+    "nc1Sub": "認められる書類と窓口で見落としやすい手順をまとめました。",
+    "nc2Label": "チケッティング",
+    "nc2Title": "予約サイト別 チケッティング・キャンセル席を狙う現実的なルーティン",
+    "nc2Sub": "キャンセル手数料の区間と締切時刻、キャンセル席が出る場所をまとめました。",
+    "footAria": "案内ページ",
+    "footAbout": "紹介",
+    "footPrivacy": "プライバシーポリシー",
+    "footContact": "お問い合わせ",
+    "footInfo": "YM ホットディール · ミュージカル・演劇のチケット発売・割引まとめ · 情報基準 2027-01-01"
+  }
+};
+  var LANG = 'ko';
+  var origTitle = document.title;
+  var origs = [];
+  function snap() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { origs.push({ el: el, kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { origs.push({ el: el, kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { origs.push({ el: el, kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') }); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) { a.dataset.baseHref = a.getAttribute('href'); });
+  }
+  function tr(key) {
+    var d = I18N[LANG];
+    return (d && d[key] !== undefined) ? d[key] : null;
+  }
+  function applyLanguage(lang, persist) {
+    LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+    document.documentElement.lang = HTML_LANG[LANG];
+    document.title = LANG === 'ko' ? origTitle : (tr('_title') || origTitle);
+    origs.forEach(function (o) {
+      var val = LANG === 'ko' ? null : tr(o.key);
+      if (o.kind === 'text') o.el.textContent = val !== null ? val : o.v;
+      else if (o.kind === 'html') o.el.innerHTML = val !== null ? val : o.v;
+      else if (o.kind === 'aria') o.el.setAttribute('aria-label', val !== null ? val : o.v);
+    });
+    document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === LANG;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.dataset.baseHref || a.getAttribute('href');
+      var hi = base.indexOf('#');
+      var hash = hi !== -1 ? base.slice(hi) : '';
+      var path = hi !== -1 ? base.slice(0, hi) : base;
+      var sep = path.indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', path + sep + 'lang=' + LANG + hash);
+    });
+    if (persist) {
+      try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+      try {
+        if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', LANG);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+  }
+  function detectLang() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem('cd_lang');
+      if (s && LANGS.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return 'ko';
+  }
+  snap();
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang'), true); });
+  });
+  (function bootLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  })();
+})();
+
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

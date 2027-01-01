@@ -1126,6 +1126,23 @@ footer {
 .ym-bday-card.ym-newyear .ym-bday-names {
   display: none;
 }
+.ym-ny-bday {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(234, 88, 12, .24);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #9A3412;
+  letter-spacing: -.01em;
+}
+.ym-ny-bday-label {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #C2410C;
+}
 .ym-bday-sub {
   margin: 12px 0 0;
   font-size: 11.5px;
@@ -4562,10 +4579,10 @@ const ACTOR_BIRTHDAYS = {
   } catch (e) {}
 
   var NY_TXT = {
-    ko: { pill: '2027 · HAPPY NEW YEAR', title: '2027 새해 복 많이 받으세요!', sub: '올해도 좋은 공연·행운이 가득하길' },
-    en: { pill: '2027 · HAPPY NEW YEAR', title: 'Happy New Year 2027!', sub: 'Great shows & luck all year long' },
-    zh: { pill: '2027 · HAPPY NEW YEAR', title: '2027 新年快乐！', sub: '祝今年也充满精彩演出与好运' },
-    ja: { pill: '2027 · HAPPY NEW YEAR', title: '2027 あけましておめでとう！', sub: '今年も素敵な公演と幸運を' }
+    ko: { pill: '2027 · HAPPY NEW YEAR', title: '2027 새해 복 많이 받으세요!', sub: '올해도 좋은 공연·행운이 가득하길', bdayLine: function (names) { return names + ' 배우님 생일도 축하드려요!'; } },
+    en: { pill: '2027 · HAPPY NEW YEAR', title: 'Happy New Year 2027!', sub: 'Great shows & luck all year long', bdayLine: function (names) { return 'Happy Birthday to ' + names + ' too!'; } },
+    zh: { pill: '2027 · HAPPY NEW YEAR', title: '2027 新年快乐！', sub: '祝今年也充满精彩演出与好运', bdayLine: function (names) { return '也祝 ' + names + ' 演员生日快乐！'; } },
+    ja: { pill: '2027 · HAPPY NEW YEAR', title: '2027 あけましておめでとう！', sub: '今年も素敵な公演と幸運を', bdayLine: function (names) { return names + ' 俳優のお誕生日もおめでとう！'; } }
   };
 
   var lang = 'ko';
@@ -4693,6 +4710,24 @@ const ACTOR_BIRTHDAYS = {
   card.appendChild(namesBox);
   card.appendChild(title);
   card.appendChild(sub);
+
+  if (isNewYear && list && list.length) {
+    var bdayNames = list.map(function (item) {
+      return typeof item === 'string' ? item : (item && item.name ? item.name : '');
+    }).filter(Boolean);
+    if (bdayNames.length) {
+      var nyBday = document.createElement('div');
+      nyBday.className = 'ym-ny-bday';
+      var bLabel = document.createElement('span');
+      bLabel.className = 'ym-ny-bday-label';
+      bLabel.textContent = '🎂 ' + now.m + '/' + now.d;
+      var bText = document.createElement('span');
+      bText.textContent = nyTx.bdayLine(bdayNames.join(' · '));
+      nyBday.appendChild(bLabel);
+      nyBday.appendChild(bText);
+      card.appendChild(nyBday);
+    }
+  }
 
   /* ---------- 가벼운 좌우 confetti (Canvas, 카드 뒤 레이어) ---------- */
   var stopConfetti = function () {};

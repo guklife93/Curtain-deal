@@ -854,6 +854,51 @@ footer {
   line-height: 1.5;
   color: var(--quiet);
 }
+.stream-paid-ref {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stream-paid-ref-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.stream-paid-ref-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stream-paid-ref-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.stream-paid-ref-item span {
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--quiet);
+}
+.stream-paid-ref-foot {
+  font-size: 11.5px;
+  color: var(--quiet);
+}
 .stream-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2758,6 +2803,67 @@ const DEALS = [
 
   /* ===== 무료중계 (공식 채널이 무료로 공개하는 실황·다시보기만 등록) ===== */
   {
+    id: 'stream-sac-digital',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '상시 무료',
+    streamPlatform: '예술의전당',
+    status: 'active',
+    statusLabel: '상시 무료',
+    genre: '공연',
+    title: '예술의전당 디지털 스테이지 (무료 VOD·라이브)',
+    eventName: '무료 중심 서비스 전환 공지 (2026-12-31)',
+    venue: '온라인 · digital.sac.or.kr (웹·앱)',
+    benefit: '기본 무료 VOD 100여 편 + 라이브·배리어프리 무료',
+    discountNum: 0,
+    salePeriod: '상시 무료 (회원가입 후 시청)',
+    targetDates: '2026-12-31부 유료 프리미엄 신규 가입 중단 · 무료 중심 전환',
+    sortDate: '2027-01-02',
+    platform: '예술의전당 디지털 스테이지 (공식)',
+    rules: '예술의전당 공식 공연영상 플랫폼. 2026-11-27·12-31 공지로 구독형 유료 회원제 신규 가입을 중단하고 무료 중심 서비스로 전환 중. 연극·오페라·클래식·발레 등 기본 무료 VOD(FHD) 약 100여 편과 실황 라이브, 배리어프리 버전을 회원가입만으로 무료 감상 가능.',
+    caution: '기존 결제된 유료 프리미엄 콘텐츠는 2027년 말까지 기존 회원 대상 유지 예정.',
+    noticedAt: '2027-01-02',
+    bookingLabel: '디지털 스테이지 보기',
+    bookingUrl: 'https://digital.sac.or.kr/',
+    bookingLinks: [
+      { label: '디지털 스테이지', url: 'https://digital.sac.or.kr/' },
+      { label: '무료 전환 공지(12/31)', url: 'https://digital.sac.or.kr/community/notice/147' }
+    ],
+    sourceUrl: 'https://digital.sac.or.kr/community/notice/147',
+    verifyNeeded: false
+  },
+  {
+    id: 'stream-ntok-gagakuk',
+    cat: 'stream',
+    catLabel: '무료중계',
+    streamKind: 'vod',
+    streamKindLabel: '상시 무료',
+    streamPlatform: '국립극장',
+    status: 'active',
+    statusLabel: '상시 무료',
+    genre: '공연',
+    title: '가장 가까운 국립극장 (전막 무료 스트리밍)',
+    eventName: '별별스테이지 무료 VOD 상시 공개',
+    venue: '온라인 · archive.ntok.go.kr/gagakuk',
+    benefit: '창극·무용·국악관현악 전막 실황 무료',
+    discountNum: 0,
+    salePeriod: '상시 무료 (별별스테이지 회원가입 후 시청)',
+    targetDates: '매월 신규 공개 작품 업데이트',
+    sortDate: '2027-01-02',
+    platform: '국립극장 · 별별스테이지 (공식)',
+    rules: '국립극장 공식 공연영상 아카이브. 국립창극단(보허자·이날치傳·변강쇠 점 찍고 옹녀·춘향 등), 국립무용단(사자의 서·온춤 등), 국립국악관현악단 대표 공연 전막 실황을 별별스테이지 회원가입만으로 무료 감상 가능(2026-12-13 국립극장 공식 안내 기준).',
+    caution: '2026-11-24 공지 기준 해외 IP를 통한 온라인 회원가입(이메일 인증)은 일시 제한됨. 작품별 시청 만료일이 있어 수시 변경.',
+    noticedAt: '2027-01-02',
+    bookingLabel: '국립극장 아카이브 보기',
+    bookingUrl: 'https://archive.ntok.go.kr/gagakuk/',
+    bookingLinks: [
+      { label: '가장 가까운 국립극장', url: 'https://archive.ntok.go.kr/gagakuk/' }
+    ],
+    sourceUrl: 'https://archive.ntok.go.kr/gagakuk/',
+    verifyNeeded: false
+  },
+  {
     id: 'stream-hxh-stage3',
     cat: 'stream',
     catLabel: '무료중계',
@@ -3158,8 +3264,15 @@ const I18N = {
     calStream: '무료 중계',
     onlineLoc: '온라인',
     streamWatch: '시청하기',
-    streamNote: '공식 제작사·극장·유튜브·네이버TV 채널이 직접 무료로 공개하는 실황·다시보기만 모아요. 2시간마다 구글·네이버·유튜브·인스타·X에서 공식 무료중계를 자동 점검해요.',
-    emptyStream: '지금 열려 있는 무료 중계가 없어요. 2시간마다 공식 채널을 다시 확인해요.',
+    streamNote: '공식 제작사·극장·유튜브·네이버 클립 채널이 직접 무료로 공개하는 실황·다시보기만 모아요. 4시간마다 공식 무료중계를 자동 점검해요.',
+    emptyStream: '지금 열려 있는 무료 중계가 없어요. 4시간마다 공식 채널을 다시 확인해요.',
+    paidRefTitle: '참고 · 유료 상시 공연 VOD 플랫폼',
+    paidRefDesc: '무료는 아니지만, 특가 프로모션이나 놓친 연극·창작작 다시보기 찾을 때 유용한 공식 플랫폼이에요.',
+    paidRefNtck: '국립극단 온라인 극장',
+    paidRefNtckDesc: '편당 4,900원(오픈 특가 3,900원 · 7일 관람)',
+    paidRefOalive: '오아라이브 (OALive)',
+    paidRefOaliveDesc: '포인트 유료 (15~25 WoW~ · 연극·뮤지컬·콩쿠르)',
+    paidRefNaver: '※ 기존 네이버TV는 2026-09-30 서비스 종료 후 네이버 클립으로 이전됐어요.',
     rowStreamWhen: '방송 · 공개 일정',
     rowStreamPlatform: '플랫폼',
     sheetStreamWhen: '방송 · 공개 일정',
@@ -3274,8 +3387,15 @@ const I18N = {
     calStream: 'Free Stream',
     onlineLoc: 'Online',
     streamWatch: 'Watch',
-    streamNote: 'Only free official streams and replays published by producers, theatres, YouTube or Naver TV channels. Every 2 hours we auto-check Google, Naver, YouTube, Instagram and X for official free streams.',
-    emptyStream: 'No free streams are open right now. We re-check official channels every 2 hours.',
+    streamNote: 'Only free official streams and replays published by producers, theatres, YouTube or Naver Clip channels. Every 4 hours we auto-check official channels for free streams.',
+    emptyStream: 'No free streams are open right now. We re-check official channels every 4 hours.',
+    paidRefTitle: 'Reference · Paid Official VOD Platforms',
+    paidRefDesc: 'Not free, but handy when looking for past plays/musicals or occasional discount promos.',
+    paidRefNtck: 'NTCK Online Theater',
+    paidRefNtckDesc: 'KRW 4,900 per show (promo 3,900 · 7-day access)',
+    paidRefOalive: 'OALive',
+    paidRefOaliveDesc: 'Paid points (15–25 WoW~ · plays, musicals, competitions)',
+    paidRefNaver: '※ Naver TV shut down on 2026-09-30 and migrated to Naver Clip.',
     rowStreamWhen: 'Broadcast / release',
     rowStreamPlatform: 'Platform',
     sheetStreamWhen: 'Broadcast / release schedule',
@@ -3387,8 +3507,15 @@ const I18N = {
     calStream: '免费直播',
     onlineLoc: '线上',
     streamWatch: '观看',
-    streamNote: '只收录制作方、剧场、YouTube、Naver TV 官方频道直接免费公开的直播与回放。每 2 小时自动检查 Google、Naver、YouTube、Instagram、X 上的官方免费直播。',
-    emptyStream: '目前没有正在进行的免费直播。我们每 2 小时会重新检查官方频道。',
+    streamNote: '只收录制作方、剧场、YouTube、Naver Clip 官方频道直接免费公开的直播与回放。每 4 小时自动检查官方免费直播。',
+    emptyStream: '目前没有正在进行的免费直播。我们每 4 小时会重新检查官方频道。',
+    paidRefTitle: '参考 · 官方付费点播平台',
+    paidRefDesc: '非免费，但适合寻找往期话剧/音乐剧回放或限时折扣活动。',
+    paidRefNtck: '国立剧团线上剧场',
+    paidRefNtckDesc: '每部 4,900 韩元（特价 3,900 · 7 天观看）',
+    paidRefOalive: 'OALive',
+    paidRefOaliveDesc: '付费积分（15–25 WoW~ · 话剧·音乐剧·赛事）',
+    paidRefNaver: '※ 原 Naver TV 已于 2026-09-30 停服并迁移至 Naver Clip。',
     rowStreamWhen: '播出 · 公开日程',
     rowStreamPlatform: '平台',
     sheetStreamWhen: '播出 · 公开日程',
@@ -3500,8 +3627,15 @@ const I18N = {
     calStream: '無料配信',
     onlineLoc: 'オンライン',
     streamWatch: '視聴する',
-    streamNote: '制作会社・劇場・YouTube・Naver TVの公式チャンネルが無料公開している配信・アーカイブのみ掲載しています。2時間ごとにGoogle・Naver・YouTube・Instagram・Xで公式の無料配信を自動チェックします。',
-    emptyStream: '現在公開中の無料配信はありません。2時間ごとに公式チャンネルを再確認します。',
+    streamNote: '制作会社・劇場・YouTube・Naver Clipの公式チャンネルが無料公開している配信・アーカイブのみ掲載しています。4時間ごとに公式の無料配信を自動チェックします。',
+    emptyStream: '現在公開中の無料配信はありません。4時間ごとに公式チャンネルを再確認します。',
+    paidRefTitle: '参考 · 公式有料VODプラットフォーム',
+    paidRefDesc: '無料ではありませんが、過去公演の見逃し視聴や割引キャンペーン探しに便利です。',
+    paidRefNtck: '国立劇団オンライン劇場',
+    paidRefNtckDesc: '1作品 4,900ウォン（特価 3,900 · 7日間視聴）',
+    paidRefOalive: 'OALive',
+    paidRefOaliveDesc: 'ポイント課金（15〜25 WoW~ · 演劇・ミュージカル・コンクール）',
+    paidRefNaver: '※ 旧Naver TVは2026-09-30にサービス終了し、Naver Clipへ移行しました。',
     rowStreamWhen: '配信・公開予定',
     rowStreamPlatform: 'プラットフォーム',
     sheetStreamWhen: '配信・公開予定',
@@ -4257,6 +4391,16 @@ function renderDealGrid(container) {
     return;
   }
 
+  const paidRefHtml = activeCat === 'stream' ? `<div class="stream-paid-ref">
+    <div class="stream-paid-ref-title">${esc(t('paidRefTitle'))}</div>
+    <div>${esc(t('paidRefDesc'))}</div>
+    <div class="stream-paid-ref-links">
+      <a class="stream-paid-ref-item" href="https://on.ntck.or.kr/Main/Index" target="_blank" rel="noopener noreferrer"><strong>${esc(t('paidRefNtck'))} ↗</strong><span>${esc(t('paidRefNtckDesc'))}</span></a>
+      <a class="stream-paid-ref-item" href="https://oalive.kr/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('paidRefOalive'))} ↗</strong><span>${esc(t('paidRefOaliveDesc'))}</span></a>
+    </div>
+    <div class="stream-paid-ref-foot">${esc(t('paidRefNaver'))}</div>
+  </div>` : '';
+
   container.innerHTML = `<div class="list">${activeCat === 'stream' ? `<div class="stream-note">${esc(t('streamNote'))}</div>` : ''}${list.map(d => {
     if (d.cat === 'stream') return renderStreamCard(d);
     const saved = isSaved(d.id);
@@ -4289,7 +4433,7 @@ function renderDealGrid(container) {
       ${cal ? `<div class="deal-cal-row"><button class="cal-btn" type="button" data-cal="${d.id}">📅 ${esc(t('calBtn'))}</button></div>` : ''}
       ${d.verifyNeeded ? `<div class="deal-warn-line">${esc(t('warnDetailLine'))}</div>` : ''}
     </article>`;
-  }).join('')}</div>`;
+  }).join('')}${paidRefHtml}</div>`;
   bindCardEvents(container);
 }
 

@@ -1301,7 +1301,7 @@ footer {
       <div class="title-row">
         <h1 data-i18n="brand">연뮤핫딜</h1>
         <div class="header-actions">
-          <div class="meta-pill">2027.01.01</div>
+          <div class="meta-pill">2027.01.02</div>
         </div>
       </div>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
@@ -1381,7 +1381,7 @@ footer {
 <div class="cal-pop" id="calPop" role="dialog" aria-label="Calendar"></div>
 
 <script>
-const TODAY = '2027-01-01';
+const TODAY = '2027-01-02';
 
 const DEALS = [
   {
@@ -1500,7 +1500,7 @@ const DEALS = [
     sortDate: '2027-01-06T14:00',
     platform: '드림씨어터 · NOL · 예스24',
     rules: '160분(인터미션 포함), 초등학생 이상. VIP·젤리클석 18만원 / R 15만원 / S 12만원 / A 10만원 / B 7만원. 선선예매(윈터패키지 구매자) 1/4 14:00~1/5 11:00, 드림씨어터 회원 선예매 1/5 14:00~1/6 09:00.',
-    caution: '월요일 공연 없음. 복지 할인 30%.',
+    caution: '윈터패키지 구매자는 일반 오픈(1/6 14:00)보다 먼저 1/4 14:00~1/5 11:00 선선예매, 드림씨어터 회원은 1/5 14:00~1/6 09:00. 월요일 공연 없음. 복지 할인 30%.',
     noticedAt: '2026-12-30',
     bookingLabel: '캣츠 부산 공지 보기',
     bookingUrl: 'https://m.dreamtheatre.co.kr/Info/Notice/NoticeDetail?num=366',
@@ -2644,8 +2644,8 @@ const DEALS = [
     id: 'ts-surebakwi-today50',
     cat: 'timesale',
     catLabel: '타임특가',
-    status: 'active',
-    statusLabel: '진행중',
+    status: 'closed',
+    statusLabel: '마감',
     genre: '뮤지컬',
     title: '수레바퀴 아래서 [대학로]',
     eventName: '당일 예매 할인 — 너의 안에 수많은 낙원의 빛깔들',
@@ -3204,7 +3204,12 @@ const GUIDES = [
     summary: 'NOL 티켓·티켓링크·YES24·멜론티켓의 취소수수료 구간과 취소 마감 시각, 취소표가 풀리는 자리, 예매 전 세팅까지.',
     tags: ['티켓팅', '취소표', '취소수수료'],
     readMin: 7,
-    date: '2026-12-29'
+    date: '2026-12-29',
+    i18n: {
+      en: { title: 'A practical ticketing & canceled-seat routine for each ticket site', summary: 'Cancellation-fee brackets, cancellation cut-off times, when canceled seats open up, and the setup to finish the day before — for NOL Ticket, Ticketlink, YES24 Ticket and Melon Ticket.', tags: ['Ticketing', 'Canceled seats', 'Cancellation fees'] },
+      zh: { title: '各票务平台抢票与捡漏退票的实用流程', summary: 'NOL Ticket、Ticketlink、YES24、Melon Ticket 的退票手续费区间和截止时间、退票放出的时机，以及购票前一天要完成的准备。', tags: ['抢票', '退票捡漏', '退票手续费'] },
+      ja: { title: '予約サイト別 チケッティング・キャンセル席を狙う現実的なルーティン', summary: 'NOLチケット・チケットリンク・YES24・Melonチケットのキャンセル手数料の区間と締切時刻、キャンセル席が出るタイミング、購入前日の設定まで。', tags: ['チケッティング', 'キャンセル席', 'キャンセル手数料'] }
+    }
   },
   {
     slug: 'lottery-rush-surprise-discount.html',
@@ -3212,7 +3217,12 @@ const GUIDES = [
     summary: '네 가지 방식을 표로 비교하고, 당첨 후 환불 불가 같은 함정과 할인율 숫자에 속지 않는 기준, 실패 줄이는 루틴.',
     tags: ['로터리', '현장할인', '타임특가'],
     readMin: 8,
-    date: '2026-12-29'
+    date: '2026-12-29',
+    i18n: {
+      en: { title: 'Lottery, on-site discount, surprise discount and time sale: how they differ and how to play them', summary: 'We compare the four in a table, cover traps like “no refunds after winning”, how not to be fooled by the discount number, and a routine that cuts down on misses.', tags: ['Lottery', 'On-site discount', 'Time sale'] },
+      zh: { title: '抽签、现场优惠、惊喜折扣、限时特价：有什么区别，该怎么抢', summary: '用表格对比四种方式，整理中签后不可退款的陷阱、不被折扣数字迷惑的判断标准，以及减少失败的套路。', tags: ['抽签', '现场优惠', '限时特价'] },
+      ja: { title: '抽選・当日会場割引・サプライズ割引・タイムセール、何が違ってどう狙うか', summary: '4方式を表で比べ、当選後の返金不可などの落とし穴、割引率の数字にだまされない基準、失敗を減らすルーティンをまとめました。', tags: ['抽選', '当日会場割引', 'タイムセール'] }
+    }
   },
   {
     slug: 'opera-glass-seat-guide.html',
@@ -3220,7 +3230,12 @@ const GUIDES = [
     summary: '대극장 1~3층과 중극장·소극장 거리감, 사이드·단차·시야제한석 체크 포인트, 8배·10배·12배 차이와 대여·구매 기준.',
     tags: ['좌석', '오페라글라스', '시야제한석'],
     readMin: 8,
-    date: '2026-12-29'
+    date: '2026-12-29',
+    i18n: {
+      en: { title: 'How to pick seats for musicals and plays & a realistic guide to opera-glass magnification', summary: 'How far 1st–3rd floors in large theatres and mid/small theatres feel, what to check about side seats, steps and restricted views, the difference between 8×, 10× and 12×, and when to rent or buy.', tags: ['Seats', 'Opera glasses', 'Restricted view'] },
+      zh: { title: '音乐剧·话剧选座指南 & 观剧望远镜倍数实用指南', summary: '大剧场1~3层与中剧场·小剧场的距离感，侧座·台阶·视线遮挡席的检查要点，8倍·10倍·12倍的区别以及租赁与购买标准。', tags: ['座位', '观剧望远镜', '视线遮挡席'] },
+      ja: { title: 'ミュージカル・演劇の座席の選び方＆オペラグラスの倍率リアルガイド', summary: '大劇場1〜3階と中劇場・小劇場の距離感、サイド・段差・見切れ席のチェックポイント、8倍・10倍・12倍の違いとレンタル・購入の基準。', tags: ['座席', 'オペラグラス', '見切れ席'] }
+    }
   },
   {
     slug: 'discount-id-verification-guide.html',
@@ -3228,7 +3243,12 @@ const GUIDES = [
     summary: '실물·모바일 신분증, 학생증과 재학증명서, 청소년·경로·복지 할인 동반자 기준, 재관람 할인 원티켓과 예매내역, 티켓 수령 시 차액 결제 주의사항.',
     tags: ['할인', '증빙', '현장수령'],
     readMin: 8,
-    date: '2026-12-30'
+    date: '2026-12-30',
+    i18n: {
+      en: { title: 'Discount proof: ID, student, welfare and repeat-viewing discounts — what to bring', summary: 'Physical and mobile ID, student cards vs enrolment certificates, youth/senior/welfare companion rules, original tickets and booking history for repeat discounts, and paying the difference at pickup.', tags: ['Discount', 'ID check', 'Box office'] },
+      zh: { title: '折扣票证件：身份证、学生·福利·重看优惠注意事项', summary: '实体·电子身份证、学生证与在学证明、青少年·敬老·福利优惠同行标准、重看优惠原票根与购票记录、取票时补差价注意事项。', tags: ['折扣', '证件核验', '现场取票'] },
+      ja: { title: '割引チケットの証明：身分証・学生／福祉・再鑑賞割引の注意点', summary: '実物・モバイル身分証、学生証と在学証明書、青少年・シニア・福祉割引の同伴基準、再鑑賞割引の原本チケットと予約履歴、受け取り時の差額決済の注意点。', tags: ['割引', '証明', '当日受取'] }
+    }
   },
   {
     slug: 'repeat-viewing-card-math-guide.html',
@@ -3236,7 +3256,12 @@ const GUIDES = [
     summary: '정가×할인율 계산법, 할인권을 비싼 좌석에 쓸 때 남는 차이, 최근 공지에 적힌 작품별 재관람카드 혜택, 할인 중복 불가, 적립이 새는 지점과 관극 전 체크리스트.',
     tags: ['재관람카드', '적립', '계산'],
     readMin: 9,
-    date: '2026-12-31'
+    date: '2026-12-31',
+    i18n: {
+      en: { title: 'Repeat-viewing cards and loyalty perks: a practical calculation guide', summary: 'List price × discount rate, how much more a voucher saves on a pricier seat, the per-show repeat-card perks in recent notices, why discounts don’t stack, and where points leak away.', tags: ['Repeat viewing', 'Points', 'The math'] },
+      zh: { title: '重看卡·积分优惠实战计算指南', summary: '原价×折扣率的算法、折扣券用在高价座位多省多少、近期公告里各部作品的重看卡优惠、折扣不能叠加、积分容易漏掉的环节。', tags: ['重看', '积分', '算账'] },
+      ja: { title: '再鑑賞カード・積立特典の実践計算ガイド', summary: '定価×割引率の計算、高い席に割引券を使うとどれだけ残るか、最近の告知に載った作品ごとの再鑑賞カード特典、割引の重複不可、特典が漏れる場所まで。', tags: ['再鑑賞', '特典', '計算'] }
+    }
   },
   {
     slug: 'regional-theatre-trip-guide.html',
@@ -3244,7 +3269,25 @@ const GUIDES = [
     summary: '당일치기와 1박을 가르는 기준, 막차·숙소를 극장 기준으로 계산하는 법, 지방 공연의 회차 시간표와 휴연일, 다른 지역 공연을 구분하는 예매 요령, 현장 수령과 할인 증빙.',
     tags: ['원정관극', '동선', '숙소'],
     readMin: 9,
-    date: '2027-01-01'
+    date: '2027-01-01',
+    i18n: {
+      en: { title: 'Theatre trips outside Seoul: day trips, overnight stays and booking traps', summary: 'When a day trip needs a hotel, counting the last train from the theatre door, regional timetables and dark days, picking the right city at booking, and collecting tickets at the box office.', tags: ['Theatre travel', 'Route', 'Stay'] },
+      zh: { title: '外地观剧实战指南：当天往返、住一晚的动线与购票陷阱', summary: '当天往返还是住一晚的判断标准、从剧场门口算末班车、外地演出的场次表和休演日、购票时选对城市、现场取票与折扣证明。', tags: ['外地观剧', '动线', '住宿'] },
+      ja: { title: '地方遠征観劇の実践ガイド：日帰り・一泊の動線と予約の落とし穴', summary: '日帰りと一泊を分ける基準、劇場の出口から数える終電、地方公演の回の時間割と休演日、予約で都市を間違えないコツ、当日受取と割引の証明まで。', tags: ['遠征観劇', '動線', '宿泊'] }
+    }
+  },
+  {
+    slug: 'intermission-curtaincall-etiquette-guide.html',
+    title: '인터미션·커튼콜·관극 에티켓 실전 가이드: 지연 입장부터 퇴근길까지',
+    summary: '지연 입장 타임과 로비 대기, 인터미션 15~20분 화장실·음료·오페라글라스 동선, 커튼콜 촬영이 되는 회차와 금지 행위, 객석 에티켓, 퇴근길·싸인 예절.',
+    tags: ['관극 에티켓', '인터미션', '커튼콜'],
+    readMin: 9,
+    date: '2027-01-02',
+    i18n: {
+      en: { title: 'Intermission, curtain call and theatre etiquette: a practical guide from late seating to the stage door', summary: 'Late-seating windows and waiting in the lobby, a 15–20 minute interval route for restrooms, drinks and opera glasses, which curtain calls allow filming and what is banned, auditorium etiquette, and stage-door manners.', tags: ['Etiquette', 'Intermission', 'Curtain call'] },
+      zh: { title: '中场休息·谢幕·观剧礼仪实战指南：从迟到入场到演员下班路', summary: '迟到入场时间与休息厅等待、中场15~20分钟洗手间·饮料·观剧望远镜动线、哪些场次可拍谢幕与禁止行为、观众席礼仪、下班路与签名礼节。', tags: ['观剧礼仪', '中场休息', '谢幕'] },
+      ja: { title: '幕間・カーテンコール・観劇マナーの実践ガイド：遅刻入場から出待ちまで', summary: '遅刻入場の時間とロビー待機、幕間15〜20分のトイレ・飲み物・オペラグラスの動線、撮影できる回と禁止行為、客席マナー、出待ち・サインの作法まで。', tags: ['観劇マナー', '幕間', 'カーテンコール'] }
+    }
   }
 ];
 
@@ -3302,7 +3345,7 @@ const I18N = {
     footAbout: '소개',
     footPrivacy: '개인정보처리방침',
     footContact: '문의',
-    footData: '데이터 기준: 2027-01-01 KST 공식 예매처 및 제작사 공지 기준.',
+    footData: '데이터 기준: 2027-01-02 KST 공식 예매처 및 제작사 공지 기준.',
     footDisclaimer: '모든 가격·잔여석·마감 시각·할인 조건은 예고 없이 변동되거나 매진될 수 있습니다. 예매 전 반드시 상세 화면의 공식 링크에서 직접 확인하세요.',
     months: null,
     weekdays: ['일', '월', '화', '수', '목', '금', '토'],
@@ -3351,7 +3394,7 @@ const I18N = {
     exclPresale: '선예매 단독',
     fallbackBooking: '해당 공연 바로가기',
     sheetNotice: '',
-    guideNote: '티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 가이드 6편이에요. 카드를 누르면 ymhotdeal.com의 가이드 페이지로 열려요.',
+    guideNote: '티켓팅 전에 한 번 읽어 두면 덜 헷갈리는 가이드 7편이에요. 카드를 누르면 ymhotdeal.com의 가이드 페이지로 열려요.',
     guideMore: '전체 가이드 보기 ↗',
     guideReadMin: '약 {n}분',
     calBtn: '캘린더',
@@ -3427,7 +3470,7 @@ const I18N = {
     footAbout: 'About',
     footPrivacy: 'Privacy Policy',
     footContact: 'Contact',
-    footData: 'Data as of 2027-01-01 KST, from official ticket sites and producer notices.',
+    footData: 'Data as of 2027-01-02 KST, from official ticket sites and producer notices.',
     footDisclaimer: 'Prices, remaining seats, closing times and discount terms can change or sell out without notice. Always confirm on the official link in the detail view before booking.',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -3555,7 +3598,7 @@ const I18N = {
     footAbout: '关于',
     footPrivacy: '隐私政策',
     footContact: '联系我们',
-    footData: '数据基准：2027-01-01 KST 官方购票平台及制作方公告。',
+    footData: '数据基准：2027-01-02 KST 官方购票平台及制作方公告。',
     footDisclaimer: '所有价格、余票、截止时间和折扣条件均可能随时变动或售罄。购票前请务必在详情页的官方链接中直接确认。',
     months: null,
     weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
@@ -3680,7 +3723,7 @@ const I18N = {
     footAbout: '紹介',
     footPrivacy: 'プライバシーポリシー',
     footContact: 'お問い合わせ',
-    footData: 'データ基準：2027-01-01 KST 公式チケットサイトおよび制作会社の告知基準。',
+    footData: 'データ基準：2027-01-02 KST 公式チケットサイトおよび制作会社の告知基準。',
     footDisclaimer: '価格・残席・締切時刻・割引条件は予告なく変更または完売することがあります。予約前に必ず詳細画面の公式リンクで直接ご確認ください。',
     months: null,
     weekdays: ['日', '月', '火', '水', '木', '金', '土'],
@@ -4784,12 +4827,18 @@ function renderMain() {
 function renderGuideTab(container) {
   container.innerHTML = `<div class="guide-list">
     <div class="guide-note">${esc(t('guideNote'))}</div>
-    ${GUIDES.map(g => `<a class="guide-card" href="https://ymhotdeal.com/guide/${g.slug}?lang=${LANG}">
-      <div class="guide-tags">${g.tags.map(tag => `<span class="badge b-guide">#${esc(tag)}</span>`).join('')}</div>
-      <h3>${esc(g.title)}</h3>
-      <p>${esc(g.summary)}</p>
+    ${GUIDES.map(g => {
+      const gi = (g.i18n && g.i18n[LANG]) || null;
+      const gTitle = gi ? gi.title : g.title;
+      const gSummary = gi ? gi.summary : g.summary;
+      const gTags = gi ? gi.tags : g.tags;
+      return `<a class="guide-card" href="https://ymhotdeal.com/guide/${g.slug}?lang=${LANG}">
+      <div class="guide-tags">${gTags.map(tag => `<span class="badge b-guide">#${esc(tag)}</span>`).join('')}</div>
+      <h3>${esc(gTitle)}</h3>
+      <p>${esc(gSummary)}</p>
       <div class="guide-meta">${esc(g.date)} · ${esc(t('guideReadMin', { n: g.readMin }))}</div>
-    </a>`).join('')}
+    </a>`;
+    }).join('')}
     <a class="guide-more" href="https://ymhotdeal.com/guide/?lang=${LANG}">${esc(t('guideMore'))}</a>
   </div>`;
 }

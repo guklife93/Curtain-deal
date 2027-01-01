@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인터미션·커튼콜·관극 에티켓 실전 가이드: 지연 입장부터 퇴근길까지 · 연뮤핫딜</title>
+<meta name="description" content="관극 에티켓 실전 가이드. 지연 입장 규정과 로비 대기, 인터미션 15~20분 화장실·음료·오페라글라스 동선, 커튼콜 촬영 가능 회차와 금지 행위, 객석에서 소리·빛 줄이는 법, 퇴근길·싸인 예절까지 정리했습니다.">
+<link rel="canonical" href="https://ymhotdeal.com/guide/intermission-curtaincall-etiquette-guide.html">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F6;
+  --line: #E3E6EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8D94A0;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --red: #D9382E;
+  --red-bg: #FCECEB;
+  --amber: #A15C00;
+  --amber-bg: #FDF3E1;
+  --green: #147A4B;
+  --green-bg: #E7F5EE;
+  --blue: #1D5BD6;
+  --blue-bg: #EAF1FE;
+  --purple: #6A3DC7;
+  --purple-bg: #F2ECFC;
+  --radius-card: 18px;
+  --radius-sm: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0F1013;
+    --card: #191B20;
+    --fill: rgb(255 255 255 / .07);
+    --line: rgb(255 255 255 / .12);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #7A808D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF7B72;
+    --red-bg: rgb(255 123 114 / .16);
+    --amber: #F5B454;
+    --amber-bg: rgb(245 180 84 / .15);
+    --green: #58D092;
+    --green-bg: rgb(88 208 146 / .15);
+    --blue: #78A8FF;
+    --blue-bg: rgb(120 168 255 / .16);
+    --purple: #B695FF;
+    --purple-bg: rgb(182 149 255 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(44px + env(safe-area-inset-bottom)); }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.topnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+.topnav a:active { transform: scale(.97); }
+article { background: var(--card); border-radius: var(--radius-card); padding: 22px 18px 24px; }
+.kicker { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.tag { font-size: 11.5px; font-weight: 700; padding: 3.5px 8px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); }
+.tag.t2 { background: var(--purple-bg); color: var(--purple); }
+.tag.t3 { background: var(--green-bg); color: var(--green); }
+h1 { margin: 0 0 10px; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; }
+.lede { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: var(--quiet); }
+.byline { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--faint); }
+article h2 { margin: 30px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+article p { margin: 0 0 13px; font-size: 15.5px; line-height: 1.78; }
+article ul, article ol { margin: 0 0 14px; padding-left: 20px; }
+article li { margin-bottom: 6px; font-size: 15px; line-height: 1.7; }
+article strong { font-weight: 800; }
+.callout { margin: 16px 0; padding: 13px 14px; border-radius: var(--radius-sm); background: var(--fill); font-size: 14px; line-height: 1.68; }
+.callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+.callout b { font-weight: 800; }
+.table-wrap { margin: 14px -4px 16px; padding-bottom: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+caption { caption-side: top; padding: 0 4px 6px; text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--fill); font-weight: 700; white-space: nowrap; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.readnext { margin-top: 28px; }
+.readnext h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.next-list { display: grid; gap: 8px; }
+.next-card { display: block; padding: 14px 15px; border-radius: 16px; background: var(--card); text-decoration: none; }
+.next-card .n-label { font-size: 11.5px; font-weight: 700; color: var(--blue); }
+.next-card .n-title { margin: 4px 0 3px; font-size: 15px; font-weight: 750; line-height: 1.4; }
+.next-card .n-sub { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+footer { margin-top: 18px; padding: 4px 4px 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-weight: 700; }
+.foot-links a { text-decoration: none; }
+
+/* Language switch (한국어 · EN · 中文 · 日本語) */
+.lang-bar { margin: -2px 0 12px; }
+.lang-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+.lang-btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--quiet);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.lang-btn .flag { font-size: 13px; line-height: 1; }
+.lang-btn.active { background: var(--key); color: var(--on-key); }
+.lang-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .lang-btn { font-size: 11px; gap: 2px; }
+  .lang-btn .flag { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상단 이동" data-i18n-aria="topnavAria">
+    <a href="../" data-i18n="backHome" data-keep-lang>← 연뮤핫딜</a>
+    <a href="./" data-i18n="backGuide" data-keep-lang>← 가이드 목록</a>
+  </nav>
+
+  <div class="lang-bar">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button>
+      <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+    </div>
+  </div>
+
+  <article>
+    <div class="kicker">
+      <span class="tag" data-i18n="tag1">관극 에티켓</span>
+      <span class="tag t2" data-i18n="tag2">인터미션</span>
+      <span class="tag t3" data-i18n="tag3">커튼콜</span>
+    </div>
+    <h1 data-i18n="h1">인터미션·커튼콜·관극 에티켓 실전 가이드: 지연 입장부터 퇴근길까지</h1>
+    <p class="lede" data-i18n="lede">공연은 무대만큼 객석 분위기에도 영향을 받아요. 늦게 도착했을 때 어떻게 들어가는지, 15분 남은 인터미션에 뭘 먼저 해야 하는지, 커튼콜에서 폰을 꺼내도 되는 회차인지까지 미리 알아 두면 당일에 허둥지둥할 일이 줄어요.</p>
+    <p class="byline" data-i18n="byline">2027-01-02 · 약 9분 · 연뮤핫딜 가이드</p>
+
+    <p data-i18n="intro">막이 오르면 공연장 문은 닫혀요. 그런데 예매 화면에는 "지연 입장은 지정 타임에만 가능"이라고만 적혀 있지, 그 타임이 언제인지는 공연장 안내 방송을 들어야 알 수 있죠. 인터미션 동선과 커튼콜 촬영 규정도 극장·제작사마다 달라서 헷갈리기 쉬워요. 관극 당일 가장 자주 부딪히는 상황을 순서대로 정리했어요.</p>
+
+    <h2 data-i18n="h2a">늦었을 때는 1막 시작 뒤 로비에서 기다려요</h2>
+    <p data-i18n="pA1">공연이 시작되고 몇 분이 지나면 입장문이 닫혀요. 이때 로비 모니터로 무대 상황을 보면서 직원이 안내하는 1차·2차 지연 입장 타임을 기다려야 해요. 대개 1막 중간의 긴 대사나 무대 전환이 있는 대목에서 몇 분씩 열어 주는데, 작품마다 시점이 달라요. 들어갈 때는 좌석이 아니라 계단 쪽이나 비어 있는 자리로 임시 안내를 받는 경우가 많고, 원래 자리를 바로 찾아갈 수 있다는 보장은 없어요.</p>
+    <p data-i18n="pA2">지연 입장은 환불이나 회차 변경 사유가 아니에요. 교통이 늦어질 것 같으면 공연 시작 30분 전에는 극장에 닿는 게 안전하고요. 인터미션 없이 1막과 2막이 이어지는 공연은 다음 입장 타임까지 아예 못 들어갈 수도 있으니, 예매 전에 러닝타임과 인터미션 유무부터 확인해 두세요.</p>
+    <div class="callout warn" data-i18n-html="cw1"><b>시작 10분 전에는 자리에 앉아 있다고 생각하세요.</b> 대극장은 화장실 줄이 길고, 티켓 수령 창구도 시작 직전에 가장 붐벼요. 1층 화장실이 막히면 2층이나 지하 층을 쓰고, 티켓은 최소 20분 전에 받아 두는 편이 마음이 편해요.</div>
+
+    <h2 data-i18n="h2b">인터미션 15~20분, 순서를 정해 두면 여유가 생겨요</h2>
+    <p data-i18n="pB1">인터미션은 보통 15~20분이에요. 막이 내리자마자 1층 화장실로 뛰면 대부분 이미 줄이 길게 늘어서 있어요. 2층·3층이나 지하에 있는 화장실이 덜 붐비고, 객석 가운데에 앉았으면 한쪽 끝으로 빠지고 들어가는 동선을 미리 봐 두세요. 물을 사러 가고 화장실도 다녀오려면 15분은 금방 지나가요.</p>
+    <p data-i18n="pB2">음료 규정은 극장마다 달라요. 뚜껑이 있는 생수병이나 텀블러는 들고 들어가는 곳이 많지만, 뚜껑 없는 컵이나 냄새가 강한 음식은 로비에서 마무리하는 게 좋아요. 커피처럼 향이 진한 음료는 인터미션에 로비에서 마시고 들어가는 쪽을 권해요. 객석에서 먹는 게 된다고 해도 옆 사람 옷에 튀는 순간이 오면 괜히 눈치를 보게 돼요.</p>
+    <p data-i18n="pB3">오페라글라스 대여는 공연 전에 받고 종료 후에 반납하는 곳이 많아요. 인터미션에 잠깐 반납하거나 재대여하는 창구가 있는 곳은 공지에 따로 적혀 있으니 확인해 두고요. 프로그램북과 MD는 인터미션에 사려면 줄이 가장 긴 시간대라, 필수라면 시작 전에 미리 사 두는 편이 빨라요. 인터미션에 나갈 때는 티켓을 객석에 두지 말고 꼭 챙기세요. 재입장 확인은 표나 손등 스탬프로 하는 경우가 많아요.</p>
+
+    <h2 data-i18n="h2c">커튼콜 촬영은 공지된 회차에서만 해요</h2>
+    <p data-i18n="pC1">기본은 촬영 금지예요. 요즘은 제작사가 스페셜 커튼콜이나 커튼콜 데이처럼 특정 회차를 정해 촬영을 허용하는 경우가 있는데, 그때도 배우와 스태프가 무대에서 사진을 찍는 시간을 짧게 주는 정도예요. 공지가 붙지 않은 일반 회차는 커튼콜이 길고 화려해도 촬영·녹음은 안 된다고 보면 돼요. 작품 공지와 현장 안내 방송을 먼저 확인하세요.</p>
+    <p data-i18n="pC2">허용된 회차라도 플래시, 음성 녹음이나 라이브 방송, 상업적 업로드는 금지인 경우가 대부분이에요. 폰을 머리 위로 높이 들면 뒤 사람 시야를 가리니 눈높이나 가슴 높이에서 찍고, 화면 밝기는 낮춰 두세요. 다른 관객 얼굴이나 아이 얼굴이 찍히면 올리기 전에 꼭 가리는 게 좋아요.</p>
+    <div class="callout warn" data-i18n-html="cw2"><b>커튼콜 중간에 나가면 가장 눈에 띄어요.</b> 막차 때문에 어쩔 수 없다면 커튼콜이 시작되기 전에 조용히 빠지는 게 낫고요. 인사를 받고 나오는 배우 앞에서 뒤돌아 나가는 모습은 의외로 크게 보여요.</div>
+
+    <h2 data-i18n="h2d">객석에서는 소리와 빛만 줄여도 절반은 해요</h2>
+    <p data-i18n="pD1">스마트워치를 차고 있으면 알림이 올 때마다 손목이 빛나요. 소극장에서는 그 빛만으로도 무대가 산만해 보여서, 미리 비행기 모드로 돌려 두거나 알림을 다 꺼 두세요. 폰 진동도 조용한 장면에서 옆자리까지 들려요. 모자를 벗고, 앞사람 시야를 가리는 높은 머리나 등을 기댄 자세도 의식해 주세요.</p>
+    <p data-i18n="pD2">비닐봉지가 바스락거리는 소리와 사탕 껍질 뜯는 소리는 생각보다 멀리 퍼져요. 음식은 시작 전에 먹고 들어가고, 목이 마르면 인터미션에 마시는 게 편해요. 향수는 은은하게 뿌리고, 밀폐된 객석에서 기침이 나면 손이 아니라 팔꿈치 안쪽으로 가리는 것까진 기본이에요. 좋아하는 넘버가 나온다고 따라 부르거나 허밍으로 흥얼거리는 건 주변 관객에게는 그냥 소음이에요.</p>
+    <p data-i18n="pD3">공연이 끝나면 출구 쪽에서 캐스팅 보드와 앙코르 일정을 확인하고 천천히 나와도 늦지 않아요. 서둘러 나가다가 다른 관객과 부딪히거나 계단에서 넘어지는 일도 있으니, 커튼콜이 끝나고 조명이 올라오면 그때 일어서는 습관을 들이면 좋아요.</p>
+
+    <h2 data-i18n="h2e">퇴근길·사인은 공지된 날에만 기다려요</h2>
+    <p data-i18n="pE1">배우가 공연 후 극장 출입구로 나오는 이른바 퇴근길은 상시 운영이 아니에요. 제작사나 배우 SNS에 그날만 공지하는 이벤트성으로, 소음과 안전 문제로 중단된 곳도 많아요. 공지가 없는 날에는 출입구 주변에 오래 서 있지 말고, 공식 공지가 있는 날에도 동선을 막지 않게 한쪽으로 비켜 서세요.</p>
+    <p data-i18n="pE2">사진과 영상은 배우가 괜찮다고 한 경우에만 찍고, 플래시는 쓰지 마세요. 선물은 꽃다발·음식물 제한이 있는 곳이 있어 제작사 규정을 먼저 보는 게 좋아요. 받아 줄 사람이 없다고 해서 돌려 달라고 요청하는 것도 부담이 되니, 편지처럼 가벼운 쪽이 안전해요.</p>
+
+    <h2 data-i18n="h2f">관극 전 1분 체크리스트</h2>
+    <p data-i18n="pF1">집에서 나가기 전에 휴대폰 메모로 다섯 줄만 확인해도 관극이 훨씬 매끄러워요.</p>
+    <ol>
+      <li data-i18n="olF1">러닝타임과 인터미션 유무 · 공연 공지 확인</li>
+      <li data-i18n="olF2">지연 입장 타임과 실제 출발 시각 · 시작 30분 전 도착 기준</li>
+      <li data-i18n="olF3">스마트워치·폰 알림 끄기와 진동 설정</li>
+      <li data-i18n="olF4">오페라글라스 대여·반납 방식과 프로그램북 구매 여부</li>
+      <li data-i18n="olF5">오늘 회차 커튼콜 촬영 가능 여부 · 제작사 공지 확인</li>
+    </ol>
+    <div class="callout warn" data-i18n-html="cw3"><b>관극 에티켓은 매너보다 관람 환경이에요.</b> 옆 사람이 신경 쓰이면 배우도, 나도 무대에 덜 빠져들게 되잖아요. 완벽하게 지키려고 긴장하기보다, 오늘 1분만 더 조심하면 되는 한두 가지만 챙겨도 충분해요.</div>
+  </article>
+
+  <section class="readnext" aria-label="이어 읽기" data-i18n-aria="nextAria">
+    <h2 data-i18n="nextHeading">이어 읽기</h2>
+    <div class="next-list">
+      <a class="next-card" href="opera-glass-seat-guide.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc1Label">관극 준비</div>
+        <div class="n-title" data-i18n="nc1Title">뮤지컬·연극 좌석 고르는 법 &amp; 오페라글라스 배율 현실 가이드</div>
+        <p class="n-sub" data-i18n="nc1Sub">대극장 1~3층 거리감과 시야제한석, 8배·10배·12배 차이와 대여·구매 기준.</p>
+      </a>
+      <a class="next-card" href="regional-theatre-trip-guide.html" data-keep-lang>
+        <div class="n-label" data-i18n="nc2Label">원정관극</div>
+        <div class="n-title" data-i18n="nc2Title">지방 원정 관극 실전 가이드: 당일치기·1박 동선과 예매 함정</div>
+        <p class="n-sub" data-i18n="nc2Sub">막차와 숙소를 극장 기준으로 계산하는 법, 지방 공연의 회차 시간표와 현장 수령.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="foot-links" aria-label="안내 페이지" data-i18n-aria="footAria">
+      <a href="../about.html" data-i18n="footAbout" data-keep-lang>소개</a>
+      <a href="../privacy.html" data-i18n="footPrivacy" data-keep-lang>개인정보처리방침</a>
+      <a href="../contact.html" data-i18n="footContact" data-keep-lang>문의</a>
+    </nav>
+    <div data-i18n="footInfo">연뮤핫딜 · 뮤지컬·연극 티켓오픈·할인 정리 · 정보 기준 2027-01-02</div>
+  </footer>
+</div>
+<script>
+(function () {
+  var LANGS = ['ko', 'en', 'zh', 'ja'];
+  var HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja' };
+  var I18N = {
+  "en": {
+    "_title": "Intermission, curtain call and theatre etiquette: a practical guide from late seating to the stage door · YM Hotdeal",
+    "langAria": "Language",
+    "topnavAria": "Top navigation",
+    "backHome": "← YM Hotdeal",
+    "backGuide": "← Guide list",
+    "tag1": "Etiquette",
+    "tag2": "Intermission",
+    "tag3": "Curtain call",
+    "h1": "Intermission, curtain call and theatre etiquette: a practical guide from late seating to the stage door",
+    "lede": "A show depends as much on the room as on the stage. Knowing how you get in when you arrive late, what to do first in a 15-minute interval, and whether this is a performance where you can take out your phone at the curtain call saves a lot of scrambling on the day.",
+    "byline": "2027-01-02 · 9 min read · YM Hotdeal Guide",
+    "intro": "When the curtain goes up, the doors close. The booking page only tells you that late seating is allowed at set times — when those times are comes over the in-house announcement. Interval routes and curtain-call filming rules also differ by theatre and producer, so they are easy to get wrong. Here are the situations you run into most often on the day, in order.",
+    "h2a": "If you are late, wait in the lobby after Act 1 has started",
+    "pA1": "A few minutes after the show begins the doors close. You then watch the monitor in the lobby and wait for the first or second late-seating window the staff announce. They usually open the doors for a few minutes during a long speech or a scene change in Act 1, and the timing differs by show. When you go in you are often shown to a stair-side or empty seat rather than your own, and there is no guarantee you can walk straight to your seat.",
+    "pA2": "Being late is not grounds for a refund or a date change. If traffic looks bad, aim to reach the theatre 30 minutes before curtain. A show that runs Act 1 into Act 2 without an interval can keep you out until the next window, so check the running time and whether there is an interval before you book.",
+    "cw1": "<b>Plan to be in your seat 10 minutes before curtain.</b> Restroom queues are long in big theatres and the ticket desk is busiest right before the start. If the ground-floor restroom is full, use the second floor or basement, and collect your ticket at least 20 minutes ahead to save yourself the stress.",
+    "h2b": "A 15–20 minute interval goes smoothly if you decide the order",
+    "pB1": "An interval usually runs 15 to 20 minutes. Head straight for the ground-floor restroom as the curtain falls and you will mostly find a long queue already there. Restrooms on the second and third floors or in the basement are less crowded, and if you are seated mid-row, check your way out to the aisle and back. Buying a drink and making a restroom trip can easily eat up 15 minutes.",
+    "pB2": "Drink rules vary by venue. Many theatres let you take in a sealed water bottle or a tumbler, while open cups and strong-smelling food are better finished in the lobby. A strong-smelling coffee is something to drink in the lobby during the interval before going back in. Even where eating in your seat is allowed, one spill on the person next to you makes the rest of the show awkward.",
+    "pB3": "Opera glasses are usually picked up before the show and returned after it ends. Where there is a counter to drop them off or re-rent during the interval, the notice usually says so — check it. If you want a programme or merchandise, the interval is the longest queue, so buy before the show if it matters to you. When you leave for the interval, take your ticket with you instead of leaving it on the seat; re-entry is often checked by ticket or a stamp on the back of your hand.",
+    "h2c": "Film the curtain call only on performances where it is announced",
+    "pC1": "The default is no filming. Producers nowadays name certain performances — a special curtain call or a curtain-call day — and allow filming for a short moment, usually when the cast poses for photos on stage. On an ordinary night with no notice, treat filming and recording as off limits however long and lavish the curtain call is. Check the show's notice and the announcement in the hall first.",
+    "pC2": "Even where filming is allowed, a flash, audio recording, live stream or commercial upload is usually banned. Holding your phone above your head blocks the view behind you, so film at eye or chest height and dim the screen. If other audience members or children are in the frame, cover their faces before posting.",
+    "cw2": "<b>Leaving mid-curtain-call is the most noticeable exit.</b> If the last train forces you out, slip away quietly before the curtain call starts. Walking out with your back turned while the cast are bowing reads surprisingly large from the stage.",
+    "h2d": "In the auditorium, cutting sound and light is half the battle",
+    "pD1": "A smartwatch lights up on your wrist with every notification. In a small theatre that glow alone distracts from the stage, so switch to aeroplane mode or turn every alert off beforehand. A phone on vibrate can be heard by the next seat in a quiet scene, too. Take off hats and be mindful of tall hair or leaning postures that block the person in front.",
+    "pD2": "A rustling plastic bag and a sweets wrapper carry further than you think. Eat before the show and drink at the interval if you are thirsty. Keep perfume light, and if a cough strikes in a closed auditorium, covering it with the inside of your elbow rather than your hand is the baseline. Singing along or humming a favourite number is just noise to the people around you.",
+    "pD3": "When the show ends, it is no rush to check the cast board and encore schedule near the exit and walk out slowly. Hurrying out leads to bumps and falls on the stairs, so try to make it a habit to stand only when the curtain call ends and the lights come up.",
+    "h2e": "Stage door and autographs: wait only on announced days",
+    "pE1": "Actors coming out of the stage door after the show — the so-called stage door call — is not a daily fixture. It is an event announced only for that day on the producer's or actor's social media, and many venues have stopped it over noise and safety. On a day with no notice, don't hang around the entrance, and even on an announced day, stand to one side so you don't block the way.",
+    "pE2": "Take photos and video only if the actor says it's fine, and never use a flash. Some places restrict bouquets or food as gifts, so read the producer's rules first. Asking for a gift back when nobody is there to take it is awkward for them too — a light letter is the safer choice.",
+    "h2f": "A one-minute checklist before the show",
+    "pF1": "Five lines in your phone notes before you leave home make the evening go far more smoothly.",
+    "olF1": "Running time and whether there is an interval — check the show notice",
+    "olF2": "Late-seating windows and your real departure time — plan to arrive 30 minutes before curtain",
+    "olF3": "Smartwatch and phone alerts off, vibration set",
+    "olF4": "How opera glasses are rented and returned, and whether to buy a programme",
+    "olF5": "Whether tonight's curtain call allows filming — check the producer's notice",
+    "cw3": "<b>Theatre etiquette is less about manners than about the room.</b> When the person next to you is distracted, neither the actor nor you get as deep into the stage. Rather than tensing up to be perfect, picking one or two things to be a little more careful about today is enough.",
+    "nextAria": "Read next",
+    "nextHeading": "Read next",
+    "nc1Label": "Before you go",
+    "nc1Title": "How to pick seats for musicals and plays & a realistic guide to opera-glass magnification",
+    "nc1Sub": "How far 1st–3rd floors in large theatres feel, restricted views, 8×/10×/12×, and when to rent or buy.",
+    "nc2Label": "Theatre travel",
+    "nc2Title": "Theatre trips outside Seoul: day trips, overnight stays and booking traps",
+    "nc2Sub": "Counting the last train from the theatre door, regional timetables and box-office pickup.",
+    "footAria": "Site pages",
+    "footAbout": "About",
+    "footPrivacy": "Privacy Policy",
+    "footContact": "Contact",
+    "footInfo": "YM Hotdeal · Musical & theatre ticket opens and discounts · Info as of 2027-01-02"
+  },
+  "zh": {
+    "_title": "中场休息·谢幕·观剧礼仪实战指南：从迟到入场到演员下班路 · YM 演出特惠",
+    "langAria": "选择语言",
+    "topnavAria": "顶部导航",
+    "backHome": "← YM 演出特惠",
+    "backGuide": "← 指南列表",
+    "tag1": "观剧礼仪",
+    "tag2": "中场休息",
+    "tag3": "谢幕",
+    "h1": "中场休息·谢幕·观剧礼仪实战指南：从迟到入场到演员下班路",
+    "lede": "演出效果一半在舞台，一半在观众席。迟到时怎么入场、15分钟的中场休息先做什么、这一场谢幕能不能拿出手机，提前知道这些，当天就少很多手忙脚乱。",
+    "byline": "2027-01-02 · 约 9 分钟 · YM 演出特惠指南",
+    "intro": "大幕一拉开，剧场门就关了。可购票页面只写着“迟到入场仅限指定时间”，具体几点得听场内广播。中场动线和谢幕拍摄规定也因剧场和制作方而异，很容易搞混。下面按顺序整理观剧当天最常遇到的状况。",
+    "h2a": "迟到时，第一幕开始后先在休息厅等",
+    "pA1": "开演几分钟后入口门会关闭。这时要看休息厅的监视器了解舞台进度，等工作人员通知的第一、第二次迟到入场时间。通常会在第一幕中一段较长台词或换景时开门几分钟，具体节点每部作品不同。入场时往往不是带到原座，而是先安排到靠台阶或空位，不能保证马上找到自己的座位。",
+    "pA2": "迟到不能作为退款或改场的理由。担心交通延误，最好开场前30分钟就到剧场。没有中场休息、第一幕直接接第二幕的演出，可能要到下一个入场时间才能进去，所以购票前先确认演出时长和有无中场休息。",
+    "cw1": "<b>把开演前10分钟坐着当成目标。</b>大剧场洗手间排队长，取票窗口也是开场前最挤。一楼洗手间满了就去二楼或地下，票最好提前20分钟拿到，心里才不慌。",
+    "h2b": "中场休息 15~20 分钟，定好顺序就从容",
+    "pB1": "中场休息一般是15到20分钟。幕一落就往一楼洗手间冲，多半已经排起长队。二楼、三楼或地下的洗手间人少一些；坐在中间的话，提前看好从哪边走道进出。买水加上去洗手间，15分钟一下就过去了。",
+    "pB2": "饮料规定各剧场不同。带盖的瓶装水或随行杯多数能带进去，敞口杯或气味重的食物最好在休息厅解决。咖啡这种气味浓的，建议中场在休息厅喝完再进场。就算允许在座位吃喝，洒到旁边人衣服上的那一刻，整场都会很别扭。",
+    "pB3": "观剧望远镜多在开演前领、结束后还。中场能暂还或续租的柜台会在公告里另写，记得先看清楚。节目册和周边若想中场买，那正是排队最长的时段，非买不可就开演前先买好。中场出去时别把票留在座位上，一定要带上；再入场多半靠验票或手背盖章。",
+    "h2c": "谢幕拍摄只在公告的场次进行",
+    "pC1": "默认是禁止拍摄。现在制作方会指定特别谢幕或谢幕日之类的场次，允许拍一小会儿，通常只是演员和工作人员在舞台上留出拍照的时间。没有公告的普通场次，谢幕再长再华丽也当作不能拍、不能录音。先看作品公告和现场广播。",
+    "pC2": "就算允许拍摄，多数也禁止闪光灯、录音或直播以及商业用途上传。把手机举过头顶会挡住后排视线，在眼睛或胸口高度拍，并调低屏幕亮度。画面里有其他观众或孩子，发布前一定遮住脸。",
+    "cw2": "<b>谢幕中途离场最显眼。</b>实在为了末班车，最好在谢幕开始前悄悄走。演员正在鞠躬致谢时背身离开，从台上看意外地明显。",
+    "h2d": "观众席里，光和声音各减一半就够",
+    "pD1": "戴着智能手表，来一条通知手腕就亮一下。小剧场里那点光也会让舞台显得杂乱，提前切飞行模式或关掉所有提醒。手机震动在安静桥段旁边座位也听得见。摘掉帽子，也留意会挡住前排视线的蓬松发型和后仰姿势。",
+    "pD2": "塑料袋窸窣声和撕糖纸的声音传得比想象中远。东西开演前吃完，口渴中场再喝更省心。香水淡淡的就好；封闭观众席里咳嗽，用手肘内侧挡住是基本。喜欢的唱段跟着唱或哼，对周围观众来说只是噪音。",
+    "pD3": "演出结束后，在出口看看演员表和安可日程再慢慢出去也不晚。急匆匆离场会撞到人，也容易在台阶上摔倒；谢幕结束、灯光亮起再起身，是个好习惯。",
+    "h2e": "下班路和签名，只在公告的那天等",
+    "pE1": "演员演出后从剧场出入口出来的所谓“下班路”并不是常态。那是制作方或演员SNS只当天公告的活动，也有不少剧场因噪音和安全问题已经停办。没有公告的日子别在出入口久站；有公告的日子，也请靠边站，别挡住通道。",
+    "pE2": "拍照录像只在演员说可以时进行，不要开闪光灯。花束和食物类礼物有的地方有限制，先看制作方规定。没人接收时要求退回也很为难，写封信这种轻的礼物更稳妥。",
+    "h2f": "观剧前 1 分钟清单",
+    "pF1": "出门前在手机备忘录里看五行，观剧会顺很多。",
+    "olF1": "演出时长和有无中场休息 · 查看演出公告",
+    "olF2": "迟到入场时间与实际出发时间 · 以开演前30分钟到达为准",
+    "olF3": "关掉智能手表和手机提醒并设置震动",
+    "olF4": "观剧望远镜的租还方式和是否购买节目册",
+    "olF5": "今天这场谢幕能否拍摄 · 查看制作方公告",
+    "cw3": "<b>观剧礼仪更像是在维护观演环境，而不只是讲礼貌。</b>旁边人分心，演员和我都难更投入舞台。与其紧张地追求完美，挑今天多注意一两个小地方就已经够了。",
+    "nextAria": "继续阅读",
+    "nextHeading": "继续阅读",
+    "nc1Label": "观剧准备",
+    "nc1Title": "音乐剧·话剧选座指南 & 观剧望远镜倍数实用指南",
+    "nc1Sub": "大剧场1~3层的距离感、视线遮挡席、8倍·10倍·12倍的区别与租购标准。",
+    "nc2Label": "外地观剧",
+    "nc2Title": "外地观剧实战指南：当天往返、住一晚的动线与购票陷阱",
+    "nc2Sub": "从剧场门口算末班车、外地场次表与现场取票。",
+    "footAria": "站内页面",
+    "footAbout": "关于",
+    "footPrivacy": "隐私政策",
+    "footContact": "联系我们",
+    "footInfo": "YM 演出特惠 · 音乐剧·话剧开票与优惠汇总 · 信息基准 2027-01-02"
+  },
+  "ja": {
+    "_title": "幕間・カーテンコール・観劇マナーの実践ガイド：遅刻入場から出待ちまで · YM ホットディール",
+    "langAria": "言語選択",
+    "topnavAria": "ページ上部へ",
+    "backHome": "← YM ホットディール",
+    "backGuide": "← ガイド一覧",
+    "tag1": "観劇マナー",
+    "tag2": "幕間",
+    "tag3": "カーテンコール",
+    "h1": "幕間・カーテンコール・観劇マナーの実践ガイド：遅刻入場から出待ちまで",
+    "lede": "公演は舞台と同じくらい客席の空気にも左右されます。遅れて着いたときの入り方、15分しかない幕間に何を先に済ませるか、カーテンコールでスマホを出していい回かどうか。事前に知っておくと、当日に慌てずに済みます。",
+    "byline": "2027-01-02 · 約9分 · YM ホットディール ガイド",
+    "intro": "幕が上がると劇場の扉は閉まります。ただ予約画面には「遅刻入場は指定時間のみ」と書いてあるだけで、その時間がいつなのかは場内アナウンスを聞かないとわかりません。幕間の動線やカーテンコールの撮影規定も劇場・制作会社ごとに違い、混同しやすいところです。当日よくぶつかる場面を順に見ていきます。",
+    "h2a": "遅れたときは第1幕が始まってからロビーで待ちます",
+    "pA1": "開演して数分すると入場口が閉まります。ロビーのモニターで舞台の様子を見ながら、スタッフが案内する1回目・2回目の遅刻入場の時間を待つことになります。たいてい第1幕の長い台詞や場面転換の所で数分だけ扉が開き、そのタイミングは作品ごとに違います。入る時は自分の席ではなく階段側や空いている席に仮に案内されることが多く、元の席にすぐ行ける保証はありません。",
+    "pA2": "遅刻は返金や回変更の理由になりません。交通の遅れが心配なら、開演30分前には劇場に着くのが安全です。幕間なしで第1幕から第2幕へ続く公演は、次の入場時間までまったく入れないこともあるので、予約前に上演時間と幕間の有無を確認しておきましょう。",
+    "cw1": "<b>開演10分前には席に座っているつもりで。</b>大劇場はトイレの列が長く、チケット窓口も開演直前に一番混みます。1階のトイレが埋まっていたら2階か地下を使い、チケットは少なくとも20分前には受け取っておくと気が楽です。",
+    "h2b": "幕間15〜20分、順番を決めておけば余裕が生まれます",
+    "pB1": "幕間はふつう15〜20分です。幕が下りた瞬間に1階のトイレへ走っても、たいていもう長い列ができています。2階・3階や地下のトイレのほうが空いていて、真ん中の席なら通路までの往復を先に見ておきましょう。飲み物を買ってトイレも済ませると、15分はあっという間です。",
+    "pB2": "飲み物の規定は劇場によって違います。ふた付きのペットボトルやタンブラーは持ち込める所が多いものの、ふたのないカップや匂いの強い食べ物はロビーで済ませるのが無難です。コーヒーのような香りの強い飲み物は、幕間にロビーで飲んでから戻るほうがいいですよ。席で飲食できても、隣の人の服に飛んだ瞬間に気まずくなります。",
+    "pB3": "オペラグラスは開演前に受け取り、終演後に返す所が多いです。幕間に少しだけ返却・再レンタルできる窓口がある場合は告知に別途書いてあるので確認を。プログラムやグッズを幕間に買おうとすると一番混む時間帯なので、必要なら開演前に買っておくほうが早いです。幕間に出る時はチケットを席に置かず必ず持ち歩きましょう。再入場はチケットか手の甲のスタンプで確認する所が多いです。",
+    "h2c": "カーテンコールの撮影は告知された回だけ",
+    "pC1": "基本は撮影禁止です。最近は制作会社がスペシャルカーテンコールやカーテンコールデーのように特定の回を決めて撮影を認めることがありますが、それも俳優とスタッフが舞台で写真を撮る短い時間をくれる程度です。告知のない通常回は、カーテンコールが長く華やかでも撮影・録音はできないと思ってください。作品の告知と場内アナウンスを先に確認しましょう。",
+    "pC2": "認められた回でもフラッシュ、音声録音やライブ配信、商用アップロードは禁止の場合がほとんどです。スマホを頭の上に高く掲げると後ろの人の視界を遮るので、目の高さか胸の高さで撮り、画面の明るさは下げておきましょう。他の観客や子どもの顔が写ったら、投稿前に必ず隠すのがいいです。",
+    "cw2": "<b>カーテンコールの途中で出ると一番目立ちます。</b>終電の都合で仕方ないなら、カーテンコールが始まる前に静かに抜けるほうがましです。挨拶を受けて出てくる俳優の前で背を向けて出ていく姿は、思ったより大きく見えます。",
+    "h2d": "客席では音と光を減らすだけで半分は済みます",
+    "pD1": "スマートウォッチを着けていると通知が来るたびに手首が光ります。小劇場ではその光だけでも舞台が散漫に見えるので、事前に機内モードにするか通知をすべて切っておきましょう。スマホのバイブも静かな場面では隣の席まで聞こえます。帽子は脱ぎ、前の人の視界を遮る高い髪型やもたれかかる姿勢も気をつけてください。",
+    "pD2": "ビニール袋のカサカサ音やキャンディの包みを開ける音は、思った以上に遠くまで届きます。食べ物は開演前に済ませ、喉が渇いたら幕間に飲むのが楽です。香水は控えめに、閉じた客席で咳が出たら手ではなく肘の内側で押さえるところまでは基本です。好きなナンバーだからと一緒に歌ったりハミングしたりするのは、周りにはただの騒音です。",
+    "pD3": "終演後は出口の近くでキャストボードやアンコール日程を見てからゆっくり出ても遅くありません。急いで出ると他の観客とぶつかったり階段で転んだりすることもあるので、カーテンコールが終わって照明が上がってから立ち上がる習慣をつけるといいですよ。",
+    "h2e": "出待ち・サインは告知のある日だけ待ちます",
+    "pE1": "俳優が終演後に劇場の出入口から出てくる、いわゆる出待ちは常設ではありません。制作会社や俳優のSNSでその日だけ告知するイベント的なもので、騒音や安全の問題で中止された劇場も多くあります。告知のない日は出入口の周りに長く立たず、告知のある日も動線を塞がないよう端に寄って待ちましょう。",
+    "pE2": "写真や動画は俳優がいいと言った場合だけ撮り、フラッシュは使わないでください。花束や食べ物の贈り物は制限がある所もあるので、制作会社の規定を先に見るのがいいです。受け取る人がいないからと返してほしいと頼むのも負担になるので、手紙のように軽いものが安全です。",
+    "h2f": "観劇前の1分チェックリスト",
+    "pF1": "家を出る前にスマホのメモで5行だけ確認すれば、観劇はずっとスムーズになります。",
+    "olF1": "上演時間と幕間の有無 · 公演の告知を確認",
+    "olF2": "遅刻入場の時間と実際の出発時刻 · 開演30分前到着を基準に",
+    "olF3": "スマートウォッチ・スマホの通知を切り、バイブ設定に",
+    "olF4": "オペラグラスのレンタル・返却方法とプログラムの購入有無",
+    "olF5": "今日の回のカーテンコール撮影可否 · 制作会社の告知を確認",
+    "cw3": "<b>観劇マナーは礼儀というより観劇環境です。</b>隣の人が気になると、俳優も自分も舞台に浸れません。完璧に守ろうと緊張するより、今日は1つ2つだけ少し気をつければ十分です。",
+    "nextAria": "続けて読む",
+    "nextHeading": "続けて読む",
+    "nc1Label": "観劇の準備",
+    "nc1Title": "ミュージカル・演劇の座席の選び方＆オペラグラスの倍率リアルガイド",
+    "nc1Sub": "大劇場1〜3階の距離感、見切れ席、8倍・10倍・12倍の違いとレンタル・購入の基準。",
+    "nc2Label": "遠征観劇",
+    "nc2Title": "地方遠征観劇の実践ガイド：日帰り・一泊の動線と予約の落とし穴",
+    "nc2Sub": "劇場の出口から数える終電、地方公演の時間割と当日受取。",
+    "footAria": "案内ページ",
+    "footAbout": "紹介",
+    "footPrivacy": "プライバシーポリシー",
+    "footContact": "お問い合わせ",
+    "footInfo": "YM ホットディール · ミュージカル・演劇のチケット発売・割引まとめ · 情報基準 2027-01-02"
+  }
+};
+  var LANG = 'ko';
+  var origTitle = document.title;
+  var origs = [];
+  function snap() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { origs.push({ el: el, kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { origs.push({ el: el, kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { origs.push({ el: el, kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') }); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) { a.dataset.baseHref = a.getAttribute('href'); });
+  }
+  function tr(key) {
+    var d = I18N[LANG];
+    return (d && d[key] !== undefined) ? d[key] : null;
+  }
+  function applyLanguage(lang, persist) {
+    LANG = LANGS.indexOf(lang) !== -1 ? lang : 'ko';
+    document.documentElement.lang = HTML_LANG[LANG];
+    document.title = LANG === 'ko' ? origTitle : (tr('_title') || origTitle);
+    origs.forEach(function (o) {
+      var val = LANG === 'ko' ? null : tr(o.key);
+      if (o.kind === 'text') o.el.textContent = val !== null ? val : o.v;
+      else if (o.kind === 'html') o.el.innerHTML = val !== null ? val : o.v;
+      else if (o.kind === 'aria') o.el.setAttribute('aria-label', val !== null ? val : o.v);
+    });
+    document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-lang') === LANG;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.dataset.baseHref || a.getAttribute('href');
+      var hi = base.indexOf('#');
+      var hash = hi !== -1 ? base.slice(hi) : '';
+      var path = hi !== -1 ? base.slice(0, hi) : base;
+      var sep = path.indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', path + sep + 'lang=' + LANG + hash);
+    });
+    if (persist) {
+      try { localStorage.setItem('cd_lang', LANG); } catch (e) {}
+      try {
+        if (window.location.search && new URLSearchParams(window.location.search).has('lang')) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', LANG);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+  }
+  function detectLang() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p && LANGS.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem('cd_lang');
+      if (s && LANGS.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return 'ko';
+  }
+  snap();
+  document.querySelectorAll('#langSwitch .lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLanguage(btn.getAttribute('data-lang'), true); });
+  });
+  (function bootLang() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    applyLanguage(detectLang(), !!(q && LANGS.indexOf(q.toLowerCase()) !== -1));
+  })();
+})();
+
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ad73983e4a24932a84a9f1976a6539a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

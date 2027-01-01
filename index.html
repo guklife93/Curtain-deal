@@ -1106,6 +1106,26 @@ footer {
   font-size: 17.5px;
   font-weight: 700;
 }
+.ym-bday-card.ym-newyear {
+  border-color: rgba(255, 240, 200, .95);
+  box-shadow: 0 18px 44px rgba(120, 48, 12, .22), 0 1px 0 rgba(255, 255, 255, .9) inset, 0 0 0 1px rgba(255, 206, 120, .55);
+}
+.ym-bday-card.ym-newyear .ym-bday-pill {
+  background: linear-gradient(135deg, #F59E0B, #EA580C);
+  box-shadow: 0 4px 10px rgba(234, 88, 12, .28);
+}
+.ym-bday-card.ym-newyear .ym-bday-title {
+  margin-top: 14px;
+  font-size: 21px;
+  background: linear-gradient(135deg, #B45309, #DC2626 55%, #EA580C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.ym-bday-card.ym-newyear .ym-bday-names {
+  display: none;
+}
 .ym-bday-sub {
   margin: 12px 0 0;
   font-size: 11.5px;
@@ -4522,13 +4542,22 @@ const ACTOR_BIRTHDAYS = {
   var mm = (now.m < 10 ? '0' : '') + now.m;
   var dd = (now.d < 10 ? '0' : '') + now.d;
   var mmdd = mm + '-' + dd;
+  var ymd = now.y + '-' + mmdd;
+  var isNewYear = (ymd >= '2027-01-01' && ymd <= '2027-01-07');
   var list = DATA[mmdd];
-  if (!list || !list.length) return;
+  if (!isNewYear && (!list || !list.length)) return;
 
-  var seenKey = 'ym_bday_seen_' + now.y + '-' + mmdd;
+  var seenKey = (isNewYear ? 'ym_ny2027_seen_' : 'ym_bday_seen_') + ymd;
   try {
     if (window.sessionStorage && window.sessionStorage.getItem(seenKey) === '1') return;
   } catch (e) {}
+
+  var NY_TXT = {
+    ko: { pill: '2027 · HAPPY NEW YEAR', title: '2027 새해 복 많이 받으세요!', sub: '올해도 좋은 공연·행운이 가득하길' },
+    en: { pill: '2027 · HAPPY NEW YEAR', title: 'Happy New Year 2027!', sub: 'Great shows & luck all year long' },
+    zh: { pill: '2027 · HAPPY NEW YEAR', title: '2027 新年快乐！', sub: '祝今年也充满精彩演出与好运' },
+    ja: { pill: '2027 · HAPPY NEW YEAR', title: '2027 あけましておめでとう！', sub: '今年も素敵な公演と幸運を' }
+  };
 
   var lang = 'ko';
   try {
@@ -4587,7 +4616,20 @@ const ACTOR_BIRTHDAYS = {
     + '<path d="M57 36 Q57.5 38.2 59.7 38.7 Q57.5 39.2 57 41.4 Q56.5 39.2 54.3 38.7 Q56.5 38.2 57 36 Z" fill="#FFCD50" opacity=".8"/>'
     + '</svg>';
 
-  var SPARK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0 Q8.9 7.1 16 8 Q8.9 8.9 8 16 Q7.1 8.9 0 8 Q7.1 7.1 8 0 Z" fill="#FF96BE" opacity=".85"/></svg>';
+  var SPARK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0 Q8.9 7.1 16 8 Q8.9 8.9 8 16 Q7.1 8.9 0 8 Q7.1 7.1 8 0 Z" fill="' + (isNewYear ? '#F59E0B' : '#FF96BE') + '" opacity=".85"/></svg>';
+  var SUN_SVG = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+    + '<defs><radialGradient id="ymnyGlow" cx="50%" cy="54%" r="52%"><stop offset="0%" stop-color="#FDE68A" stop-opacity=".95"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>'
+    + '<linearGradient id="ymnySun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#EA580C"/></linearGradient></defs>'
+    + '<circle cx="32" cy="36" r="28" fill="url(#ymnyGlow)"/>'
+    + '<g stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round">'
+    + '<line x1="32" y1="8" x2="32" y2="14"/><line x1="16" y1="15" x2="20" y2="19"/><line x1="48" y1="15" x2="44" y2="19"/>'
+    + '<line x1="9" y1="30" x2="14" y2="31"/><line x1="55" y1="30" x2="50" y2="31"/></g>'
+    + '<path d="M16 44 A16 16 0 0 1 48 44 Z" fill="url(#ymnySun)"/>'
+    + '<path d="M10 46 Q21 42 32 46 T54 46" fill="none" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>'
+    + '<path d="M16 52 Q24 49 32 52 T48 52" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>'
+    + '<path d="M12 20 Q12.8 23.2 16 24 Q12.8 24.8 12 28 Q11.2 24.8 8 24 Q11.2 23.2 12 20 Z" fill="#F59E0B"/>'
+    + '<path d="M53 16 Q53.7 18.8 56.5 19.5 Q53.7 20.2 53 23 Q52.3 20.2 49.5 19.5 Q52.3 18.8 53 16 Z" fill="#EF4444"/>'
+    + '</svg>';
 
   var root = document.createElement('div');
   root.className = 'ym-bday-root';
@@ -4595,44 +4637,47 @@ const ACTOR_BIRTHDAYS = {
   root.setAttribute('aria-live', 'polite');
 
   var card = document.createElement('div');
-  card.className = 'ym-bday-card';
+  card.className = 'ym-bday-card' + (isNewYear ? ' ym-newyear' : '');
 
   var badge = document.createElement('div');
   badge.className = 'ym-bday-badge';
   badge.setAttribute('aria-hidden', 'true');
-  badge.innerHTML = CAKE_SVG;
+  badge.innerHTML = isNewYear ? SUN_SVG : CAKE_SVG;
 
+  var nyTx = NY_TXT[lang] || NY_TXT.ko;
   var pill = document.createElement('span');
   pill.className = 'ym-bday-pill';
-  pill.textContent = tx.pill(now.m, now.d);
+  pill.textContent = isNewYear ? nyTx.pill : tx.pill(now.m, now.d);
 
   var namesBox = document.createElement('div');
   namesBox.className = 'ym-bday-names';
-  if (list.length === 1) {
-    card.className = 'ym-bday-card ym-single';
-    var one = document.createElement('div');
-    one.className = 'ym-bday-single';
-    one.textContent = tx.name(typeof list[0] === 'string' ? list[0] : (list[0].name || ''));
-    namesBox.appendChild(one);
-  } else {
-    list.forEach(function (item) {
-      var nm = typeof item === 'string' ? item : (item && item.name ? item.name : '');
-      if (!nm) return;
-      var chip = document.createElement('span');
-      chip.className = 'ym-bday-chip';
-      chip.textContent = tx.name(nm);
-      namesBox.appendChild(chip);
-    });
+  if (!isNewYear) {
+    if (list.length === 1) {
+      card.className = 'ym-bday-card ym-single';
+      var one = document.createElement('div');
+      one.className = 'ym-bday-single';
+      one.textContent = tx.name(typeof list[0] === 'string' ? list[0] : (list[0].name || ''));
+      namesBox.appendChild(one);
+    } else {
+      list.forEach(function (item) {
+        var nm = typeof item === 'string' ? item : (item && item.name ? item.name : '');
+        if (!nm) return;
+        var chip = document.createElement('span');
+        chip.className = 'ym-bday-chip';
+        chip.textContent = tx.name(nm);
+        namesBox.appendChild(chip);
+      });
+    }
   }
 
   var title = document.createElement('div');
   title.className = 'ym-bday-title';
-  title.textContent = tx.title;
+  title.textContent = isNewYear ? nyTx.title : tx.title;
 
   var sub = document.createElement('p');
   sub.className = 'ym-bday-sub';
   sub.innerHTML = SPARK_SVG + '<span></span>' + SPARK_SVG;
-  sub.querySelector('span').textContent = tx.sub;
+  sub.querySelector('span').textContent = isNewYear ? nyTx.sub : tx.sub;
 
   card.appendChild(badge);
   card.appendChild(pill);
@@ -4656,7 +4701,9 @@ const ACTOR_BIRTHDAYS = {
     canvas.height = Math.round(H * dpr);
     ctx.scale(dpr, dpr);
 
-    var COLORS = ['#FF4D8D', '#FF3B78', '#FF7A59', '#FF963C', '#FFC107', '#FFD666', '#4FC3F7', '#38BDF8', '#8C5CFF', '#A78BFA', '#34D399', '#6EE7B7', '#FFAAC8'];
+    var COLORS = isNewYear
+      ? ['#F59E0B', '#FBBF24', '#FDE68A', '#EF4444', '#DC2626', '#FB923C', '#FDBA74', '#FFE4E6', '#F43F5E', '#FFFBEB']
+      : ['#FF4D8D', '#FF3B78', '#FF7A59', '#FF963C', '#FFC107', '#FFD666', '#4FC3F7', '#38BDF8', '#8C5CFF', '#A78BFA', '#34D399', '#6EE7B7', '#FFAAC8'];
     // offsetTop/offsetHeight: 화면에 붙기 전의 등장 트랜스폼(scale)과 무관한 카드 세로 위치
     var gr = card.getBoundingClientRect();
     var cWidth = card.offsetWidth || gr.width || 318;

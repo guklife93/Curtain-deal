@@ -640,6 +640,12 @@ a { color: inherit; }
   font-weight: 700;
   color: var(--quiet);
 }
+a.gear-card .gear-cta {
+  color: var(--key);
+}
+a.gear-card:active {
+  transform: scale(.98);
+}
 .gear-banner-title {
   font-size: 12.5px;
   font-weight: 700;
@@ -3274,6 +3280,7 @@ const I18N = {
     gearNote: 'AD · 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     gearBannerTitle: '쿠팡 추천 배너',
     gearComingSoon: '쿠팡 링크 연결 준비 중',
+    gearViewCoupang: '쿠팡에서 보기 ↗',
     cat_all: '전체',
     cat_guide: '가이드',
     sub_all: '전체',
@@ -3398,6 +3405,7 @@ const I18N = {
     gearNote: 'AD · This page participates in the Coupang Partners program and receives a commission from qualifying purchases.',
     gearBannerTitle: 'Coupang Picks',
     gearComingSoon: 'Affiliate link coming soon',
+    gearViewCoupang: 'View on Coupang ↗',
     cat_all: 'All',
     cat_guide: 'Guide',
     sub_all: 'All',
@@ -3525,6 +3533,7 @@ const I18N = {
     gearNote: '广告 · 本页面参与 Coupang Partners 联盟推广，可能会获得相应佣金。',
     gearBannerTitle: 'Coupang 推荐横幅',
     gearComingSoon: '推广链接准备中',
+    gearViewCoupang: '在 Coupang 查看 ↗',
     cat_all: '全部',
     cat_guide: '指南',
     sub_all: '全部',
@@ -3649,6 +3658,7 @@ const I18N = {
     gearNote: 'AD · 本ページはCoupang Partnersプログラムに参加しており、一定の収益を受け取ります。',
     gearBannerTitle: 'Coupang おすすめバナー',
     gearComingSoon: 'リンク準備中',
+    gearViewCoupang: 'Coupangで見る ↗',
     cat_all: 'すべて',
     cat_guide: 'ガイド',
     sub_all: 'すべて',
@@ -4698,10 +4708,10 @@ document.getElementById('toggleClosed').addEventListener('click', (e) => {
 const GEAR_CATALOG = [
   {
     id: 'gear-opera-glass',
-    badge: { ko: '시야', en: 'View', zh: '视野', ja: '視界' },
-    title: { ko: '오페라글라스 (뮤지컬·연극용)', en: 'Opera Glasses', zh: '观剧望远镜', ja: 'オペラグラス' },
-    desc: { ko: '2·3층이나 사이드 좌석에서도 배우 표정·디테일까지 선명하게 보기 좋은 관극 필수템이에요.', en: 'Clear view of stage expressions from 2nd/3rd floors or side seats.', zh: '二三楼或侧座也能清晰看到演员表情与细节。', ja: '2・3階やサイド席でも表情まで鮮明に見える観劇定番アイテム。' },
-    url: ''
+    badge: { ko: '시야 · 8배율', en: 'View · 8x', zh: '视野 · 8倍', ja: '視界 · 8倍' },
+    title: { ko: '니콘 PROSTAFF P7 8x30 쌍안경', en: 'Nikon PROSTAFF P7 8x30 Binoculars', zh: '尼康 PROSTAFF P7 8x30 双筒望远镜', ja: 'ニコン PROSTAFF P7 8x30 双眼鏡' },
+    desc: { ko: '대극장 2·3층과 사이드 좌석에서도 배우 표정·디테일을 밝고 선명하게 보기 좋은 8×30 입문~상급 인기 오페라글라스예요.', en: 'Popular 8×30 binoculars for clear, bright views of expressions from 2nd/3rd tiers or side seats.', zh: '适合大剧场二三楼与侧座的 8×30 人气望远镜，明亮清晰。', ja: '大劇場2・3階やサイド席でも明るく鮮明に見える定番8×30双眼鏡です。' },
+    url: 'https://link.coupang.com/a/jXFQHSkSei'
   },
   {
     id: 'gear-cushion',
@@ -4734,7 +4744,7 @@ function renderGearTab(container) {
         const inner = `<div class="gear-card-head"><span class="gear-badge">${esc(item.badge[l] || item.badge.ko)}</span></div>
           <h3>${esc(item.title[l] || item.title.ko)}</h3>
           <p>${esc(item.desc[l] || item.desc.ko)}</p>
-          <div class="gear-cta">${item.url ? '쿠팡에서 보기 ↗' : esc(t('gearComingSoon'))}</div>`;
+          <div class="gear-cta">${item.url ? esc(t('gearViewCoupang')) : esc(t('gearComingSoon'))}</div>`;
         return item.url
           ? `<a class="gear-card" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
           : `<div class="gear-card">${inner}</div>`;
